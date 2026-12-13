@@ -1,0 +1,3641 @@
+{
+ "source": "cola = []\nllegadas = [\"Ana\", \"Luis\", \"Marta\", \"Juan\"]\nfor nombre in llegadas:\n    cola.append(nombre)\n    print(\"Llega\", nombre, \"- en espera:\", len(cola))\n\natendidos = 0\nwhile len(cola) > 0:\n    persona = cola.pop(0)\n    atendidos += 1\n    print(\"Atendiendo a\", persona, \"- quedan:\", cola)\nprint(\"Total atendidos:\", atendidos)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 4: nombre = 'Ana'"
+  },
+  {
+   "step": 5,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 5,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 7,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 8,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\n",
+   "error": null,
+   "detail": "Iteración 2 de 4: nombre = 'Luis'"
+  },
+  {
+   "step": 9,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 10,
+   "line": 5,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 11,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 12,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\n",
+   "error": null,
+   "detail": "Iteración 3 de 4: nombre = 'Marta'"
+  },
+  {
+   "step": 13,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 14,
+   "line": 5,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 15,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 16,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\n",
+   "error": null,
+   "detail": "Iteración 4 de 4: nombre = 'Juan'"
+  },
+  {
+   "step": 17,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 18,
+   "line": 5,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 19,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 20,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 4 iteración(es)"
+  },
+  {
+   "step": 21,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 22,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": "La condición «len(cola) > 0» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 23,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 0
+    },
+    "persona": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 24,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 1
+    },
+    "persona": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 25,
+   "line": 11,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 1
+    },
+    "persona": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 26,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 1
+    },
+    "persona": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 1
+    },
+    "persona": {
+     "type": "str",
+     "value": "Ana"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\n",
+   "error": null,
+   "detail": "La condición «len(cola) > 0» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 28,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 1
+    },
+    "persona": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 29,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 2
+    },
+    "persona": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 30,
+   "line": 11,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 2
+    },
+    "persona": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 31,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 2
+    },
+    "persona": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 32,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 2
+    },
+    "persona": {
+     "type": "str",
+     "value": "Luis"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\n",
+   "error": null,
+   "detail": "La condición «len(cola) > 0» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 33,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 2
+    },
+    "persona": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 34,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 3
+    },
+    "persona": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 35,
+   "line": 11,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 3
+    },
+    "persona": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 36,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 3
+    },
+    "persona": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 37,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 3
+    },
+    "persona": {
+     "type": "str",
+     "value": "Marta"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\n",
+   "error": null,
+   "detail": "La condición «len(cola) > 0» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 38,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 3
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 39,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 4
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 40,
+   "line": 11,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 4
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\nAtendiendo a Juan - quedan: []\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 41,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 4
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\nAtendiendo a Juan - quedan: []\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 42,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 4
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\nAtendiendo a Juan - quedan: []\n",
+   "error": null,
+   "detail": "La condición «len(cola) > 0» es falsa; el ciclo while termina"
+  },
+  {
+   "step": 43,
+   "line": 12,
+   "event": "print",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 4
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\nAtendiendo a Juan - quedan: []\nTotal atendidos: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 44,
+   "line": 12,
+   "event": "return",
+   "globals": {
+    "cola": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "llegadas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "str",
+       "value": "Ana"
+      },
+      {
+       "type": "str",
+       "value": "Luis"
+      },
+      {
+       "type": "str",
+       "value": "Marta"
+      },
+      {
+       "type": "str",
+       "value": "Juan"
+      }
+     ],
+     "id": 2
+    },
+    "nombre": {
+     "type": "str",
+     "value": "Juan"
+    },
+    "atendidos": {
+     "type": "int",
+     "value": 4
+    },
+    "persona": {
+     "type": "str",
+     "value": "Juan"
+    }
+   },
+   "stack": [],
+   "output": "Llega Ana - en espera: 1\nLlega Luis - en espera: 2\nLlega Marta - en espera: 3\nLlega Juan - en espera: 4\nAtendiendo a Ana - quedan: ['Luis', 'Marta', 'Juan']\nAtendiendo a Luis - quedan: ['Marta', 'Juan']\nAtendiendo a Marta - quedan: ['Juan']\nAtendiendo a Juan - quedan: []\nTotal atendidos: 4\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 44,
+  "lineCounts": {
+   "1": 1,
+   "2": 1,
+   "3": 5,
+   "4": 4,
+   "5": 4,
+   "7": 1,
+   "8": 5,
+   "9": 4,
+   "10": 4,
+   "11": 4,
+   "12": 1
+  },
+  "callCounts": {},
+  "maxStackDepth": 0
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 12,
+   "codeLines": 11,
+   "functions": 0,
+   "loops": 2,
+   "conditionals": 0,
+   "maxNesting": 1,
+   "moduleComplexity": 3
+  },
+  "functions": []
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "expr_stmt",
+    "line": 1,
+    "children": [
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "cola",
+        "line": 1
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 1
+     },
+     {
+      "rule": "atom",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 1
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 1
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 2,
+    "children": [
+     {
+      "rule": "name",
+      "line": 2,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "llegadas",
+        "line": 2
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 2
+     },
+     {
+      "rule": "atom",
+      "line": 2,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 2
+       },
+       {
+        "rule": "testlist_comp",
+        "line": 2,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 2,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Ana\"",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 2
+         },
+         {
+          "rule": "atom",
+          "line": 2,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Luis\"",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 2
+         },
+         {
+          "rule": "atom",
+          "line": 2,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Marta\"",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 2
+         },
+         {
+          "rule": "atom",
+          "line": 2,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Juan\"",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 2
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 3,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 3
+     },
+     {
+      "rule": "name",
+      "line": 3,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "nombre",
+        "line": 3
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 3
+     },
+     {
+      "rule": "name",
+      "line": 3,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "llegadas",
+        "line": 3
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 3
+     },
+     {
+      "rule": "block",
+      "line": 3,
+      "children": [
+       {
+        "rule": "atom_expr",
+        "line": 4,
+        "children": [
+         {
+          "rule": "name",
+          "line": 4,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "cola",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 4,
+          "children": [
+           {
+            "token": "DOT",
+            "text": ".",
+            "line": 4
+           },
+           {
+            "rule": "name",
+            "line": 4,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "append",
+              "line": 4
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 4,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 4
+           },
+           {
+            "rule": "name",
+            "line": 4,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "nombre",
+              "line": 4
+             }
+            ],
+            "chain": [
+             "arglist",
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 4
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt",
+         "testlist_star_expr",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       },
+       {
+        "rule": "atom_expr",
+        "line": 5,
+        "children": [
+         {
+          "rule": "name",
+          "line": 5,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "print",
+            "line": 5
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 5,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 5
+           },
+           {
+            "rule": "arglist",
+            "line": 5,
+            "children": [
+             {
+              "rule": "atom",
+              "line": 5,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\"Llega\"",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 5
+             },
+             {
+              "rule": "name",
+              "line": 5,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "nombre",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 5
+             },
+             {
+              "rule": "atom",
+              "line": 5,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\"- en espera:\"",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 5
+             },
+             {
+              "rule": "atom_expr",
+              "line": 5,
+              "children": [
+               {
+                "rule": "name",
+                "line": 5,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "len",
+                  "line": 5
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 5,
+                "children": [
+                 {
+                  "token": "OPEN_PAREN",
+                  "text": "(",
+                  "line": 5
+                 },
+                 {
+                  "rule": "name",
+                  "line": 5,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "cola",
+                    "line": 5
+                   }
+                  ],
+                  "chain": [
+                   "arglist",
+                   "argument",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_PAREN",
+                  "text": ")",
+                  "line": 5
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             }
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 5
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt",
+         "testlist_star_expr",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 7,
+    "children": [
+     {
+      "rule": "name",
+      "line": 7,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "atendidos",
+        "line": 7
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 7
+     },
+     {
+      "rule": "atom",
+      "line": 7,
+      "children": [
+       {
+        "token": "NUMBER",
+        "text": "0",
+        "line": 7
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "while_stmt",
+    "line": 8,
+    "children": [
+     {
+      "token": "WHILE",
+      "text": "while",
+      "line": 8
+     },
+     {
+      "rule": "comparison",
+      "line": 8,
+      "children": [
+       {
+        "rule": "atom_expr",
+        "line": 8,
+        "children": [
+         {
+          "rule": "name",
+          "line": 8,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "len",
+            "line": 8
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 8,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 8
+           },
+           {
+            "rule": "name",
+            "line": 8,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "cola",
+              "line": 8
+             }
+            ],
+            "chain": [
+             "arglist",
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 8
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr"
+        ]
+       },
+       {
+        "rule": "comp_op",
+        "line": 8,
+        "children": [
+         {
+          "token": "GREATER_THAN",
+          "text": ">",
+          "line": 8
+         }
+        ]
+       },
+       {
+        "rule": "atom",
+        "line": 8,
+        "children": [
+         {
+          "token": "NUMBER",
+          "text": "0",
+          "line": 8
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr",
+         "atom"
+        ]
+       }
+      ],
+      "chain": [
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 8
+     },
+     {
+      "rule": "block",
+      "line": 8,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 9,
+        "children": [
+         {
+          "rule": "name",
+          "line": 9,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "persona",
+            "line": 9
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 9
+         },
+         {
+          "rule": "atom_expr",
+          "line": 9,
+          "children": [
+           {
+            "rule": "name",
+            "line": 9,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "cola",
+              "line": 9
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 9,
+            "children": [
+             {
+              "token": "DOT",
+              "text": ".",
+              "line": 9
+             },
+             {
+              "rule": "name",
+              "line": 9,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "pop",
+                "line": 9
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 9,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 9
+             },
+             {
+              "rule": "atom",
+              "line": 9,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "0",
+                "line": 9
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 9
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "expr_stmt",
+        "line": 10,
+        "children": [
+         {
+          "rule": "name",
+          "line": 10,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "atendidos",
+            "line": 10
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "augassign",
+          "line": 10,
+          "children": [
+           {
+            "token": "ADD_ASSIGN",
+            "text": "+=",
+            "line": 10
+           }
+          ]
+         },
+         {
+          "rule": "atom",
+          "line": 10,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "1",
+            "line": 10
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "atom_expr",
+        "line": 11,
+        "children": [
+         {
+          "rule": "name",
+          "line": 11,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "print",
+            "line": 11
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 11,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 11
+           },
+           {
+            "rule": "arglist",
+            "line": 11,
+            "children": [
+             {
+              "rule": "atom",
+              "line": 11,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\"Atendiendo a\"",
+                "line": 11
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 11
+             },
+             {
+              "rule": "name",
+              "line": 11,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "persona",
+                "line": 11
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 11
+             },
+             {
+              "rule": "atom",
+              "line": 11,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\"- quedan:\"",
+                "line": 11
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 11
+             },
+             {
+              "rule": "name",
+              "line": 11,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "cola",
+                "line": 11
+               }
+              ],
+              "chain": [
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             }
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 11
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt",
+         "testlist_star_expr",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "while_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 12,
+    "children": [
+     {
+      "rule": "name",
+      "line": 12,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 12
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 12,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 12
+       },
+       {
+        "rule": "arglist",
+        "line": 12,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Total atendidos:\"",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "name",
+          "line": 12,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "atendidos",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 12
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "15_cola_turnos.py"
+}

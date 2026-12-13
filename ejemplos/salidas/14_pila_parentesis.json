@@ -1,0 +1,4282 @@
+{
+ "source": "def balanceado(texto):\n    pila = []\n    for caracter in texto:\n        if caracter == \"(\" or caracter == \"[\":\n            pila.append(caracter)\n        elif caracter == \")\" or caracter == \"]\":\n            if len(pila) == 0:\n                return False\n            tope = pila.pop()\n            if caracter == \")\" and tope != \"(\":\n                return False\n            if caracter == \"]\" and tope != \"[\":\n                return False\n    return len(pila) == 0\n\n\nprint(\"(a[1] + b) ->\", balanceado(\"(a[1] + b)\"))\nprint(\"([)] ->\", balanceado(\"([)]\"))\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 1,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a balanceado('(a[1] + b)')"
+  },
+  {
+   "step": 4,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 2,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 10: caracter = '('"
+  },
+  {
+   "step": 7,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 5,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es verdadera"
+  },
+  {
+   "step": 8,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 9,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "a"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 10: caracter = 'a'"
+  },
+  {
+   "step": 10,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "a"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 11,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "a"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es falsa"
+  },
+  {
+   "step": 12,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 3 de 10: caracter = '['"
+  },
+  {
+   "step": 13,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 5,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es verdadera"
+  },
+  {
+   "step": 14,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 15,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "1"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 4 de 10: caracter = '1'"
+  },
+  {
+   "step": 16,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "1"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 17,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "1"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es falsa"
+  },
+  {
+   "step": 18,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 5 de 10: caracter = ']'"
+  },
+  {
+   "step": 19,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 20,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 7,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es verdadera"
+  },
+  {
+   "step": 21,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 9,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «len(pila) == 0» es falsa"
+  },
+  {
+   "step": 22,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 10,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 23,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 12,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" and tope != \"(\"» es falsa"
+  },
+  {
+   "step": 24,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "]"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"]\" and tope != \"[\"» es falsa"
+  },
+  {
+   "step": 25,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": " "
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 6 de 10: caracter = ' '"
+  },
+  {
+   "step": 26,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": " "
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 27,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": " "
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es falsa"
+  },
+  {
+   "step": 28,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "+"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 7 de 10: caracter = '+'"
+  },
+  {
+   "step": 29,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "+"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 30,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "+"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es falsa"
+  },
+  {
+   "step": 31,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": " "
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 8 de 10: caracter = ' '"
+  },
+  {
+   "step": 32,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": " "
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 33,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": " "
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es falsa"
+  },
+  {
+   "step": 34,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "b"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 9 de 10: caracter = 'b'"
+  },
+  {
+   "step": 35,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "b"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 36,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": "b"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es falsa"
+  },
+  {
+   "step": 37,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 10 de 10: caracter = ')'"
+  },
+  {
+   "step": 38,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 39,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 7,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es verdadera"
+  },
+  {
+   "step": 40,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 9,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «len(pila) == 0» es falsa"
+  },
+  {
+   "step": 41,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 10,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 42,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 12,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \")\" and tope != \"(\"» es falsa"
+  },
+  {
+   "step": 43,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «caracter == \"]\" and tope != \"[\"» es falsa"
+  },
+  {
+   "step": 44,
+   "line": 14,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 14,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 10 iteración(es)"
+  },
+  {
+   "step": 45,
+   "line": 14,
+   "event": "return",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 14,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "(a[1] + b)"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 1
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "balanceado('(a[1] + b)') retorna True"
+  },
+  {
+   "step": 46,
+   "line": 17,
+   "event": "print",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 47,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 48,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 1,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "Llamada a balanceado('([)]')"
+  },
+  {
+   "step": 49,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 2,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 50,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 51,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "Iteración 1 de 4: caracter = '('"
+  },
+  {
+   "step": 52,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 5,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es verdadera"
+  },
+  {
+   "step": 53,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": "("
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 54,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "Iteración 2 de 4: caracter = '['"
+  },
+  {
+   "step": 55,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 5,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es verdadera"
+  },
+  {
+   "step": 56,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 3,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 57,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 4,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "Iteración 3 de 4: caracter = ')'"
+  },
+  {
+   "step": 58,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 6,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "La condición «caracter == \"(\" or caracter == \"[\"» es falsa"
+  },
+  {
+   "step": 59,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 7,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "La condición «caracter == \")\" or caracter == \"]\"» es verdadera"
+  },
+  {
+   "step": 60,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 9,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        },
+        {
+         "type": "str",
+         "value": "["
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "La condición «len(pila) == 0» es falsa"
+  },
+  {
+   "step": 61,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 10,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 62,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 11,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "La condición «caracter == \")\" and tope != \"(\"» es verdadera"
+  },
+  {
+   "step": 63,
+   "line": 11,
+   "event": "return",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [
+    {
+     "function": "balanceado",
+     "line": 11,
+     "locals": {
+      "texto": {
+       "type": "str",
+       "value": "([)]"
+      },
+      "pila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "str",
+         "value": "("
+        }
+       ],
+       "id": 2
+      },
+      "caracter": {
+       "type": "str",
+       "value": ")"
+      },
+      "tope": {
+       "type": "str",
+       "value": "["
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "(a[1] + b) -> True\n",
+   "error": null,
+   "detail": "balanceado('([)]') retorna False"
+  },
+  {
+   "step": 64,
+   "line": 18,
+   "event": "print",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [],
+   "output": "(a[1] + b) -> True\n([)] -> False\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 65,
+   "line": 18,
+   "event": "return",
+   "globals": {
+    "balanceado": {
+     "type": "function",
+     "value": "balanceado(texto)"
+    }
+   },
+   "stack": [],
+   "output": "(a[1] + b) -> True\n([)] -> False\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 65,
+  "lineCounts": {
+   "1": 1,
+   "2": 2,
+   "3": 14,
+   "4": 13,
+   "5": 4,
+   "6": 9,
+   "7": 3,
+   "9": 3,
+   "10": 3,
+   "11": 1,
+   "12": 2,
+   "14": 1,
+   "17": 1,
+   "18": 1
+  },
+  "callCounts": {
+   "balanceado": 2
+  },
+  "maxStackDepth": 1
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 18,
+   "codeLines": 16,
+   "functions": 1,
+   "loops": 1,
+   "conditionals": 5,
+   "maxNesting": 4,
+   "moduleComplexity": 1
+  },
+  "functions": [
+   {
+    "name": "balanceado",
+    "line": 1,
+    "endLine": 14,
+    "parameters": [
+     "texto"
+    ],
+    "complexity": 11,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "balanceado",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "texto",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 2,
+        "children": [
+         {
+          "rule": "name",
+          "line": 2,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "pila",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 2
+         },
+         {
+          "rule": "atom",
+          "line": 2,
+          "children": [
+           {
+            "token": "OPEN_BRACK",
+            "text": "[",
+            "line": 2
+           },
+           {
+            "token": "CLOSE_BRACK",
+            "text": "]",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "for_stmt",
+        "line": 3,
+        "children": [
+         {
+          "token": "FOR",
+          "text": "for",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "caracter",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "exprlist",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "IN",
+          "text": "in",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "texto",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 3
+         },
+         {
+          "rule": "if_stmt",
+          "line": 4,
+          "children": [
+           {
+            "token": "IF",
+            "text": "if",
+            "line": 4
+           },
+           {
+            "rule": "or_test",
+            "line": 4,
+            "children": [
+             {
+              "rule": "comparison",
+              "line": 4,
+              "children": [
+               {
+                "rule": "name",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "caracter",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "comp_op",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "EQUALS",
+                  "text": "==",
+                  "line": 4
+                 }
+                ]
+               },
+               {
+                "rule": "atom",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "STRING",
+                  "text": "\"(\"",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "and_test",
+               "not_test",
+               "comparison"
+              ]
+             },
+             {
+              "token": "OR",
+              "text": "or",
+              "line": 4
+             },
+             {
+              "rule": "comparison",
+              "line": 4,
+              "children": [
+               {
+                "rule": "name",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "caracter",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "comp_op",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "EQUALS",
+                  "text": "==",
+                  "line": 4
+                 }
+                ]
+               },
+               {
+                "rule": "atom",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "STRING",
+                  "text": "\"[\"",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "and_test",
+               "not_test",
+               "comparison"
+              ]
+             }
+            ],
+            "chain": [
+             "test",
+             "or_test"
+            ]
+           },
+           {
+            "token": "COLON",
+            "text": ":",
+            "line": 4
+           },
+           {
+            "rule": "atom_expr",
+            "line": 5,
+            "children": [
+             {
+              "rule": "name",
+              "line": 5,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "pila",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 5,
+              "children": [
+               {
+                "token": "DOT",
+                "text": ".",
+                "line": 5
+               },
+               {
+                "rule": "name",
+                "line": 5,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "append",
+                  "line": 5
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 5,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 5
+               },
+               {
+                "rule": "name",
+                "line": 5,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "caracter",
+                  "line": 5
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 5
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "block",
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt",
+             "testlist_star_expr",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr"
+            ]
+           },
+           {
+            "token": "ELIF",
+            "text": "elif",
+            "line": 6
+           },
+           {
+            "rule": "or_test",
+            "line": 6,
+            "children": [
+             {
+              "rule": "comparison",
+              "line": 6,
+              "children": [
+               {
+                "rule": "name",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "caracter",
+                  "line": 6
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "comp_op",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "EQUALS",
+                  "text": "==",
+                  "line": 6
+                 }
+                ]
+               },
+               {
+                "rule": "atom",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "STRING",
+                  "text": "\")\"",
+                  "line": 6
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "and_test",
+               "not_test",
+               "comparison"
+              ]
+             },
+             {
+              "token": "OR",
+              "text": "or",
+              "line": 6
+             },
+             {
+              "rule": "comparison",
+              "line": 6,
+              "children": [
+               {
+                "rule": "name",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "caracter",
+                  "line": 6
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "comp_op",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "EQUALS",
+                  "text": "==",
+                  "line": 6
+                 }
+                ]
+               },
+               {
+                "rule": "atom",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "STRING",
+                  "text": "\"]\"",
+                  "line": 6
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "and_test",
+               "not_test",
+               "comparison"
+              ]
+             }
+            ],
+            "chain": [
+             "test",
+             "or_test"
+            ]
+           },
+           {
+            "token": "COLON",
+            "text": ":",
+            "line": 6
+           },
+           {
+            "rule": "block",
+            "line": 6,
+            "children": [
+             {
+              "rule": "if_stmt",
+              "line": 7,
+              "children": [
+               {
+                "token": "IF",
+                "text": "if",
+                "line": 7
+               },
+               {
+                "rule": "comparison",
+                "line": 7,
+                "children": [
+                 {
+                  "rule": "atom_expr",
+                  "line": 7,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 7,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "len",
+                      "line": 7
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 7,
+                    "children": [
+                     {
+                      "token": "OPEN_PAREN",
+                      "text": "(",
+                      "line": 7
+                     },
+                     {
+                      "rule": "name",
+                      "line": 7,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "pila",
+                        "line": 7
+                       }
+                      ],
+                      "chain": [
+                       "arglist",
+                       "argument",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_PAREN",
+                      "text": ")",
+                      "line": 7
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr"
+                  ]
+                 },
+                 {
+                  "rule": "comp_op",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "EQUALS",
+                    "text": "==",
+                    "line": 7
+                   }
+                  ]
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "0",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison"
+                ]
+               },
+               {
+                "token": "COLON",
+                "text": ":",
+                "line": 7
+               },
+               {
+                "rule": "return_stmt",
+                "line": 8,
+                "children": [
+                 {
+                  "token": "RETURN",
+                  "text": "return",
+                  "line": 8
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "FALSE",
+                    "text": "False",
+                    "line": 8
+                   }
+                  ],
+                  "chain": [
+                   "testlist",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "block",
+                 "stmt",
+                 "simple_stmts",
+                 "simple_stmt",
+                 "flow_stmt",
+                 "return_stmt"
+                ]
+               }
+              ],
+              "chain": [
+               "stmt",
+               "compound_stmt",
+               "if_stmt"
+              ]
+             },
+             {
+              "rule": "expr_stmt",
+              "line": 9,
+              "children": [
+               {
+                "rule": "name",
+                "line": 9,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "tope",
+                  "line": 9
+                 }
+                ],
+                "chain": [
+                 "testlist_star_expr",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "ASSIGN",
+                "text": "=",
+                "line": 9
+               },
+               {
+                "rule": "atom_expr",
+                "line": 9,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 9,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "pila",
+                    "line": 9
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 9,
+                  "children": [
+                   {
+                    "token": "DOT",
+                    "text": ".",
+                    "line": 9
+                   },
+                   {
+                    "rule": "name",
+                    "line": 9,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "pop",
+                      "line": 9
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 9,
+                  "children": [
+                   {
+                    "token": "OPEN_PAREN",
+                    "text": "(",
+                    "line": 9
+                   },
+                   {
+                    "token": "CLOSE_PAREN",
+                    "text": ")",
+                    "line": 9
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "testlist_star_expr",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr"
+                ]
+               }
+              ],
+              "chain": [
+               "stmt",
+               "simple_stmts",
+               "simple_stmt",
+               "expr_stmt"
+              ]
+             },
+             {
+              "rule": "if_stmt",
+              "line": 10,
+              "children": [
+               {
+                "token": "IF",
+                "text": "if",
+                "line": 10
+               },
+               {
+                "rule": "and_test",
+                "line": 10,
+                "children": [
+                 {
+                  "rule": "comparison",
+                  "line": 10,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 10,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "caracter",
+                      "line": 10
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "comp_op",
+                    "line": 10,
+                    "children": [
+                     {
+                      "token": "EQUALS",
+                      "text": "==",
+                      "line": 10
+                     }
+                    ]
+                   },
+                   {
+                    "rule": "atom",
+                    "line": 10,
+                    "children": [
+                     {
+                      "token": "STRING",
+                      "text": "\")\"",
+                      "line": 10
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom"
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "not_test",
+                   "comparison"
+                  ]
+                 },
+                 {
+                  "token": "AND",
+                  "text": "and",
+                  "line": 10
+                 },
+                 {
+                  "rule": "comparison",
+                  "line": 10,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 10,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "tope",
+                      "line": 10
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "comp_op",
+                    "line": 10,
+                    "children": [
+                     {
+                      "token": "NOT_EQ_2",
+                      "text": "!=",
+                      "line": 10
+                     }
+                    ]
+                   },
+                   {
+                    "rule": "atom",
+                    "line": 10,
+                    "children": [
+                     {
+                      "token": "STRING",
+                      "text": "\"(\"",
+                      "line": 10
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom"
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "not_test",
+                   "comparison"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test"
+                ]
+               },
+               {
+                "token": "COLON",
+                "text": ":",
+                "line": 10
+               },
+               {
+                "rule": "return_stmt",
+                "line": 11,
+                "children": [
+                 {
+                  "token": "RETURN",
+                  "text": "return",
+                  "line": 11
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 11,
+                  "children": [
+                   {
+                    "token": "FALSE",
+                    "text": "False",
+                    "line": 11
+                   }
+                  ],
+                  "chain": [
+                   "testlist",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "block",
+                 "stmt",
+                 "simple_stmts",
+                 "simple_stmt",
+                 "flow_stmt",
+                 "return_stmt"
+                ]
+               }
+              ],
+              "chain": [
+               "stmt",
+               "compound_stmt",
+               "if_stmt"
+              ]
+             },
+             {
+              "rule": "if_stmt",
+              "line": 12,
+              "children": [
+               {
+                "token": "IF",
+                "text": "if",
+                "line": 12
+               },
+               {
+                "rule": "and_test",
+                "line": 12,
+                "children": [
+                 {
+                  "rule": "comparison",
+                  "line": 12,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 12,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "caracter",
+                      "line": 12
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "comp_op",
+                    "line": 12,
+                    "children": [
+                     {
+                      "token": "EQUALS",
+                      "text": "==",
+                      "line": 12
+                     }
+                    ]
+                   },
+                   {
+                    "rule": "atom",
+                    "line": 12,
+                    "children": [
+                     {
+                      "token": "STRING",
+                      "text": "\"]\"",
+                      "line": 12
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom"
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "not_test",
+                   "comparison"
+                  ]
+                 },
+                 {
+                  "token": "AND",
+                  "text": "and",
+                  "line": 12
+                 },
+                 {
+                  "rule": "comparison",
+                  "line": 12,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 12,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "tope",
+                      "line": 12
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "comp_op",
+                    "line": 12,
+                    "children": [
+                     {
+                      "token": "NOT_EQ_2",
+                      "text": "!=",
+                      "line": 12
+                     }
+                    ]
+                   },
+                   {
+                    "rule": "atom",
+                    "line": 12,
+                    "children": [
+                     {
+                      "token": "STRING",
+                      "text": "\"[\"",
+                      "line": 12
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom"
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "not_test",
+                   "comparison"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test"
+                ]
+               },
+               {
+                "token": "COLON",
+                "text": ":",
+                "line": 12
+               },
+               {
+                "rule": "return_stmt",
+                "line": 13,
+                "children": [
+                 {
+                  "token": "RETURN",
+                  "text": "return",
+                  "line": 13
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 13,
+                  "children": [
+                   {
+                    "token": "FALSE",
+                    "text": "False",
+                    "line": 13
+                   }
+                  ],
+                  "chain": [
+                   "testlist",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "block",
+                 "stmt",
+                 "simple_stmts",
+                 "simple_stmt",
+                 "flow_stmt",
+                 "return_stmt"
+                ]
+               }
+              ],
+              "chain": [
+               "stmt",
+               "compound_stmt",
+               "if_stmt"
+              ]
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "block",
+           "stmt",
+           "compound_stmt",
+           "if_stmt"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "for_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 14,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 14
+         },
+         {
+          "rule": "comparison",
+          "line": 14,
+          "children": [
+           {
+            "rule": "atom_expr",
+            "line": 14,
+            "children": [
+             {
+              "rule": "name",
+              "line": 14,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "len",
+                "line": 14
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 14,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 14
+               },
+               {
+                "rule": "name",
+                "line": 14,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "pila",
+                  "line": 14
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 14
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr"
+            ]
+           },
+           {
+            "rule": "comp_op",
+            "line": 14,
+            "children": [
+             {
+              "token": "EQUALS",
+              "text": "==",
+              "line": 14
+             }
+            ]
+           },
+           {
+            "rule": "atom",
+            "line": 14,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "0",
+              "line": 14
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 17,
+    "children": [
+     {
+      "rule": "name",
+      "line": 17,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 17
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 17,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 17
+       },
+       {
+        "rule": "arglist",
+        "line": 17,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 17,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"(a[1] + b) ->\"",
+            "line": 17
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 17
+         },
+         {
+          "rule": "atom_expr",
+          "line": 17,
+          "children": [
+           {
+            "rule": "name",
+            "line": 17,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "balanceado",
+              "line": 17
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 17,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 17
+             },
+             {
+              "rule": "atom",
+              "line": 17,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\"(a[1] + b)\"",
+                "line": 17
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 17
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 17
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 18,
+    "children": [
+     {
+      "rule": "name",
+      "line": 18,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 18
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 18,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 18
+       },
+       {
+        "rule": "arglist",
+        "line": 18,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 18,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"([)] ->\"",
+            "line": 18
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 18
+         },
+         {
+          "rule": "atom_expr",
+          "line": 18,
+          "children": [
+           {
+            "rule": "name",
+            "line": 18,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "balanceado",
+              "line": 18
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 18,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 18
+             },
+             {
+              "rule": "atom",
+              "line": 18,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\"([)]\"",
+                "line": 18
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 18
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 18
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "14_pila_parentesis.py"
+}

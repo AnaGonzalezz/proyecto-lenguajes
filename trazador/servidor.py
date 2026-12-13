@@ -17,25 +17,50 @@ LOCAL_HOSTS = ("127.0.0.1", "localhost")
 LANDING_ROUTES = ("/", "/index.html", "/inicio")
 APP_ROUTES = ("/app", "/app/", "/visor.html")
 
+FONTS_DIRECTORY = TEMPLATE_PATH.parent / "fuentes"
+FONT_PREFIX = "/fuentes/"
+
+CATEGORY_ORDER = ("Fundamentos", "Estructuras de datos", "Ordenamiento", "Búsqueda y recursión", "Errores y análisis")
+
 EXAMPLE_DESCRIPTIONS = {
-    "01_euclides.py": ("Máximo común divisor", "El algoritmo de Euclides con un ciclo while y decisiones if/elif/else."),
-    "02_factorial.py": ("Factorial recursivo", "Mira cómo crece y se vacía la pila de llamadas en una recursión."),
-    "03_fibonacci.py": ("Fibonacci", "La recursión doble se despliega como un árbol de llamadas."),
-    "04_burbuja.py": ("Ordenamiento burbuja", "Observa cómo se intercambian los elementos de la lista hasta quedar ordenada."),
-    "05_busqueda_binaria.py": ("Búsqueda binaria", "Los índices izquierda, medio y derecha acorralan al valor buscado."),
-    "06_suma_lista.py": ("Suma de una lista", "Recorrido con for, append y una función acumuladora."),
-    "07_for_range.py": ("Recorridos con range", "range con inicio, fin y paso negativo, y construcción de cadenas."),
-    "08_error_indice.py": ("Error de índice", "Un error típico: acceder a una posición que no existe en la lista."),
-    "09_advertencias.py": ("Análisis estático", "Recursión mutua, código inalcanzable y nombres mal escritos detectados sin ejecutar."),
+    "01_euclides.py": ("Fundamentos", "Máximo común divisor (Euclides)", "El algoritmo de Euclides con un ciclo while y decisiones if/elif/else."),
+    "02_factorial.py": ("Búsqueda y recursión", "Factorial recursivo", "Mira cómo crece y se vacía la pila de llamadas en una recursión."),
+    "03_fibonacci.py": ("Búsqueda y recursión", "Fibonacci recursivo", "La recursión doble se despliega como un árbol de llamadas."),
+    "04_burbuja.py": ("Ordenamiento", "Ordenamiento burbuja", "Compara vecinos e intercambia hasta que la lista queda ordenada."),
+    "05_busqueda_binaria.py": ("Búsqueda y recursión", "Búsqueda binaria", "Los índices izquierda, medio y derecha acorralan al valor buscado."),
+    "06_suma_lista.py": ("Fundamentos", "Suma de una lista", "Recorrido con for, append y una función acumuladora."),
+    "07_for_range.py": ("Fundamentos", "Ciclos con range", "range con inicio, fin y paso negativo, y construcción de cadenas."),
+    "08_error_indice.py": ("Errores y análisis", "Error: índice fuera de rango", "Un error típico: acceder a una posición que no existe en la lista."),
+    "09_advertencias.py": ("Errores y análisis", "Advertencias del análisis estático", "Recursión mutua, código inalcanzable y nombres mal escritos detectados sin ejecutar."),
+    "10_seleccion.py": ("Ordenamiento", "Ordenamiento por selección", "En cada vuelta busca el mínimo de lo que falta y lo lleva a su lugar."),
+    "11_insercion.py": ("Ordenamiento", "Ordenamiento por inserción", "Desplaza los mayores a la derecha para insertar cada elemento en su sitio."),
+    "12_quicksort.py": ("Ordenamiento", "Ordenamiento rápido (quicksort)", "Particiona alrededor de un pivote y ordena cada mitad recursivamente."),
+    "13_merge_sort.py": ("Ordenamiento", "Ordenamiento por mezcla (merge sort)", "Divide la lista en mitades, las ordena y las mezcla en una sola."),
+    "14_pila_parentesis.py": ("Estructuras de datos", "Pila: paréntesis balanceados", "Una pila con append y pop decide si cada cierre tiene su apertura."),
+    "15_cola_turnos.py": ("Estructuras de datos", "Cola: turnos de atención", "Quien llega primero se atiende primero: append al final y pop(0) al frente."),
+    "16_matriz.py": ("Estructuras de datos", "Matriz: transponer filas y columnas", "Listas de listas recorridas por filas y columnas."),
+    "17_lista_enlazada.py": ("Estructuras de datos", "Lista enlazada con nodos", "Nodos con valor y siguiente; insertar es cambiar un enlace."),
+    "18_hanoi.py": ("Búsqueda y recursión", "Torres de Hanoi", "Tres llamadas por disco: la recursión clásica que se resuelve sola."),
 }
+
+
+def readable_title(stem):
+    words = stem.split("_")
+    if words and words[0].isdigit():
+        words = words[1:]
+    text = " ".join(words) or stem
+    return text[:1].upper() + text[1:]
 
 
 def list_examples():
     examples = []
     for path in sorted(EXAMPLES_DIRECTORY.glob("*.py")):
-        title, description = EXAMPLE_DESCRIPTIONS.get(path.name, (path.stem.replace("_", " "), ""))
+        category, title, description = EXAMPLE_DESCRIPTIONS.get(
+            path.name, ("Fundamentos", readable_title(path.stem), "")
+        )
         examples.append({
             "nombre": path.name,
+            "categoria": category,
             "titulo": title,
             "descripcion": description,
             "codigo": path.read_text(encoding="utf-8"),
@@ -71,6 +96,13 @@ class TracerRequestHandler(BaseHTTPRequestHandler):
     def send_page(self, path):
         self.send_bytes(HTTPStatus.OK, path.read_bytes(), "text/html; charset=utf-8")
 
+    def send_font(self, name):
+        allowed = {font.name for font in FONTS_DIRECTORY.glob("*.woff2")}
+        if name not in allowed:
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
+            return
+        self.send_bytes(HTTPStatus.OK, (FONTS_DIRECTORY / name).read_bytes(), "font/woff2")
+
     def host_allowed(self):
         port = self.server.server_address[1]
         return self.headers.get("Host", "") in {f"{host}:{port}" for host in LOCAL_HOSTS}
@@ -94,6 +126,8 @@ class TracerRequestHandler(BaseHTTPRequestHandler):
             self.send_page(LANDING_PATH)
         elif path in APP_ROUTES:
             self.send_page(TEMPLATE_PATH)
+        elif path.startswith(FONT_PREFIX):
+            self.send_font(path[len(FONT_PREFIX):])
         elif path == "/api/ejemplos":
             self.send_json(HTTPStatus.OK, list_examples())
         else:

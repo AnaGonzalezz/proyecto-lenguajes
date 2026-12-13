@@ -1,0 +1,7693 @@
+{
+ "source": "def transpuesta(matriz):\n    filas = len(matriz)\n    columnas = len(matriz[0])\n    resultado = []\n    for j in range(columnas):\n        fila = []\n        for i in range(filas):\n            fila.append(matriz[i][j])\n        resultado.append(fila)\n    return resultado\n\n\nm = [[1, 2, 3], [4, 5, 6]]\nt = transpuesta(m)\nfor fila in t:\n    print(fila)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 13,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 14,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 1,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a transpuesta([[1, 2, 3], [4, 5, 6]])"
+  },
+  {
+   "step": 5,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 2,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 3,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 7,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 4,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 8,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 5,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 9,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 6,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 3: j = 0"
+  },
+  {
+   "step": 10,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [],
+       "id": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 11,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 8,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 2: i = 0"
+  },
+  {
+   "step": 12,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        }
+       ],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 13,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 8,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        }
+       ],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 2: i = 1"
+  },
+  {
+   "step": 14,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 15,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 9,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 2 iteración(es)"
+  },
+  {
+   "step": 16,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 5,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 17,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 6,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 3: j = 1"
+  },
+  {
+   "step": 18,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 19,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 8,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 2: i = 0"
+  },
+  {
+   "step": 20,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 21,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 8,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 2: i = 1"
+  },
+  {
+   "step": 22,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 23,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 9,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 2 iteración(es)"
+  },
+  {
+   "step": 24,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 5,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 25,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 6,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 3 de 3: j = 2"
+  },
+  {
+   "step": 26,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 8,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 2: i = 0"
+  },
+  {
+   "step": 28,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 29,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 8,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 2: i = 1"
+  },
+  {
+   "step": 30,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 7,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 31,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 9,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 2 iteración(es)"
+  },
+  {
+   "step": 32,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 5,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 3
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 7
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 33,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 10,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 3
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 7
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 3 iteración(es)"
+  },
+  {
+   "step": 34,
+   "line": 10,
+   "event": "return",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "transpuesta",
+     "line": 10,
+     "locals": {
+      "matriz": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 3
+          }
+         ],
+         "id": 2
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 4
+          },
+          {
+           "type": "int",
+           "value": 5
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 3
+        }
+       ],
+       "id": 1
+      },
+      "filas": {
+       "type": "int",
+       "value": 2
+      },
+      "columnas": {
+       "type": "int",
+       "value": 3
+      },
+      "resultado": {
+       "type": "list",
+       "value": [
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 1
+          },
+          {
+           "type": "int",
+           "value": 4
+          }
+         ],
+         "id": 5
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 2
+          },
+          {
+           "type": "int",
+           "value": 5
+          }
+         ],
+         "id": 6
+        },
+        {
+         "type": "list",
+         "value": [
+          {
+           "type": "int",
+           "value": 3
+          },
+          {
+           "type": "int",
+           "value": 6
+          }
+         ],
+         "id": 7
+        }
+       ],
+       "id": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      },
+      "fila": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "list",
+      "value": [
+       {
+        "type": "list",
+        "value": [
+         {
+          "type": "int",
+          "value": 1
+         },
+         {
+          "type": "int",
+          "value": 4
+         }
+        ],
+        "id": 5
+       },
+       {
+        "type": "list",
+        "value": [
+         {
+          "type": "int",
+          "value": 2
+         },
+         {
+          "type": "int",
+          "value": 5
+         }
+        ],
+        "id": 6
+       },
+       {
+        "type": "list",
+        "value": [
+         {
+          "type": "int",
+          "value": 3
+         },
+         {
+          "type": "int",
+          "value": 6
+         }
+        ],
+        "id": 7
+       }
+      ],
+      "id": 4
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "transpuesta([[1, 2, 3], [4, 5, 6]]) retorna [[1, 4], [2, 5], [3, 6]]"
+  },
+  {
+   "step": 35,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 36,
+   "line": 16,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      }
+     ],
+     "id": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 3: fila = [1, 4]"
+  },
+  {
+   "step": 37,
+   "line": 16,
+   "event": "print",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      }
+     ],
+     "id": 5
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 38,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      }
+     ],
+     "id": 5
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 39,
+   "line": 16,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 6
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n",
+   "error": null,
+   "detail": "Iteración 2 de 3: fila = [2, 5]"
+  },
+  {
+   "step": 40,
+   "line": 16,
+   "event": "print",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 6
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n[2, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 41,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 6
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n[2, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 42,
+   "line": 16,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 6
+      }
+     ],
+     "id": 7
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n[2, 5]\n",
+   "error": null,
+   "detail": "Iteración 3 de 3: fila = [3, 6]"
+  },
+  {
+   "step": 43,
+   "line": 16,
+   "event": "print",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 6
+      }
+     ],
+     "id": 7
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n[2, 5]\n[3, 6]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 44,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 6
+      }
+     ],
+     "id": 7
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n[2, 5]\n[3, 6]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 45,
+   "line": 15,
+   "event": "return",
+   "globals": {
+    "transpuesta": {
+     "type": "function",
+     "value": "transpuesta(matriz)"
+    },
+    "m": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        }
+       ],
+       "id": 2
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 3
+      }
+     ],
+     "id": 1
+    },
+    "t": {
+     "type": "list",
+     "value": [
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 4
+        }
+       ],
+       "id": 5
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 6
+      },
+      {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 6
+        }
+       ],
+       "id": 7
+      }
+     ],
+     "id": 4
+    },
+    "fila": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 6
+      }
+     ],
+     "id": 7
+    }
+   },
+   "stack": [],
+   "output": "[1, 4]\n[2, 5]\n[3, 6]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 3 iteración(es). Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 45,
+  "lineCounts": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 4,
+   "6": 3,
+   "7": 9,
+   "8": 6,
+   "9": 3,
+   "10": 1,
+   "13": 1,
+   "14": 1,
+   "15": 4,
+   "16": 3
+  },
+  "callCounts": {
+   "transpuesta": 1
+  },
+  "maxStackDepth": 1
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 16,
+   "codeLines": 14,
+   "functions": 1,
+   "loops": 3,
+   "conditionals": 0,
+   "maxNesting": 3,
+   "moduleComplexity": 2
+  },
+  "functions": [
+   {
+    "name": "transpuesta",
+    "line": 1,
+    "endLine": 10,
+    "parameters": [
+     "matriz"
+    ],
+    "complexity": 3,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "transpuesta",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "matriz",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 2,
+        "children": [
+         {
+          "rule": "name",
+          "line": 2,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "filas",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 2
+         },
+         {
+          "rule": "atom_expr",
+          "line": 2,
+          "children": [
+           {
+            "rule": "name",
+            "line": 2,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "len",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 2,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 2
+             },
+             {
+              "rule": "name",
+              "line": 2,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "matriz",
+                "line": 2
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 2
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "expr_stmt",
+        "line": 3,
+        "children": [
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "columnas",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 3
+         },
+         {
+          "rule": "atom_expr",
+          "line": 3,
+          "children": [
+           {
+            "rule": "name",
+            "line": 3,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "len",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 3,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 3
+             },
+             {
+              "rule": "atom_expr",
+              "line": 3,
+              "children": [
+               {
+                "rule": "name",
+                "line": 3,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "matriz",
+                  "line": 3
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 3,
+                "children": [
+                 {
+                  "token": "OPEN_BRACK",
+                  "text": "[",
+                  "line": 3
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 3,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "0",
+                    "line": 3
+                   }
+                  ],
+                  "chain": [
+                   "subscriptlist",
+                   "subscript_",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_BRACK",
+                  "text": "]",
+                  "line": 3
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 3
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "expr_stmt",
+        "line": 4,
+        "children": [
+         {
+          "rule": "name",
+          "line": 4,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "resultado",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 4
+         },
+         {
+          "rule": "atom",
+          "line": 4,
+          "children": [
+           {
+            "token": "OPEN_BRACK",
+            "text": "[",
+            "line": 4
+           },
+           {
+            "token": "CLOSE_BRACK",
+            "text": "]",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "for_stmt",
+        "line": 5,
+        "children": [
+         {
+          "token": "FOR",
+          "text": "for",
+          "line": 5
+         },
+         {
+          "rule": "name",
+          "line": 5,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "j",
+            "line": 5
+           }
+          ],
+          "chain": [
+           "exprlist",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "IN",
+          "text": "in",
+          "line": 5
+         },
+         {
+          "rule": "atom_expr",
+          "line": 5,
+          "children": [
+           {
+            "rule": "name",
+            "line": 5,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "range",
+              "line": 5
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 5,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 5
+             },
+             {
+              "rule": "name",
+              "line": 5,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "columnas",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 5
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 5
+         },
+         {
+          "rule": "block",
+          "line": 5,
+          "children": [
+           {
+            "rule": "expr_stmt",
+            "line": 6,
+            "children": [
+             {
+              "rule": "name",
+              "line": 6,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "fila",
+                "line": 6
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "ASSIGN",
+              "text": "=",
+              "line": 6
+             },
+             {
+              "rule": "atom",
+              "line": 6,
+              "children": [
+               {
+                "token": "OPEN_BRACK",
+                "text": "[",
+                "line": 6
+               },
+               {
+                "token": "CLOSE_BRACK",
+                "text": "]",
+                "line": 6
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt"
+            ]
+           },
+           {
+            "rule": "for_stmt",
+            "line": 7,
+            "children": [
+             {
+              "token": "FOR",
+              "text": "for",
+              "line": 7
+             },
+             {
+              "rule": "name",
+              "line": 7,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "i",
+                "line": 7
+               }
+              ],
+              "chain": [
+               "exprlist",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "IN",
+              "text": "in",
+              "line": 7
+             },
+             {
+              "rule": "atom_expr",
+              "line": 7,
+              "children": [
+               {
+                "rule": "name",
+                "line": 7,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "range",
+                  "line": 7
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 7,
+                "children": [
+                 {
+                  "token": "OPEN_PAREN",
+                  "text": "(",
+                  "line": 7
+                 },
+                 {
+                  "rule": "name",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "filas",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "arglist",
+                   "argument",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_PAREN",
+                  "text": ")",
+                  "line": 7
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "testlist",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             },
+             {
+              "token": "COLON",
+              "text": ":",
+              "line": 7
+             },
+             {
+              "rule": "atom_expr",
+              "line": 8,
+              "children": [
+               {
+                "rule": "name",
+                "line": 8,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "fila",
+                  "line": 8
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 8,
+                "children": [
+                 {
+                  "token": "DOT",
+                  "text": ".",
+                  "line": 8
+                 },
+                 {
+                  "rule": "name",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "append",
+                    "line": 8
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 8,
+                "children": [
+                 {
+                  "token": "OPEN_PAREN",
+                  "text": "(",
+                  "line": 8
+                 },
+                 {
+                  "rule": "atom_expr",
+                  "line": 8,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "matriz",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 8
+                     },
+                     {
+                      "rule": "name",
+                      "line": 8,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "i",
+                        "line": 8
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 8
+                     }
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 8
+                     },
+                     {
+                      "rule": "name",
+                      "line": 8,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "j",
+                        "line": 8
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 8
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "arglist",
+                   "argument",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_PAREN",
+                  "text": ")",
+                  "line": 8
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "block",
+               "stmt",
+               "simple_stmts",
+               "simple_stmt",
+               "expr_stmt",
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "compound_stmt",
+             "for_stmt"
+            ]
+           },
+           {
+            "rule": "atom_expr",
+            "line": 9,
+            "children": [
+             {
+              "rule": "name",
+              "line": 9,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "resultado",
+                "line": 9
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 9,
+              "children": [
+               {
+                "token": "DOT",
+                "text": ".",
+                "line": 9
+               },
+               {
+                "rule": "name",
+                "line": 9,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "append",
+                  "line": 9
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 9,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 9
+               },
+               {
+                "rule": "name",
+                "line": 9,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "fila",
+                  "line": 9
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 9
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt",
+             "testlist_star_expr",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr"
+            ]
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "for_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 10,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 10
+         },
+         {
+          "rule": "name",
+          "line": 10,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "resultado",
+            "line": 10
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 13,
+    "children": [
+     {
+      "rule": "name",
+      "line": 13,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "m",
+        "line": 13
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 13
+     },
+     {
+      "rule": "atom",
+      "line": 13,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 13
+       },
+       {
+        "rule": "testlist_comp",
+        "line": 13,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 13,
+          "children": [
+           {
+            "token": "OPEN_BRACK",
+            "text": "[",
+            "line": 13
+           },
+           {
+            "rule": "testlist_comp",
+            "line": 13,
+            "children": [
+             {
+              "rule": "atom",
+              "line": 13,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "1",
+                "line": 13
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 13
+             },
+             {
+              "rule": "atom",
+              "line": 13,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "2",
+                "line": 13
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 13
+             },
+             {
+              "rule": "atom",
+              "line": 13,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "3",
+                "line": 13
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ]
+           },
+           {
+            "token": "CLOSE_BRACK",
+            "text": "]",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 13
+         },
+         {
+          "rule": "atom",
+          "line": 13,
+          "children": [
+           {
+            "token": "OPEN_BRACK",
+            "text": "[",
+            "line": 13
+           },
+           {
+            "rule": "testlist_comp",
+            "line": 13,
+            "children": [
+             {
+              "rule": "atom",
+              "line": 13,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "4",
+                "line": 13
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 13
+             },
+             {
+              "rule": "atom",
+              "line": 13,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "5",
+                "line": 13
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "COMMA",
+              "text": ",",
+              "line": 13
+             },
+             {
+              "rule": "atom",
+              "line": 13,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "6",
+                "line": 13
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ]
+           },
+           {
+            "token": "CLOSE_BRACK",
+            "text": "]",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 13
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 14,
+    "children": [
+     {
+      "rule": "name",
+      "line": 14,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "t",
+        "line": 14
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 14
+     },
+     {
+      "rule": "atom_expr",
+      "line": 14,
+      "children": [
+       {
+        "rule": "name",
+        "line": 14,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "transpuesta",
+          "line": 14
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 14,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 14
+         },
+         {
+          "rule": "name",
+          "line": 14,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "m",
+            "line": 14
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 14
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 15,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 15
+     },
+     {
+      "rule": "name",
+      "line": 15,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "fila",
+        "line": 15
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 15
+     },
+     {
+      "rule": "name",
+      "line": 15,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "t",
+        "line": 15
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 15
+     },
+     {
+      "rule": "atom_expr",
+      "line": 16,
+      "children": [
+       {
+        "rule": "name",
+        "line": 16,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "print",
+          "line": 16
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 16,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 16
+         },
+         {
+          "rule": "name",
+          "line": 16,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "fila",
+            "line": 16
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 16
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   }
+  ]
+ },
+ "file": "16_matriz.py"
+}

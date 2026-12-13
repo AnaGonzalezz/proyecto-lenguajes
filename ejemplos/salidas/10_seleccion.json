@@ -1,0 +1,7954 @@
+{
+ "source": "def seleccion(lista):\n    n = len(lista)\n    for i in range(n - 1):\n        minimo = i\n        for j in range(i + 1, n):\n            if lista[j] < lista[minimo]:\n                minimo = j\n        lista[i], lista[minimo] = lista[minimo], lista[i]\n    return lista\n\n\nnumeros = [29, 10, 14, 37, 13, 5]\nprint(\"Antes:\", numeros)\nseleccion(numeros)\nprint(\"Después:\", numeros)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 13,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 13,
+   "event": "print",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 14,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 1,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Llamada a seleccion([29, 10, 14, 37, 13, 5])"
+  },
+  {
+   "step": 7,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 8,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 9,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 1 de 5: i = 0"
+  },
+  {
+   "step": 10,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 11,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 0
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 1 de 5: j = 1"
+  },
+  {
+   "step": 12,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 0
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es verdadera"
+  },
+  {
+   "step": 13,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 14,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 2 de 5: j = 2"
+  },
+  {
+   "step": 15,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 16,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 3 de 5: j = 3"
+  },
+  {
+   "step": 17,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 18,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 4 de 5: j = 4"
+  },
+  {
+   "step": 19,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 20,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 5 de 5: j = 5"
+  },
+  {
+   "step": 21,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es verdadera"
+  },
+  {
+   "step": 22,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 23,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 5
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 5 iteración(es)"
+  },
+  {
+   "step": 24,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 0
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 25,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 2 de 5: i = 1"
+  },
+  {
+   "step": 26,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 1 de 4: j = 2"
+  },
+  {
+   "step": 28,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 29,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 2 de 4: j = 3"
+  },
+  {
+   "step": 30,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 31,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 3 de 4: j = 4"
+  },
+  {
+   "step": 32,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 33,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 4 de 4: j = 5"
+  },
+  {
+   "step": 34,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 35,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 4 iteración(es)"
+  },
+  {
+   "step": 36,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 37,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 3 de 5: i = 2"
+  },
+  {
+   "step": 38,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 39,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 1 de 3: j = 3"
+  },
+  {
+   "step": 40,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 41,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 2 de 3: j = 4"
+  },
+  {
+   "step": 42,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es verdadera"
+  },
+  {
+   "step": 43,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 44,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 3 de 3: j = 5"
+  },
+  {
+   "step": 45,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 46,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 3 iteración(es)"
+  },
+  {
+   "step": 47,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 48,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 4 de 5: i = 3"
+  },
+  {
+   "step": 49,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 50,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 1 de 2: j = 4"
+  },
+  {
+   "step": 51,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es verdadera"
+  },
+  {
+   "step": 52,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 53,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 2 de 2: j = 5"
+  },
+  {
+   "step": 54,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es falsa"
+  },
+  {
+   "step": 55,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 2 iteración(es)"
+  },
+  {
+   "step": 56,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 57,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 5 de 5: i = 4"
+  },
+  {
+   "step": 58,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 59,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "Iteración 1 de 1: j = 5"
+  },
+  {
+   "step": 60,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 4
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "La condición «lista[j] < lista[minimo]» es verdadera"
+  },
+  {
+   "step": 61,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 62,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 37
+      },
+      {
+       "type": "int",
+       "value": 29
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 37
+        },
+        {
+         "type": "int",
+         "value": 29
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 1 iteración(es)"
+  },
+  {
+   "step": 63,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 37
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 37
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 64,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 37
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 9,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 37
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 5 iteración(es)"
+  },
+  {
+   "step": 65,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 37
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "seleccion",
+     "line": 9,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 13
+        },
+        {
+         "type": "int",
+         "value": 14
+        },
+        {
+         "type": "int",
+         "value": 29
+        },
+        {
+         "type": "int",
+         "value": 37
+        }
+       ],
+       "id": 1
+      },
+      "n": {
+       "type": "int",
+       "value": 6
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "minimo": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": {
+      "type": "list",
+      "value": [
+       {
+        "type": "int",
+        "value": 5
+       },
+       {
+        "type": "int",
+        "value": 10
+       },
+       {
+        "type": "int",
+        "value": 13
+       },
+       {
+        "type": "int",
+        "value": 14
+       },
+       {
+        "type": "int",
+        "value": 29
+       },
+       {
+        "type": "int",
+        "value": 37
+       }
+      ],
+      "id": 1
+     }
+    }
+   ],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": "seleccion([29, 10, 14, 37, 13, 5]) retorna [5, 10, 13, 14, 29, 37]"
+  },
+  {
+   "step": 66,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 37
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 67,
+   "line": 15,
+   "event": "print",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 37
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\nDespués: [5, 10, 13, 14, 29, 37]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 68,
+   "line": 15,
+   "event": "return",
+   "globals": {
+    "seleccion": {
+     "type": "function",
+     "value": "seleccion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 13
+      },
+      {
+       "type": "int",
+       "value": 14
+      },
+      {
+       "type": "int",
+       "value": 29
+      },
+      {
+       "type": "int",
+       "value": 37
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [29, 10, 14, 37, 13, 5]\nDespués: [5, 10, 13, 14, 29, 37]\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 68,
+  "lineCounts": {
+   "1": 1,
+   "2": 1,
+   "3": 6,
+   "4": 5,
+   "5": 20,
+   "6": 15,
+   "7": 5,
+   "8": 5,
+   "9": 1,
+   "12": 1,
+   "13": 1,
+   "14": 1,
+   "15": 1
+  },
+  "callCounts": {
+   "seleccion": 1
+  },
+  "maxStackDepth": 1
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 15,
+   "codeLines": 13,
+   "functions": 1,
+   "loops": 2,
+   "conditionals": 1,
+   "maxNesting": 4,
+   "moduleComplexity": 1
+  },
+  "functions": [
+   {
+    "name": "seleccion",
+    "line": 1,
+    "endLine": 9,
+    "parameters": [
+     "lista"
+    ],
+    "complexity": 4,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "seleccion",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "lista",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 2,
+        "children": [
+         {
+          "rule": "name",
+          "line": 2,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "n",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 2
+         },
+         {
+          "rule": "atom_expr",
+          "line": 2,
+          "children": [
+           {
+            "rule": "name",
+            "line": 2,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "len",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 2,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 2
+             },
+             {
+              "rule": "name",
+              "line": 2,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "lista",
+                "line": 2
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 2
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "for_stmt",
+        "line": 3,
+        "children": [
+         {
+          "token": "FOR",
+          "text": "for",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "i",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "exprlist",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "IN",
+          "text": "in",
+          "line": 3
+         },
+         {
+          "rule": "atom_expr",
+          "line": 3,
+          "children": [
+           {
+            "rule": "name",
+            "line": 3,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "range",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 3,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 3
+             },
+             {
+              "rule": "expr",
+              "line": 3,
+              "children": [
+               {
+                "rule": "name",
+                "line": 3,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "n",
+                  "line": 3
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "MINUS",
+                "text": "-",
+                "line": 3
+               },
+               {
+                "rule": "atom",
+                "line": 3,
+                "children": [
+                 {
+                  "token": "NUMBER",
+                  "text": "1",
+                  "line": 3
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 3
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 3
+         },
+         {
+          "rule": "block",
+          "line": 3,
+          "children": [
+           {
+            "rule": "expr_stmt",
+            "line": 4,
+            "children": [
+             {
+              "rule": "name",
+              "line": 4,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "minimo",
+                "line": 4
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "ASSIGN",
+              "text": "=",
+              "line": 4
+             },
+             {
+              "rule": "name",
+              "line": 4,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "i",
+                "line": 4
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt"
+            ]
+           },
+           {
+            "rule": "for_stmt",
+            "line": 5,
+            "children": [
+             {
+              "token": "FOR",
+              "text": "for",
+              "line": 5
+             },
+             {
+              "rule": "name",
+              "line": 5,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "j",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "exprlist",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "IN",
+              "text": "in",
+              "line": 5
+             },
+             {
+              "rule": "atom_expr",
+              "line": 5,
+              "children": [
+               {
+                "rule": "name",
+                "line": 5,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "range",
+                  "line": 5
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 5,
+                "children": [
+                 {
+                  "token": "OPEN_PAREN",
+                  "text": "(",
+                  "line": 5
+                 },
+                 {
+                  "rule": "arglist",
+                  "line": 5,
+                  "children": [
+                   {
+                    "rule": "expr",
+                    "line": 5,
+                    "children": [
+                     {
+                      "rule": "name",
+                      "line": 5,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "i",
+                        "line": 5
+                       }
+                      ],
+                      "chain": [
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "ADD",
+                      "text": "+",
+                      "line": 5
+                     },
+                     {
+                      "rule": "atom",
+                      "line": 5,
+                      "children": [
+                       {
+                        "token": "NUMBER",
+                        "text": "1",
+                        "line": 5
+                       }
+                      ],
+                      "chain": [
+                       "expr",
+                       "atom_expr",
+                       "atom"
+                      ]
+                     }
+                    ],
+                    "chain": [
+                     "argument",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr"
+                    ]
+                   },
+                   {
+                    "token": "COMMA",
+                    "text": ",",
+                    "line": 5
+                   },
+                   {
+                    "rule": "name",
+                    "line": 5,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "n",
+                      "line": 5
+                     }
+                    ],
+                    "chain": [
+                     "argument",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_PAREN",
+                  "text": ")",
+                  "line": 5
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "testlist",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             },
+             {
+              "token": "COLON",
+              "text": ":",
+              "line": 5
+             },
+             {
+              "rule": "if_stmt",
+              "line": 6,
+              "children": [
+               {
+                "token": "IF",
+                "text": "if",
+                "line": 6
+               },
+               {
+                "rule": "comparison",
+                "line": 6,
+                "children": [
+                 {
+                  "rule": "atom_expr",
+                  "line": 6,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "lista",
+                      "line": 6
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 6
+                     },
+                     {
+                      "rule": "name",
+                      "line": 6,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "j",
+                        "line": 6
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 6
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr"
+                  ]
+                 },
+                 {
+                  "rule": "comp_op",
+                  "line": 6,
+                  "children": [
+                   {
+                    "token": "LESS_THAN",
+                    "text": "<",
+                    "line": 6
+                   }
+                  ]
+                 },
+                 {
+                  "rule": "atom_expr",
+                  "line": 6,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "lista",
+                      "line": 6
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 6
+                     },
+                     {
+                      "rule": "name",
+                      "line": 6,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "minimo",
+                        "line": 6
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 6
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison"
+                ]
+               },
+               {
+                "token": "COLON",
+                "text": ":",
+                "line": 6
+               },
+               {
+                "rule": "expr_stmt",
+                "line": 7,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "minimo",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "testlist_star_expr",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "ASSIGN",
+                  "text": "=",
+                  "line": 7
+                 },
+                 {
+                  "rule": "name",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "j",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "testlist_star_expr",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "block",
+                 "stmt",
+                 "simple_stmts",
+                 "simple_stmt",
+                 "expr_stmt"
+                ]
+               }
+              ],
+              "chain": [
+               "block",
+               "stmt",
+               "compound_stmt",
+               "if_stmt"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "compound_stmt",
+             "for_stmt"
+            ]
+           },
+           {
+            "rule": "expr_stmt",
+            "line": 8,
+            "children": [
+             {
+              "rule": "testlist_star_expr",
+              "line": 8,
+              "children": [
+               {
+                "rule": "atom_expr",
+                "line": 8,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "lista",
+                    "line": 8
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "OPEN_BRACK",
+                    "text": "[",
+                    "line": 8
+                   },
+                   {
+                    "rule": "name",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "i",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "subscriptlist",
+                     "subscript_",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "CLOSE_BRACK",
+                    "text": "]",
+                    "line": 8
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr"
+                ]
+               },
+               {
+                "token": "COMMA",
+                "text": ",",
+                "line": 8
+               },
+               {
+                "rule": "atom_expr",
+                "line": 8,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "lista",
+                    "line": 8
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "OPEN_BRACK",
+                    "text": "[",
+                    "line": 8
+                   },
+                   {
+                    "rule": "name",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "minimo",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "subscriptlist",
+                     "subscript_",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "CLOSE_BRACK",
+                    "text": "]",
+                    "line": 8
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr"
+                ]
+               }
+              ]
+             },
+             {
+              "token": "ASSIGN",
+              "text": "=",
+              "line": 8
+             },
+             {
+              "rule": "testlist_star_expr",
+              "line": 8,
+              "children": [
+               {
+                "rule": "atom_expr",
+                "line": 8,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "lista",
+                    "line": 8
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "OPEN_BRACK",
+                    "text": "[",
+                    "line": 8
+                   },
+                   {
+                    "rule": "name",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "minimo",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "subscriptlist",
+                     "subscript_",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "CLOSE_BRACK",
+                    "text": "]",
+                    "line": 8
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr"
+                ]
+               },
+               {
+                "token": "COMMA",
+                "text": ",",
+                "line": 8
+               },
+               {
+                "rule": "atom_expr",
+                "line": 8,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "lista",
+                    "line": 8
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 8,
+                  "children": [
+                   {
+                    "token": "OPEN_BRACK",
+                    "text": "[",
+                    "line": 8
+                   },
+                   {
+                    "rule": "name",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "i",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "subscriptlist",
+                     "subscript_",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "CLOSE_BRACK",
+                    "text": "]",
+                    "line": 8
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr"
+                ]
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt"
+            ]
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "for_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 9,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 9
+         },
+         {
+          "rule": "name",
+          "line": 9,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "lista",
+            "line": 9
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 12,
+    "children": [
+     {
+      "rule": "name",
+      "line": 12,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "numeros",
+        "line": 12
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 12
+     },
+     {
+      "rule": "atom",
+      "line": 12,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 12
+       },
+       {
+        "rule": "testlist_comp",
+        "line": 12,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "29",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "10",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "14",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "37",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "13",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "5",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 12
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 13,
+    "children": [
+     {
+      "rule": "name",
+      "line": 13,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 13
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 13,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 13
+       },
+       {
+        "rule": "arglist",
+        "line": 13,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 13,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Antes:\"",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 13
+         },
+         {
+          "rule": "name",
+          "line": 13,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "numeros",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 13
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 14,
+    "children": [
+     {
+      "rule": "name",
+      "line": 14,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "seleccion",
+        "line": 14
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 14,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 14
+       },
+       {
+        "rule": "name",
+        "line": 14,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "numeros",
+          "line": 14
+         }
+        ],
+        "chain": [
+         "arglist",
+         "argument",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr",
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 14
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 15,
+    "children": [
+     {
+      "rule": "name",
+      "line": 15,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 15
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 15,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 15
+       },
+       {
+        "rule": "arglist",
+        "line": 15,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 15,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Después:\"",
+            "line": 15
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 15
+         },
+         {
+          "rule": "name",
+          "line": 15,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "numeros",
+            "line": 15
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 15
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "10_seleccion.py"
+}

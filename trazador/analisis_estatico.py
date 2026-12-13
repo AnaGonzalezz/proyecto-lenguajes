@@ -9,7 +9,7 @@ from .generado.Python3Parser import Python3Parser
 from .generado.Python3ParserListener import Python3ParserListener
 
 BUILTIN_NAMES = {"print", "len", "range", "str", "int"}
-SUPPORTED_METHODS = {"append"}
+SUPPORTED_METHODS = {"append", "pop"}
 SUPPORTED_AUGMENTED = {"+=", "-=", "*=", "//=", "%=", "**="}
 UNSUPPORTED_BINARY = {"/", "@", "<<", ">>", "&", "^", "|"}
 HIDDEN_TOKEN_TYPES = {Python3Parser.NEWLINE, Python3Parser.INDENT, Python3Parser.DEDENT, Python3Parser.EOF}
@@ -241,6 +241,12 @@ class StaticAnalyzer(Python3ParserListener):
     def enterArgument(self, ctx):
         if is_token(ctx.getChild(0)):
             self.unsupported(ctx, "Los argumentos con '*' o '**'")
+        if ctx.getChildCount() == 3 and is_token(ctx.getChild(1), "="):
+            keyword = ctx.test(0)
+            while not isinstance(keyword, Python3Parser.AtomContext) and keyword.getChildCount() == 1:
+                keyword = keyword.getChild(0)
+            if isinstance(keyword, Python3Parser.AtomContext) and keyword.name() is not None:
+                self.store_names.add(id(keyword.name()))
 
     def register_read(self, name, line):
         self.current().read(name, line)

@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 from trazador.interprete import generate_trace
-from trazador.servidor import create_server
+from trazador.servidor import CATEGORY_ORDER, create_server
 
 
 class ServerTests(unittest.TestCase):
@@ -48,6 +48,19 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(examples["02_factorial.py"]["titulo"], "Factorial recursivo")
         self.assertTrue(all(example["descripcion"] for example in examples.values()))
+
+    def test_every_example_has_a_known_category(self):
+        _, body = self.request("/api/ejemplos")
+        categories = {example["categoria"] for example in json.loads(body)}
+        self.assertTrue(categories <= set(CATEGORY_ORDER))
+        self.assertIn("Estructuras de datos", categories)
+
+    def test_fonts_are_served_and_paths_are_restricted(self):
+        status, body = self.request("/fuentes/archivo-latin.woff2")
+        self.assertEqual(status, 200)
+        self.assertGreater(len(body), 1000)
+        status, _ = self.request("/fuentes/..%2Fvisor.html")
+        self.assertEqual(status, 404)
 
     def analyze(self, code):
         status, body = self.request("/api/analizar", {"codigo": code})

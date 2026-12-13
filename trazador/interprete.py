@@ -608,13 +608,20 @@ class Interpreter(Python3ParserVisitor):
 
     def call_method(self, ctx, receiver, method_name, call_trailer):
         positional, keywords = self.evaluate_arguments(call_trailer)
-        if method_name != "append":
+        if method_name not in ("append", "pop"):
             self.unsupported(ctx, f"El método '.{method_name}()'")
         if not isinstance(receiver, list):
-            self.fail(ctx, f"append() solo se puede usar con listas, no con {type_name(receiver)}")
-        self.expect_arguments(ctx, "append", positional, keywords, 1, 1)
-        receiver.append(positional[0])
-        return None
+            self.fail(ctx, f"{method_name}() solo se puede usar con listas, no con {type_name(receiver)}")
+        if method_name == "append":
+            self.expect_arguments(ctx, "append", positional, keywords, 1, 1)
+            receiver.append(positional[0])
+            return None
+        self.expect_arguments(ctx, "pop", positional, keywords, 0, 1)
+        if not receiver:
+            self.fail(ctx, "pop() no puede sacar elementos de una lista vacía")
+        index = positional[0] if positional else -1
+        self.check_index(ctx, receiver, index)
+        return receiver.pop(index)
 
     def evaluate_arguments(self, trailer):
         positional = []

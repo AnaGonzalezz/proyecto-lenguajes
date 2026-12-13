@@ -3,364 +3,813 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VisualizadorPython · Mira cómo se ejecuta tu código</title>
+<title>VisualizadorPython · Tu programa Python, cuadro a cuadro</title>
+<meta name="description" content="Escribe un programa en Python, ejecútalo y recórrelo paso a paso: línea actual, variables, pila de llamadas y salida. Construido con ANTLR v4.">
 <style>
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fuentes/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fuentes/archivo-latin.woff2") format("woff2"); }
   :root {
-    --fondo: #f3f4f7;
-    --panel: #ffffff;
-    --panel-suave: #f8f9fb;
-    --borde: #d9dce1;
-    --texto: #1f2328;
-    --tenue: #5d6670;
-    --acento: #2f6feb;
-    --acento-suave: #e8f0fe;
-    --verde: #1a7f37;
-    --amarillo: #fff4c2;
-    --amarillo-borde: #e3b341;
-    --palabra: #cf222e;
-    --cadena: #0a3069;
-    --numero: #0550ae;
-    --funcion: #8250df;
+    --fondo: #ecebe5;
+    --papel: #fbfaf6;
+    --papel-suave: #f3f1ea;
+    --rayado: #e5e2d8;
+    --borde: #d5d1c5;
+    --tinta: #1c2430;
+    --tenue: #59616d;
+    --lapiz: #2a5bd7;
+    --lapiz-suave: #e4ebfb;
+    --clave: #c23a22;
+    --retorno: #1f7a4d;
+    --impresion: #b06d00;
+    --entero: #1f4fb8;
+    --cadena: #9a4a12;
+    --palabra: #b4321f;
+    --sombra: 0 1px 2px rgba(28, 36, 48, 0.06), 0 12px 32px rgba(28, 36, 48, 0.08);
     --mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --display: "Archivo", "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+    --salida: #1c2430;
+    --salida-texto: #e9ecf1;
   }
   :root[data-tema="oscuro"] {
-    --fondo: #0d1117;
-    --panel: #161b22;
-    --panel-suave: #1c222b;
-    --borde: #30363d;
-    --texto: #e6edf3;
-    --tenue: #9aa4ae;
-    --acento: #58a6ff;
-    --acento-suave: #1a2a40;
-    --verde: #3fb950;
-    --amarillo: #3b3416;
-    --amarillo-borde: #d29922;
-    --palabra: #ff7b72;
-    --cadena: #a5d6ff;
-    --numero: #79c0ff;
-    --funcion: #d2a8ff;
+    --fondo: #11151b;
+    --papel: #181d25;
+    --papel-suave: #1e2530;
+    --rayado: #262e3a;
+    --borde: #313a47;
+    --tinta: #e8ecf2;
+    --tenue: #a2abb8;
+    --lapiz: #7aa2ff;
+    --lapiz-suave: #1d2a47;
+    --clave: #ff8a70;
+    --retorno: #5fcf95;
+    --impresion: #f0b44c;
+    --entero: #8fb4ff;
+    --cadena: #f0a868;
+    --palabra: #ff9b85;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --salida: #0b0e13;
+    --salida-texto: #dfe5ee;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--fondo); color: var(--texto); }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.55; background: var(--fondo); color: var(--tinta); -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(42, 91, 215, 0.22); }
+  :focus-visible { outline: 2px solid var(--lapiz); outline-offset: 3px; border-radius: 4px; }
   a { color: inherit; }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 12px 32px;
-    background: #24292f;
-    color: #fff;
-  }
-  header .marca { font-weight: 700; font-size: 18px; text-decoration: none; }
-  header nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-  header nav a, header nav button {
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  header nav a:hover, header nav button:hover { background: #3a4250; }
-  header nav .destacado { background: var(--verde); font-weight: 600; }
-  header nav .destacado:hover { background: var(--verde); filter: brightness(1.1); }
-  .portada {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 48px;
-    align-items: center;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 72px 32px 56px;
-  }
-  .portada h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; }
-  .portada h1 span { color: var(--acento); }
-  .portada p.lema { font-size: 19px; color: var(--tenue); line-height: 1.55; margin: 0 0 28px; max-width: 560px; }
-  .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+  button { font: inherit; color: inherit; }
+  .icono { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .icono .relleno { fill: currentColor; stroke: none; }
+  .envoltura { width: min(1200px, 100% - 64px); margin: 0 auto; }
+
+  .cabecera { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borde); }
+  .cabecera .envoltura { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -0.01em; }
+  .marca-simbolo { display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; }
+  .marca-simbolo i { height: 14px; background: var(--borde); border-radius: 1px; }
+  .marca-simbolo i:nth-child(2) { background: var(--lapiz); }
+  .navegacion { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .navegacion a.enlace { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 6px; }
+  .navegacion a.enlace:hover { background: var(--papel-suave); }
+  .boton-icono { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid transparent; border-radius: 6px; background: none; cursor: pointer; }
+  .boton-icono:hover { background: var(--papel-suave); border-color: var(--borde); }
+
   .boton {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 6px;
     border: 1px solid var(--borde);
-    background: var(--panel);
-  }
-  .boton:hover { border-color: var(--acento); color: var(--acento); }
-  .boton.principal { background: var(--acento); border-color: var(--acento); color: #fff; }
-  .boton.principal:hover { color: #fff; filter: brightness(1.08); }
-  .etiquetas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px; }
-  .etiqueta { font-size: 12px; padding: 4px 10px; border-radius: 12px; background: var(--acento-suave); color: var(--acento); font-weight: 600; }
-  .maqueta {
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.14);
-    overflow: hidden;
-  }
-  .maqueta .barra { display: flex; gap: 6px; padding: 10px 14px; background: var(--panel-suave); border-bottom: 1px solid var(--borde); }
-  .maqueta .barra i { width: 11px; height: 11px; border-radius: 50%; background: var(--borde); }
-  .maqueta .cuerpo { display: grid; grid-template-columns: 1.3fr 1fr; }
-  .maqueta pre { margin: 0; padding: 12px 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.7; border-right: 1px solid var(--borde); font-variant-ligatures: none; }
-  .maqueta pre div { padding: 0 14px; border-left: 3px solid transparent; white-space: pre; transition: background 0.3s; }
-  .maqueta pre div.activa { background: var(--amarillo); border-left-color: var(--amarillo-borde); }
-  .maqueta .estado { padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
-  .maqueta .titulo-estado { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tenue); }
-  .maqueta .marco { border: 1px solid var(--acento); border-radius: 6px; padding: 6px 10px; font-family: var(--mono); }
-  .maqueta .marco b { display: block; font-weight: 600; margin-bottom: 4px; }
-  .maqueta .variable { display: flex; justify-content: space-between; gap: 12px; }
-  .maqueta .variable span:last-child { color: var(--numero); }
-  .maqueta .salida { background: #1e1e1e; color: #d4d4d4; border-radius: 6px; padding: 6px 10px; font-family: var(--mono); min-height: 52px; white-space: pre; }
-  .kw { color: var(--palabra); }
-  .fn { color: var(--funcion); }
-  .num { color: var(--numero); }
-  .str { color: var(--cadena); }
-  section.bloque { max-width: 1180px; margin: 0 auto; padding: 40px 32px; }
-  section.bloque h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
-  section.bloque p.intro { color: var(--tenue); font-size: 16px; margin: 0 0 28px; max-width: 760px; line-height: 1.55; }
-  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: paso; }
-  .paso {
-    position: relative;
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    padding: 20px 18px;
-  }
-  .paso::before {
-    counter-increment: paso;
-    content: counter(paso);
-    display: inline-flex;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-    background: var(--acento);
-    color: #fff;
+    background: var(--papel);
     font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .paso:not(:last-child)::after {
-    content: "→";
-    position: absolute;
-    right: -22px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--tenue);
-    font-size: 20px;
-  }
-  .paso h3 { margin: 0 0 8px; font-size: 17px; }
-  .paso p { margin: 0; color: var(--tenue); font-size: 14px; line-height: 1.5; }
-  .paso code { font-family: var(--mono); font-size: 12.5px; background: var(--panel-suave); padding: 1px 5px; border-radius: 4px; }
-  .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-  .tarjeta {
-    display: flex;
-    flex-direction: column;
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    overflow: hidden;
+    font-size: 16px;
     text-decoration: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+    transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 120ms ease-out, box-shadow 160ms ease-out;
   }
-  .tarjeta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); border-color: var(--acento); }
-  .tarjeta .texto { padding: 16px 18px 12px; }
-  .tarjeta .archivo { font-family: var(--mono); font-size: 12px; color: var(--tenue); }
-  .tarjeta h3 { margin: 4px 0 6px; font-size: 18px; }
-  .tarjeta p { margin: 0; color: var(--tenue); font-size: 14px; line-height: 1.45; }
-  .tarjeta pre {
-    margin: 0;
-    padding: 12px 18px;
-    background: var(--panel-suave);
-    border-top: 1px solid var(--borde);
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.55;
-    flex: 1;
-    overflow: hidden;
-    font-variant-ligatures: none;
+  .boton:hover { border-color: var(--tinta); }
+  .boton:active { transform: translateY(1px); }
+  .boton.principal { background: var(--lapiz); border-color: var(--lapiz); color: #fff; box-shadow: 0 2px 0 rgba(28, 36, 48, 0.18); }
+  .boton.principal:hover { background: color-mix(in srgb, var(--lapiz) 88%, #000); }
+  .boton.compacto { min-height: 38px; padding: 0 14px; font-size: 15px; }
+
+  .portada { padding: 64px 0 72px; }
+  .portada .envoltura { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 56px; align-items: center; }
+  .portada h1 { font-family: var(--display); font-size: clamp(38px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 22px; text-wrap: balance; }
+  .portada h1 em { font-style: normal; color: var(--lapiz); }
+  .portada .lema { font-size: 19px; color: var(--tenue); margin: 0 0 30px; max-width: 34ch; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hechos { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 12px 0; margin: 34px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--tenue); }
+  .hechos li { padding: 0 14px; border-left: 1px solid var(--borde); }
+  .hechos li:first-child { padding-left: 0; border-left: none; }
+  .hechos b { display: block; font-family: var(--display); font-size: 22px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+  [data-entrada] { animation: entrada 620ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  [data-entrada="2"] { animation-delay: 90ms; }
+  [data-entrada="3"] { animation-delay: 180ms; }
+  @keyframes entrada { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .reproductor { background: var(--papel); border: 1px solid var(--borde); border-radius: 12px; box-shadow: var(--sombra); overflow: hidden; }
+  .reproductor-barra { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--borde); background: var(--papel-suave); font-size: 14px; }
+  .reproductor-barra .archivo { font-family: var(--display); font-weight: 700; font-size: 14px; }
+  .reproductor-barra .contador { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--tenue); }
+  .reproductor-barra .contador b { font-family: var(--display); color: var(--lapiz); font-size: 18px; }
+  .reproductor-cuerpo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 236px; }
+  .listado { margin: 0; padding: 10px 0; font-family: var(--mono); font-size: 14px; line-height: 1.75; border-right: 1px solid var(--borde); font-variant-ligatures: none; overflow: hidden; }
+  .listado div { display: flex; white-space: pre; transition: background-color 180ms ease-out; }
+  .listado .n { width: 34px; padding-right: 10px; text-align: right; color: var(--tenue); flex: none; }
+  .listado .marcador { width: 14px; flex: none; display: flex; align-items: center; }
+  .listado div.activa { background: var(--lapiz-suave); }
+  .listado div.activa .marcador::before { content: ""; width: 8px; height: 10px; background: var(--lapiz); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .kw { color: var(--palabra); font-weight: 600; }
+  .num { color: var(--entero); }
+  .str { color: var(--cadena); }
+  .estado-vivo { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; min-width: 0; }
+  .titulo-bloque { font-family: var(--display); font-size: 13px; font-weight: 700; }
+  .pila { display: flex; flex-direction: column; gap: 6px; }
+  .marco { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px solid var(--borde); border-radius: 6px; font-family: var(--mono); font-size: 13px; background: var(--papel); animation: apilar 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .marco.activo { border-color: var(--lapiz); background: var(--lapiz-suave); }
+  .marco .retorna { color: var(--retorno); }
+  @keyframes apilar { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .vacio { color: var(--tenue); font-style: italic; }
+  .salida { margin: 0; min-height: 34px; padding: 6px 10px; border-radius: 6px; background: var(--salida); color: var(--salida-texto); font-family: var(--mono); font-size: 13px; white-space: pre-wrap; }
+  .explicacion { padding: 10px 14px; border-top: 1px solid var(--borde); font-size: 15px; min-height: 48px; }
+  .tira { position: relative; border-top: 1px solid var(--borde); background: var(--papel-suave); padding: 8px 14px 12px; }
+  .tira-controles { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 13px; color: var(--tenue); }
+  .tira-controles .boton-icono { width: 34px; height: 34px; border-color: var(--borde); background: var(--papel); }
+  .celdas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 46px; cursor: ew-resize; touch-action: none; user-select: none; }
+  .celda { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; background: var(--papel); border-radius: 2px; min-width: 0; }
+  .celda .nivel { width: 100%; background: rgba(42, 91, 215, 0.16); border-top: 2px solid rgba(42, 91, 215, 0.35); transition: background-color 160ms ease-out; }
+  .celda.pasada .nivel { background: rgba(42, 91, 215, 0.34); border-top-color: var(--lapiz); }
+  .celda.actual { outline: 2px solid var(--lapiz); outline-offset: 0; z-index: 1; }
+  .celda svg { position: absolute; top: 4px; width: 9px; height: 9px; }
+  .celda:not(.pasada) svg { opacity: 0.35; }
+  .forma.call { fill: var(--lapiz); }
+  .forma.return { fill: var(--retorno); }
+  .forma.print { fill: var(--impresion); }
+  .forma.error { stroke: var(--clave); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .leyenda-tira { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12.5px; color: var(--tenue); }
+  .leyenda-tira span { display: inline-flex; align-items: center; gap: 5px; }
+  .leyenda-tira svg { width: 10px; height: 10px; }
+
+  section.bloque { padding: 88px 0; border-top: 1px solid var(--borde); }
+  section.bloque.papel { background: var(--papel); }
+  .bloque h2 { font-family: var(--display); font-size: clamp(30px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; text-wrap: balance; }
+  .bloque .intro { color: var(--tenue); font-size: 18px; margin: 0 0 40px; max-width: 62ch; }
+
+  .proceso { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 40px; align-items: start; }
+  .etapas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borde); }
+  .etapa { border-bottom: 1px solid var(--borde); }
+  .etapa button {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: 12px;
+    align-items: start;
+    width: 100%;
+    padding: 18px 8px 18px 0;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
   }
-  .tarjeta .abrir { padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--acento); border-top: 1px solid var(--borde); }
-  .aviso-servidor { padding: 16px 18px; border: 1px dashed var(--borde); border-radius: 10px; color: var(--tenue); }
-  .aviso-servidor code { font-family: var(--mono); }
-  footer { max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; color: var(--tenue); font-size: 13px; border-top: 1px solid var(--borde); }
+  .etapa .paso-numero { font-family: var(--display); font-size: 15px; color: var(--tenue); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .etapa .paso-titulo { font-family: var(--display); font-size: 19px; display: block; }
+  .etapa .paso-texto { display: block; color: var(--tenue); font-size: 15px; margin-top: 4px; }
+  .etapa .flecha-etapa { opacity: 0; transform: translateX(-4px); transition: opacity 160ms ease-out, transform 160ms ease-out; color: var(--lapiz); padding-top: 4px; }
+  .etapa button:hover .paso-titulo { color: var(--lapiz); }
+  .etapa button[aria-selected="true"] .paso-numero, .etapa button[aria-selected="true"] .paso-titulo { color: var(--lapiz); }
+  .etapa button[aria-selected="true"] .flecha-etapa { opacity: 1; transform: none; }
+  .artefacto { position: sticky; top: 96px; background: var(--papel-suave); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; min-height: 380px; }
+  .artefacto-barra { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--borde); background: var(--papel); }
+  .artefacto-barra b { font-family: var(--display); font-size: 15px; }
+  .artefacto-barra span { font-family: var(--mono); font-size: 12.5px; color: var(--tenue); }
+  .artefacto-cuerpo { padding: 16px; font-size: 14px; animation: aparecer 240ms ease-out; }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+  .artefacto pre { margin: 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; white-space: pre; overflow: auto; font-variant-ligatures: none; }
+  .arbol-mini { font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+  .arbol-mini .rama { padding-left: 18px; border-left: 1px solid var(--borde); margin-left: 6px; }
+  .arbol-mini .regla { color: var(--lapiz); font-weight: 600; }
+  .arbol-mini .token { color: var(--cadena); }
+  .arbol-mini .tipo { color: var(--tenue); font-size: 11.5px; }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tabla th { text-align: left; font-weight: 700; color: var(--tenue); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--borde); }
+  .tabla td { padding: 8px; border-bottom: 1px solid var(--rayado); font-variant-numeric: tabular-nums; }
+  .tabla td:first-child { font-family: var(--mono); white-space: pre; }
+  .nota-artefacto { margin-top: 14px; color: var(--tenue); font-size: 14px; max-width: 60ch; }
+  .json .clave { color: var(--lapiz); }
+  .json .cadena { color: var(--cadena); }
+  .json .numero { color: var(--retorno); }
+
+  .catalogo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: start; }
+  .filtros { display: flex; flex-wrap: wrap; margin-bottom: 18px; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; width: fit-content; max-width: 100%; background: var(--papel); }
+  .filtro { border: none; border-right: 1px solid var(--borde); background: none; padding: 9px 14px; font-size: 14.5px; font-weight: 600; cursor: pointer; color: var(--tenue); white-space: nowrap; }
+  .filtro:last-child { border-right: none; }
+  .filtro:hover { color: var(--tinta); background: var(--papel-suave); }
+  .filtro[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+  .indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borde); }
+  .indice li { border-bottom: 1px solid var(--borde); }
+  .fila-ejemplo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    align-items: center;
+    padding: 14px 10px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 160ms ease-out;
+  }
+  .fila-ejemplo:hover, .fila-ejemplo:focus-visible, .fila-ejemplo.enfocada { background: var(--papel); }
+  .fila-ejemplo .titulo-ejemplo { font-family: var(--display); font-size: 18px; }
+    .fila-ejemplo .descripcion-ejemplo { grid-column: 1; color: var(--tenue); font-size: 15px; }
+  .fila-ejemplo .abrir { grid-row: 1 / span 2; grid-column: 2; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--lapiz); }
+  .fila-ejemplo .abrir .icono { transition: transform 160ms ease-out; }
+  .fila-ejemplo:hover .abrir .icono { transform: translateX(3px); }
+  .vista-ejemplo { position: sticky; top: 96px; background: var(--papel); border: 1px solid var(--borde); border-radius: 12px; box-shadow: var(--sombra); overflow: hidden; }
+  .vista-ejemplo .barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--borde); background: var(--papel-suave); }
+  .vista-ejemplo .barra span { font-family: var(--display); font-weight: 700; font-size: 15px; }
+  .grupo-ejemplos { padding: 18px 10px 6px; font-family: var(--display); font-size: 13px; color: var(--tenue); border-bottom: 1px solid var(--borde); }
+  .indice li.grupo-ejemplos:first-child { padding-top: 10px; }
+  .vista-ejemplo pre { margin: 0; padding: 14px 16px; max-height: 430px; overflow: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; font-variant-ligatures: none; }
+  .aviso-servidor { padding: 18px; border: 1px solid var(--borde); border-radius: 8px; background: var(--papel); color: var(--tenue); }
+  .aviso-servidor code { font-family: var(--mono); color: var(--tinta); }
+
+  .cierre { padding: 72px 0; background: var(--tinta); color: var(--papel); }
+  .cierre .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cierre h2 { font-family: var(--display); font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.02em; margin: 0; max-width: 22ch; line-height: 1.1; }
+  .cierre p { margin: 10px 0 0; color: color-mix(in srgb, var(--papel) 78%, var(--tinta)); }
+  .cierre code { font-family: var(--mono); }
+  .cierre .boton.principal { box-shadow: none; }
+  :root[data-tema="oscuro"] .cierre { background: #0b0e13; color: var(--tinta); }
+  :root[data-tema="oscuro"] .cierre p { color: var(--tenue); }
+  footer { padding: 26px 0 40px; font-size: 14px; color: var(--tenue); }
+
   @media (max-width: 980px) {
-    .portada { grid-template-columns: 1fr; padding-top: 48px; }
-    .pasos { grid-template-columns: 1fr 1fr; }
-    .paso:not(:last-child)::after { display: none; }
+    .portada .envoltura, .proceso, .catalogo { grid-template-columns: minmax(0, 1fr); }
+    .portada { padding-top: 40px; }
+    .artefacto, .vista-ejemplo { position: static; }
+    .vista-ejemplo { display: none; }
   }
   @media (max-width: 620px) {
-    .pasos { grid-template-columns: 1fr; }
-    header { padding: 12px 16px; }
-    header nav a:not(.destacado) { display: none; }
+    .envoltura { width: calc(100% - 32px); }
+    .navegacion a.enlace { display: none; }
+    .reproductor-cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .navegacion .boton.compacto { display: none; }
+    .listado { border-right: none; border-bottom: 1px solid var(--borde); }
+    .acciones .boton { width: 100%; justify-content: center; }
+    .filtros { width: 100%; }
+    .filtro { flex: 1 1 auto; }
+    section.bloque { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
-<header>
-  <a class="marca" href="/">VisualizadorPython</a>
-  <nav>
-    <a href="#como-funciona">Cómo funciona</a>
-    <a href="#ejemplos">Ejemplos</a>
-    <button id="boton-tema" title="Cambiar entre tema claro y oscuro">🌙</button>
-    <a class="destacado" href="/app">Abrir el editor</a>
-  </nav>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="/" aria-label="VisualizadorPython, inicio"><span class="marca-simbolo" aria-hidden="true"><i></i><i></i><i></i></span>VisualizadorPython</a>
+    <nav class="navegacion" aria-label="Principal">
+      <a class="enlace" href="#como-funciona">Cómo funciona</a>
+      <a class="enlace" href="#ejemplos">Ejemplos</a>
+      <button class="boton-icono" id="boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"></button>
+      <a class="boton principal compacto" href="/app" data-icono="reproducir">Abrir el editor</a>
+    </nav>
+  </div>
 </header>
 
-<section class="portada">
-  <div>
-    <h1>Mira cómo se ejecuta tu código <span>Python</span>, paso a paso</h1>
-    <p class="lema">Escribe un programa, ejecútalo y recorre su ejecución hacia adelante y hacia atrás: la línea actual, las variables, la pila de llamadas y lo que se imprime. Pensado para aprender estructuras de datos y algoritmos.</p>
-    <div class="acciones">
-      <a class="boton principal" href="/app">▶ Abrir el editor</a>
-      <a class="boton" href="#ejemplos">Ver ejemplos</a>
-    </div>
-    <div class="etiquetas">
-      <span class="etiqueta">Pila de llamadas</span>
-      <span class="etiqueta">Recursión</span>
-      <span class="etiqueta">Listas y referencias</span>
-      <span class="etiqueta">Análisis estático</span>
-      <span class="etiqueta">ANTLR v4</span>
-    </div>
-  </div>
-  <div class="maqueta" aria-hidden="true">
-    <div class="barra"><i></i><i></i><i></i></div>
-    <div class="cuerpo">
-      <pre id="maqueta-codigo"><div><span class="kw">def</span> <span class="fn">factorial</span>(n):</div><div>    <span class="kw">if</span> n &lt;= <span class="num">1</span>:</div><div>        <span class="kw">return</span> <span class="num">1</span></div><div>    <span class="kw">return</span> n * factorial(n - <span class="num">1</span>)</div><div> </div><div><span class="fn">print</span>(factorial(<span class="num">3</span>))</div></pre>
-      <div class="estado">
-        <div class="titulo-estado">Pila de llamadas</div>
-        <div id="maqueta-pila"></div>
-        <div class="titulo-estado">Salida</div>
-        <div class="salida" id="maqueta-salida"></div>
+<main>
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <h1 data-entrada="1">Mira tu programa Python <em>cuadro a cuadro</em></h1>
+        <p class="lema" data-entrada="2">Escribe un programa, ejecútalo y recorre cada paso hacia adelante y hacia atrás: la línea que corre, sus variables, la pila de llamadas y lo que imprime.</p>
+        <div class="acciones" data-entrada="3">
+          <a class="boton principal" href="/app" data-icono="reproducir">Abrir el editor</a>
+          <a class="boton" href="#ejemplos">Ver los ejemplos</a>
+        </div>
+        <ul class="hechos" data-entrada="3">
+          <li><b id="cuenta-ejemplos">18</b>programas de ejemplo</li>
+          <li><b>5</b>vistas de la ejecución</li>
+        </ul>
+      </div>
+      <div class="reproductor" id="reproductor" data-entrada="2" aria-label="Demostración: factorial(4) paso a paso">
+        <div class="reproductor-barra">
+          <span class="archivo">Factorial recursivo · factorial(4)</span>
+          <span class="contador" id="demo-contador" aria-live="polite"></span>
+        </div>
+        <div class="reproductor-cuerpo">
+          <pre class="listado" id="demo-listado"></pre>
+          <div class="estado-vivo">
+            <span class="titulo-bloque">Pila de llamadas</span>
+            <div class="pila" id="demo-pila"></div>
+            <span class="titulo-bloque">Salida</span>
+            <pre class="salida" id="demo-salida"></pre>
+          </div>
+        </div>
+        <div class="explicacion" id="demo-explicacion"></div>
+        <div class="tira">
+          <div class="tira-controles">
+            <button class="boton-icono" id="demo-reproducir" type="button" aria-label="Reproducir o pausar la demostración"></button>
+            <span>Arrastra sobre la barra de pasos para ir a cualquier momento</span>
+          </div>
+          <div class="celdas" id="demo-celdas" role="slider" tabindex="0" aria-label="Paso de la ejecución" aria-valuemin="1"></div>
+          <div class="leyenda-tira" id="demo-leyenda"></div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="bloque" id="como-funciona">
-  <h2>Cómo funciona</h2>
-  <p class="intro">La aplicación es un procesador de lenguajes completo: analiza tu código con un parser generado por ANTLR, lo ejecuta con un intérprete propio y guarda cada paso para que puedas verlo como una película.</p>
-  <div class="pasos">
-    <div class="paso">
-      <h3>Escribes el código</h3>
-      <p>Un subconjunto de Python 3: enteros, booleanos, cadenas, listas, <code>if</code>, <code>while</code>, <code>for</code> con <code>range</code> y funciones con recursión.</p>
+  <section class="bloque papel" id="como-funciona">
+    <div class="envoltura">
+      <h2>Cómo funciona por dentro</h2>
+      <p class="intro">VisualizadorPython es un procesador de lenguajes completo. Elige una etapa para ver lo que produce con el programa de factorial de arriba.</p>
+      <div class="proceso">
+        <ol class="etapas" id="etapas" role="tablist" aria-label="Etapas del procesamiento"></ol>
+        <div class="artefacto" id="artefacto" role="tabpanel" aria-live="polite"></div>
+      </div>
     </div>
-    <div class="paso">
-      <h3>ANTLR lo analiza</h3>
-      <p>El lexer y el parser generados desde la gramática Python3 construyen el árbol sintáctico. Un <b>Listener</b> lo recorre para detectar errores, métricas y advertencias.</p>
-    </div>
-    <div class="paso">
-      <h3>El intérprete lo ejecuta</h3>
-      <p>Un <b>Visitor</b> recorre el árbol y ejecuta el programa, registrando en cada paso la línea, las variables, la pila de llamadas y la salida.</p>
-    </div>
-    <div class="paso">
-      <h3>Tú lo recorres</h3>
-      <p>Avanza, retrocede o reproduce la traza. Mira las listas como barras, las referencias como flechas y la recursión como un árbol.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="bloque" id="ejemplos">
-  <h2>Galería de ejemplos</h2>
-  <p class="intro">Programas cortos para empezar. Ábrelos en el editor, ejecútalos y modifícalos a tu gusto.</p>
-  <div class="galeria" id="galeria"></div>
-</section>
+  <section class="bloque" id="ejemplos">
+    <div class="envoltura">
+      <h2>Ejemplos para empezar</h2>
+      <p class="intro">Programas cortos de estructuras de datos, ordenamiento, búsqueda y recursión. Pasa sobre uno para leer su código y ábrelo para verlo correr.</p>
+      <div class="catalogo">
+        <div>
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar ejemplos por categoría"></div>
+          <ul class="indice" id="indice"></ul>
+        </div>
+        <aside class="vista-ejemplo" id="vista-ejemplo" aria-label="Código del ejemplo">
+          <div class="barra"><span id="vista-nombre"></span><a class="boton principal compacto" id="vista-abrir" href="/app" data-icono="reproducir">Abrir</a></div>
+          <pre id="vista-codigo"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="envoltura">
+      <div>
+        <h2>Tu propio código, paso a paso</h2>
+        <p>El editor revisa tu programa mientras escribes y lo ejecuta con <code>Ctrl + Enter</code>.</p>
+      </div>
+      <a class="boton principal" href="/app" data-icono="reproducir">Abrir el editor</a>
+    </div>
+  </section>
+</main>
 
 <footer>
-  VisualizadorPython · Proyecto final de Lenguajes de Programación · Universidad Nacional de Colombia
+  <div class="envoltura">VisualizadorPython · Proyecto final de Lenguajes de Programación · Universidad Nacional de Colombia</div>
 </footer>
 
 <script>
 "use strict";
 
-const PASOS_MAQUETA = [
-  { linea: 5, pila: [], salida: "" },
-  { linea: 0, pila: [3], salida: "" },
-  { linea: 1, pila: [3], salida: "" },
-  { linea: 3, pila: [3], salida: "" },
-  { linea: 0, pila: [3, 2], salida: "" },
-  { linea: 3, pila: [3, 2], salida: "" },
-  { linea: 0, pila: [3, 2, 1], salida: "" },
-  { linea: 2, pila: [3, 2, 1], salida: "" },
-  { linea: 3, pila: [3, 2], salida: "" },
-  { linea: 3, pila: [3], salida: "" },
-  { linea: 5, pila: [], salida: "6" },
-];
+const NS = "http://www.w3.org/2000/svg";
+const EJEMPLO_DEMO = "02_factorial.py";
+const PAUSA_DEMO_MS = 520;
+const MOVIMIENTO_REDUCIDO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PALABRAS = new Set(["def", "return", "if", "elif", "else", "for", "while", "in", "and", "or", "not", "True", "False", "None", "break", "continue", "pass"]);
+const NOMBRES_EVENTO = { line: "Línea", call: "Llamada", return: "Retorno", print: "Print", error: "Error" };
+const ICONOS = {
+  reproducir: [["M8 5.5v13l10.5-6.5z"]],
+  pausa: [["M7 5h3.5v14H7z"], ["M13.5 5H17v14h-3.5z"]],
+  luna: ["M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"],
+  sol: ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", "M12 2v2", "M12 20v2", "M4.9 4.9l1.4 1.4", "M17.7 17.7l1.4 1.4", "M2 12h2", "M20 12h2", "M4.9 19.1l1.4-1.4", "M17.7 6.3l1.4-1.4"],
+  flecha: ["M5 12h14", "M13 6l6 6-6 6"],
+};
+const ORDEN_CATEGORIAS = ["Fundamentos", "Estructuras de datos", "Ordenamiento", "Búsqueda y recursión", "Errores y análisis"];
 
-function crearElemento(etiqueta, clase, texto) {
+const demo = { traza: null, indice: 0, temporizador: null, lineas: [] };
+let ejemplos = [];
+
+function crear(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
   if (clase) elemento.className = clase;
   if (texto !== undefined) elemento.textContent = texto;
   return elemento;
 }
 
-function animarMaqueta() {
-  const lineas = document.querySelectorAll("#maqueta-codigo div");
-  const pila = document.getElementById("maqueta-pila");
-  const salida = document.getElementById("maqueta-salida");
-  let posicion = 0;
-  const mostrar = () => {
-    const paso = PASOS_MAQUETA[posicion];
-    lineas.forEach((linea, indice) => linea.classList.toggle("activa", indice === paso.linea));
-    pila.replaceChildren();
-    if (paso.pila.length === 0) pila.appendChild(crearElemento("div", null, "(programa principal)"));
-    paso.pila.forEach(valor => {
-      const marco = crearElemento("div", "marco");
-      marco.appendChild(crearElemento("b", null, "factorial"));
-      const variable = crearElemento("div", "variable");
-      variable.append(crearElemento("span", null, "n"), crearElemento("span", null, String(valor)));
-      marco.appendChild(variable);
-      pila.appendChild(marco);
-    });
-    salida.textContent = paso.salida;
-    posicion = (posicion + 1) % PASOS_MAQUETA.length;
+function crearSvg(etiqueta, atributos) {
+  const elemento = document.createElementNS(NS, etiqueta);
+  Object.entries(atributos).forEach(([nombre, valor]) => elemento.setAttribute(nombre, valor));
+  return elemento;
+}
+
+function svgIcono(nombre) {
+  const svg = crearSvg("svg", { viewBox: "0 0 24 24", class: "icono", "aria-hidden": "true", focusable: "false" });
+  (ICONOS[nombre] || []).forEach(trazo => {
+    const relleno = Array.isArray(trazo);
+    svg.appendChild(crearSvg("path", { d: relleno ? trazo[0] : trazo, class: relleno ? "relleno" : "" }));
+  });
+  return svg;
+}
+
+function aplicarIconos() {
+  document.querySelectorAll("[data-icono]").forEach(elemento => elemento.prepend(svgIcono(elemento.dataset.icono)));
+}
+
+function formaEvento(evento) {
+  const svg = crearSvg("svg", { viewBox: "0 0 12 12", "aria-hidden": "true" });
+  let forma;
+  if (evento === "call") forma = crearSvg("polygon", { points: "6,1 11,10.5 1,10.5" });
+  else if (evento === "return") forma = crearSvg("polygon", { points: "1,1.5 11,1.5 6,11" });
+  else if (evento === "error") forma = crearSvg("path", { d: "M2 2L10 10M10 2L2 10" });
+  else forma = crearSvg("rect", { x: 2, y: 2, width: 8, height: 8 });
+  forma.setAttribute("class", "forma " + evento);
+  svg.appendChild(forma);
+  return svg;
+}
+
+function escapar(texto) {
+  return texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function resaltar(linea) {
+  return escapar(linea).replace(/("[^"]*"|'[^']*')|\b(\d+)\b|\b([A-Za-z_]\w*)\b/g, (todo, cadena, numero, nombre) => {
+    if (cadena) return '<span class="str">' + cadena + "</span>";
+    if (numero) return '<span class="num">' + numero + "</span>";
+    if (PALABRAS.has(nombre)) return '<span class="kw">' + nombre + "</span>";
+    return nombre;
+  });
+}
+
+function textoValor(valor) {
+  if (!valor) return "None";
+  if (valor.type === "str") return JSON.stringify(valor.value);
+  if (valor.type === "bool") return valor.value ? "True" : "False";
+  if (valor.type === "none") return "None";
+  if (valor.type === "list") return "[" + valor.value.map(textoValor).join(", ") + "]";
+  return String(valor.value);
+}
+
+function describir(paso) {
+  if (paso.detail) return paso.detail;
+  if (paso.event === "error") return paso.error;
+  return "Se va a ejecutar la línea " + paso.line + ".";
+}
+
+function esMarcable(paso) {
+  if (paso.event === "return") return paso.stack.length > 0;
+  return paso.event === "call" || paso.event === "print" || paso.event === "error";
+}
+
+function prepararDemo(traza) {
+  demo.traza = traza;
+  const listado = document.getElementById("demo-listado");
+  listado.replaceChildren();
+  demo.lineas = traza.source.replace(/\n$/, "").split("\n").map((texto, posicion) => {
+    const fila = crear("div");
+    fila.append(crear("span", "n", String(posicion + 1)), crear("span", "marcador"));
+    const codigo = crear("span");
+    codigo.innerHTML = resaltar(texto) || " ";
+    fila.appendChild(codigo);
+    listado.appendChild(fila);
+    return fila;
+  });
+  const celdas = document.getElementById("demo-celdas");
+  celdas.replaceChildren();
+  celdas.setAttribute("aria-valuemax", String(traza.steps.length));
+  const profundidadMaxima = Math.max(1, ...traza.steps.map(paso => paso.stack.length));
+  traza.steps.forEach((paso, indice) => {
+    const celda = crear("div", "celda");
+    celda.title = "Paso " + (indice + 1) + " · " + NOMBRES_EVENTO[paso.event] + " · " + describir(paso);
+    if (esMarcable(paso)) celda.appendChild(formaEvento(paso.event));
+    const nivel = crear("div", "nivel");
+    nivel.style.height = (6 + (paso.stack.length / profundidadMaxima) * 26) + "px";
+    celda.appendChild(nivel);
+    celdas.appendChild(celda);
+  });
+  const leyenda = document.getElementById("demo-leyenda");
+  leyenda.replaceChildren();
+  [["call", "llamada"], ["return", "retorno"], ["print", "print"]].forEach(([evento, nombre]) => {
+    const elemento = crear("span");
+    elemento.append(formaEvento(evento), document.createTextNode(nombre));
+    leyenda.appendChild(elemento);
+  });
+  leyenda.appendChild(crear("span", null, "altura: funciones abiertas en la pila"));
+  let arrastrando = false;
+  const indiceDesde = evento => {
+    const caja = celdas.getBoundingClientRect();
+    return Math.max(0, Math.min(traza.steps.length - 1, Math.floor(((evento.clientX - caja.left) / caja.width) * traza.steps.length)));
   };
-  mostrar();
-  setInterval(mostrar, 1100);
+  celdas.addEventListener("pointerdown", evento => {
+    arrastrando = true;
+    celdas.setPointerCapture(evento.pointerId);
+    detenerDemo();
+    mostrarDemo(indiceDesde(evento));
+  });
+  celdas.addEventListener("pointermove", evento => { if (arrastrando) mostrarDemo(indiceDesde(evento)); });
+  celdas.addEventListener("pointerup", () => { arrastrando = false; });
+  celdas.addEventListener("keydown", evento => {
+    const desplazamientos = { ArrowRight: 1, ArrowLeft: -1, Home: -Infinity, End: Infinity };
+    if (!(evento.key in desplazamientos)) return;
+    evento.preventDefault();
+    detenerDemo();
+    mostrarDemo(Math.max(0, Math.min(traza.steps.length - 1, demo.indice + desplazamientos[evento.key])));
+  });
+  document.getElementById("demo-reproducir").addEventListener("click", () => {
+    if (demo.temporizador) detenerDemo();
+    else iniciarDemo();
+  });
+  mostrarDemo(0);
+  if (MOVIMIENTO_REDUCIDO) detenerDemo();
+  else setTimeout(iniciarDemo, 700);
 }
 
-function tarjetaEjemplo(ejemplo) {
-  const tarjeta = crearElemento("a", "tarjeta");
-  tarjeta.href = "/app#ejemplo=" + encodeURIComponent(ejemplo.nombre);
-  const texto = crearElemento("div", "texto");
-  texto.appendChild(crearElemento("div", "archivo", ejemplo.nombre));
-  texto.appendChild(crearElemento("h3", null, ejemplo.titulo));
-  texto.appendChild(crearElemento("p", null, ejemplo.descripcion));
-  tarjeta.appendChild(texto);
-  tarjeta.appendChild(crearElemento("pre", null, ejemplo.codigo.split("\n").slice(0, 6).join("\n")));
-  tarjeta.appendChild(crearElemento("div", "abrir", "Abrir en el editor →"));
-  return tarjeta;
+function mostrarDemo(indice) {
+  const pasos = demo.traza.steps;
+  demo.indice = indice;
+  const paso = pasos[indice];
+  demo.lineas.forEach((fila, posicion) => fila.classList.toggle("activa", posicion + 1 === paso.line));
+  const pila = document.getElementById("demo-pila");
+  const firma = paso.stack.map(marco => marco.function + JSON.stringify(marco.locals) + JSON.stringify(marco.returnValue)).join("|");
+  if (firma !== pila.dataset.firma) {
+    pila.replaceChildren();
+    if (paso.stack.length === 0) pila.appendChild(crear("span", "vacio", "Solo el programa principal"));
+    paso.stack.forEach((marco, posicion) => {
+      const fila = crear("div", "marco" + (posicion === paso.stack.length - 1 ? " activo" : ""));
+      const parametros = Object.entries(marco.locals).map(([nombre, valor]) => nombre + " = " + textoValor(valor)).join(", ");
+      fila.appendChild(crear("span", null, marco.function + "(" + parametros + ")"));
+      if (marco.returnValue) fila.appendChild(crear("span", "retorna", "retorna " + textoValor(marco.returnValue)));
+      pila.appendChild(fila);
+    });
+    pila.dataset.firma = firma;
+  }
+  document.getElementById("demo-salida").textContent = paso.output;
+  document.getElementById("demo-explicacion").textContent = describir(paso);
+  const contador = document.getElementById("demo-contador");
+  contador.replaceChildren(document.createTextNode("Paso "), crear("b", null, String(indice + 1)), document.createTextNode(" de " + pasos.length));
+  document.querySelectorAll("#demo-celdas .celda").forEach((celda, posicion) => {
+    celda.classList.toggle("pasada", posicion <= indice);
+    celda.classList.toggle("actual", posicion === indice);
+  });
+  document.getElementById("demo-celdas").setAttribute("aria-valuenow", String(indice + 1));
 }
 
-async function cargarGaleria() {
-  const galeria = document.getElementById("galeria");
+function ponerBotonDemo(reproduciendo) {
+  document.getElementById("demo-reproducir").replaceChildren(svgIcono(reproduciendo ? "pausa" : "reproducir"));
+}
+
+function iniciarDemo() {
+  if (demo.indice >= demo.traza.steps.length - 1) mostrarDemo(0);
+  ponerBotonDemo(true);
+  demo.temporizador = setInterval(() => {
+    if (demo.indice >= demo.traza.steps.length - 1) {
+      detenerDemo();
+      return;
+    }
+    mostrarDemo(demo.indice + 1);
+  }, PAUSA_DEMO_MS);
+}
+
+function detenerDemo() {
+  clearInterval(demo.temporizador);
+  demo.temporizador = null;
+  ponerBotonDemo(false);
+}
+
+function arbolMini(nodo, profundidad) {
+  const elemento = crear("div", profundidad > 0 ? "rama" : "");
+  const rotulo = crear("div");
+  if (nodo.token) {
+    rotulo.append(crear("span", "token", nodo.text), document.createTextNode(" "), crear("span", "tipo", nodo.token));
+  } else {
+    rotulo.append(crear("span", "regla", nodo.rule), document.createTextNode(" "), crear("span", "tipo", "línea " + nodo.line));
+  }
+  elemento.appendChild(rotulo);
+  if (profundidad < 3) (nodo.children || []).slice(0, 4).forEach(hijo => elemento.appendChild(arbolMini(hijo, profundidad + 1)));
+  return elemento;
+}
+
+function jsonResaltado(valor) {
+  const texto = escapar(JSON.stringify(valor, null, 2));
+  return texto.replace(/("(?:[^"\\]|\\.)*")(\s*:)?|\b(-?\d+)\b/g, (todo, cadena, dosPuntos, numero) => {
+    if (cadena && dosPuntos) return '<span class="clave">' + cadena + "</span>" + dosPuntos;
+    if (cadena) return '<span class="cadena">' + cadena + "</span>";
+    return '<span class="numero">' + numero + "</span>";
+  });
+}
+
+function etapasProceso(traza) {
+  const funcion = traza.analysis.functions[0];
+  const metricas = traza.analysis.metrics;
+  const pasoLlamada = traza.steps.find(paso => paso.event === "call" && paso.stack.length === 2) || traza.steps[0];
+  return [
+    {
+      titulo: "Escribes el programa",
+      texto: "Un subconjunto de Python 3: enteros, cadenas, listas, condicionales, ciclos y funciones con recursión.",
+      archivo: "Factorial recursivo",
+      dibujar: cuerpo => {
+        const pre = crear("pre");
+        pre.innerHTML = traza.source.replace(/\n$/, "").split("\n").map(resaltar).join("\n");
+        cuerpo.appendChild(pre);
+      },
+    },
+    {
+      titulo: "ANTLR construye el árbol sintáctico",
+      texto: "El lexer y el parser, generados con ANTLR v4 desde la gramática Python3, convierten el texto en un árbol.",
+      archivo: "Python3Parser",
+      dibujar: cuerpo => {
+        const arbol = crear("div", "arbol-mini");
+        arbol.appendChild(arbolMini(traza.parseTree, 0));
+        cuerpo.appendChild(arbol);
+        cuerpo.appendChild(crear("p", "nota-artefacto", "Primeros niveles del árbol real de este programa. El visor lo muestra completo en la vista Análisis."));
+      },
+    },
+    {
+      titulo: "Un Listener analiza sin ejecutar",
+      texto: "Recorre el árbol para rechazar construcciones no soportadas, medir el código y detectar advertencias.",
+      archivo: "StaticAnalyzer",
+      dibujar: cuerpo => {
+        const tabla = crear("table", "tabla");
+        const cabecera = crear("tr");
+        ["Función", "Parámetros", "Complejidad", "Recursión"].forEach(texto => cabecera.appendChild(crear("th", null, texto)));
+        const fila = crear("tr");
+        [funcion.name, funcion.parameters.join(", "), String(funcion.complexity), funcion.recursion || "no"].forEach(texto => fila.appendChild(crear("td", null, texto)));
+        tabla.append(cabecera, fila);
+        cuerpo.appendChild(tabla);
+        cuerpo.appendChild(crear("p", "nota-artefacto", metricas.codeLines + " líneas de código, " + metricas.conditionals + " condicional y anidamiento máximo de " + metricas.maxNesting + ". La recursión " + (funcion.recursion || "") + " se detecta antes de correr el programa."));
+      },
+    },
+    {
+      titulo: "Un Visitor lo ejecuta y anota cada paso",
+      texto: "El intérprete visita el árbol, ejecuta el programa y guarda en cada paso la línea, las variables, la pila y la salida.",
+      archivo: "paso " + pasoLlamada.step + " de la traza",
+      dibujar: cuerpo => {
+        const pre = crear("pre", "json");
+        const resumen = { step: pasoLlamada.step, line: pasoLlamada.line, event: pasoLlamada.event, stack: pasoLlamada.stack.map(marco => ({ function: marco.function, locals: marco.locals })), detail: pasoLlamada.detail };
+        pre.innerHTML = jsonResaltado(resumen);
+        cuerpo.appendChild(pre);
+      },
+    },
+    {
+      titulo: "Tú recorres la ejecución",
+      texto: "El visor reproduce la traza: avanzar, retroceder, saltar a una llamada, ver referencias, barras y el árbol de llamadas.",
+      archivo: traza.steps.length + " fotogramas",
+      dibujar: cuerpo => {
+        const tabla = crear("table", "tabla");
+        const cabecera = crear("tr");
+        ["Línea", "Veces ejecutada"].forEach(texto => cabecera.appendChild(crear("th", null, texto)));
+        tabla.appendChild(cabecera);
+        const lineas = traza.source.split("\n");
+        Object.entries(traza.profile.lineCounts).forEach(([linea, veces]) => {
+          const fila = crear("tr");
+          fila.append(crear("td", null, linea.padStart(2, " ") + "  " + lineas[Number(linea) - 1].trim()), crear("td", null, String(veces)));
+          tabla.appendChild(fila);
+        });
+        cuerpo.appendChild(tabla);
+        cuerpo.appendChild(crear("p", "nota-artefacto", "Perfil calculado a partir de la traza. Profundidad máxima de la pila: " + traza.profile.maxStackDepth + "."));
+      },
+    },
+  ];
+}
+
+function prepararProceso(traza) {
+  const etapas = etapasProceso(traza);
+  const lista = document.getElementById("etapas");
+  const artefacto = document.getElementById("artefacto");
+  const botones = etapas.map((etapa, posicion) => {
+    const elemento = crear("li", "etapa");
+    const boton = crear("button");
+    boton.type = "button";
+    boton.setAttribute("role", "tab");
+    boton.id = "etapa-" + posicion;
+    const textos = crear("span");
+    textos.append(crear("span", "paso-titulo", etapa.titulo), crear("span", "paso-texto", etapa.texto));
+    const flecha = crear("span", "flecha-etapa");
+    flecha.appendChild(svgIcono("flecha"));
+    boton.append(crear("span", "paso-numero", String(posicion + 1).padStart(2, "0")), textos, flecha);
+    boton.addEventListener("click", () => seleccionar(posicion));
+    elemento.appendChild(boton);
+    lista.appendChild(elemento);
+    return boton;
+  });
+  function seleccionar(posicion) {
+    botones.forEach((boton, indice) => {
+      boton.setAttribute("aria-selected", String(indice === posicion));
+      boton.tabIndex = indice === posicion ? 0 : -1;
+    });
+    artefacto.setAttribute("aria-labelledby", "etapa-" + posicion);
+    const etapa = etapas[posicion];
+    const barra = crear("div", "artefacto-barra");
+    barra.append(crear("b", null, etapa.titulo), crear("span", null, etapa.archivo));
+    const cuerpo = crear("div", "artefacto-cuerpo");
+    etapa.dibujar(cuerpo);
+    artefacto.replaceChildren(barra, cuerpo);
+  }
+  lista.addEventListener("keydown", evento => {
+    const actual = botones.findIndex(boton => boton.getAttribute("aria-selected") === "true");
+    const siguiente = { ArrowDown: actual + 1, ArrowUp: actual - 1 }[evento.key];
+    if (siguiente === undefined) return;
+    evento.preventDefault();
+    const destino = (siguiente + botones.length) % botones.length;
+    seleccionar(destino);
+    botones[destino].focus();
+  });
+  seleccionar(0);
+}
+
+function mostrarEjemplo(ejemplo, fila) {
+  document.querySelectorAll(".fila-ejemplo.enfocada").forEach(elemento => elemento.classList.remove("enfocada"));
+  if (fila) fila.classList.add("enfocada");
+  document.getElementById("vista-nombre").textContent = ejemplo.titulo;
+  document.getElementById("vista-abrir").href = "/app#ejemplo=" + encodeURIComponent(ejemplo.nombre);
+  document.getElementById("vista-codigo").innerHTML = ejemplo.codigo.replace(/\n$/, "").split("\n").map(resaltar).join("\n");
+}
+
+function tituloLegible(nombre) {
+  const palabras = nombre.replace(/\.py$/, "").split("_");
+  if (/^\d+$/.test(palabras[0])) palabras.shift();
+  const texto = palabras.join(" ");
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+function normalizarEjemplos(lista) {
+  return lista.map(ejemplo => ({
+    ...ejemplo,
+    categoria: ORDEN_CATEGORIAS.includes(ejemplo.categoria) ? ejemplo.categoria : "Fundamentos",
+    titulo: ejemplo.titulo && !/^\d/.test(ejemplo.titulo) ? ejemplo.titulo : tituloLegible(ejemplo.nombre),
+    descripcion: ejemplo.descripcion || "",
+  }));
+}
+
+function prepararCatalogo() {
+  const filtros = document.getElementById("filtros");
+  const indice = document.getElementById("indice");
+  const categorias = ["Todos", ...ORDEN_CATEGORIAS.filter(categoria => ejemplos.some(ejemplo => ejemplo.categoria === categoria))];
+  const crearFila = ejemplo => {
+    const elemento = crear("li");
+    const fila = crear("a", "fila-ejemplo");
+    fila.href = "/app#ejemplo=" + encodeURIComponent(ejemplo.nombre);
+    const abrir = crear("span", "abrir", "Abrir");
+    abrir.appendChild(svgIcono("flecha"));
+    fila.append(crear("span", "titulo-ejemplo", ejemplo.titulo), abrir, crear("span", "descripcion-ejemplo", ejemplo.descripcion));
+    fila.addEventListener("mouseenter", () => mostrarEjemplo(ejemplo, fila));
+    fila.addEventListener("focus", () => mostrarEjemplo(ejemplo, fila));
+    elemento.appendChild(fila);
+    return elemento;
+  };
+  const pintar = categoria => {
+    filtros.querySelectorAll(".filtro").forEach(boton => boton.setAttribute("aria-pressed", String(boton.dataset.categoria === categoria)));
+    indice.replaceChildren();
+    const grupos = categoria === "Todos" ? categorias.slice(1) : [categoria];
+    grupos.forEach(grupo => {
+      if (categoria === "Todos") indice.appendChild(crear("li", "grupo-ejemplos", grupo));
+      ejemplos.filter(ejemplo => ejemplo.categoria === grupo).forEach(ejemplo => indice.appendChild(crearFila(ejemplo)));
+    });
+    const primera = indice.querySelector(".fila-ejemplo");
+    const primero = ejemplos.find(ejemplo => primera && primera.getAttribute("href").endsWith(encodeURIComponent(ejemplo.nombre)));
+    if (primero) mostrarEjemplo(primero, primera);
+  };
+  categorias.forEach(categoria => {
+    const boton = crear("button", "filtro", categoria);
+    boton.type = "button";
+    boton.dataset.categoria = categoria;
+    boton.addEventListener("click", () => pintar(categoria));
+    filtros.appendChild(boton);
+  });
+  pintar("Todos");
+}
+
+function avisarSinServidor() {
+  const aviso = crear("div", "aviso-servidor");
+  aviso.append("Esta página necesita el servidor local. Inícialo con ");
+  aviso.appendChild(crear("code", null, "python -m trazador --servir"));
+  aviso.append(" y abre la dirección que muestra.");
+  document.getElementById("indice").replaceWith(aviso);
+  document.getElementById("vista-ejemplo").hidden = true;
+  document.getElementById("demo-explicacion").textContent = "Inicia el servidor local para ver la demostración.";
+}
+
+async function iniciar() {
   try {
     const respuesta = await fetch("/api/ejemplos");
     if (!respuesta.ok) throw new Error(String(respuesta.status));
-    const ejemplos = await respuesta.json();
-    ejemplos.forEach(ejemplo => galeria.appendChild(tarjetaEjemplo(ejemplo)));
+    ejemplos = normalizarEjemplos(await respuesta.json());
+    document.getElementById("cuenta-ejemplos").textContent = String(ejemplos.length);
+    prepararCatalogo();
+    const factorial = ejemplos.find(ejemplo => ejemplo.nombre === EJEMPLO_DEMO) || ejemplos[0];
+    const trazada = await fetch("/api/trazar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo: factorial.codigo, nombre: factorial.nombre }),
+    });
+    const traza = await trazada.json();
+    prepararDemo(traza);
+    prepararProceso(traza);
   } catch (error) {
-    const aviso = crearElemento("div", "aviso-servidor");
-    aviso.append("Para ver los ejemplos, inicia el servidor con ");
-    aviso.appendChild(crearElemento("code", null, "python -m trazador --servir"));
-    aviso.append(" y abre esta página desde la dirección que muestra.");
-    galeria.appendChild(aviso);
+    avisarSinServidor();
   }
 }
 
 function aplicarTema(tema) {
   document.documentElement.dataset.tema = tema;
-  document.getElementById("boton-tema").textContent = tema === "oscuro" ? "☀" : "🌙";
+  document.getElementById("boton-tema").replaceChildren(svgIcono(tema === "oscuro" ? "sol" : "luna"));
   try { localStorage.setItem("visualizador-tema", tema); } catch (error) { return; }
 }
 
@@ -372,9 +821,9 @@ document.getElementById("boton-tema").addEventListener("click", () => {
   aplicarTema(document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro");
 });
 
+aplicarIconos();
 aplicarTema(temaGuardado());
-animarMaqueta();
-cargarGaleria();
+iniciar();
 </script>
 </body>
 </html>

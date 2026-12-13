@@ -140,7 +140,7 @@ class FunctionAndListErrorTests(unittest.TestCase):
     def test_unsupported_list_features(self):
         self.assert_error("a = [x for x in range(3)]\n", "Construcción no soportada en la línea 1", "comprensiones")
         self.assert_error("a = [1, 2]\nb = a[0:1]\n", "Construcción no soportada en la línea 2", "slices")
-        self.assert_error("a = [1, 2]\na.pop()\n", "Construcción no soportada en la línea 2", ".pop()")
+        self.assert_error("a = [1, 2]\na.sort()\n", "Construcción no soportada en la línea 2", ".sort()")
         self.assert_error("a = (1, 2)\n", "Construcción no soportada en la línea 1", "tuplas")
         self.assert_error("d = {}\n", "Construcción no soportada en la línea 1", "diccionarios")
         self.assert_error("f = lambda x: x\n", "Construcción no soportada en la línea 1", "lambda")
@@ -155,6 +155,31 @@ class FunctionAndListErrorTests(unittest.TestCase):
     def test_calling_an_undefined_function(self):
         self.assert_error("x = maximo(3, 4)\n", "Error de ejecución en la línea 1", "'maximo' no está definida")
 
+
+class PopTests(unittest.TestCase):
+    def test_pop_removes_from_the_end_or_from_an_index(self):
+        trace = trace_of(program("""
+            pila = [1, 2, 3]
+            tope = pila.pop()
+            frente = pila.pop(0)
+            print(tope, frente, pila)
+        """))
+        self.assertEqual(final_output(trace), "3 1 [2]\n")
+
+    def test_pop_on_an_empty_list_is_a_runtime_error(self):
+        trace = trace_of("vacia = []\nvacia.pop()\n")
+        self.assertIn("lista vacía", final_error(trace))
+
+    def test_pop_with_an_invalid_index_is_a_runtime_error(self):
+        trace = trace_of("datos = [1]\ndatos.pop(3)\n")
+        self.assertIn("fuera de rango", final_error(trace))
+
+
+class KeywordArgumentAnalysisTests(unittest.TestCase):
+    def test_keyword_names_are_not_reported_as_undefined(self):
+        trace = trace_of('print(1, end="")\nprint(2, sep="-")\n')
+        kinds = [warning["kind"] for warning in trace["analysis"]["warnings"]]
+        self.assertNotIn("nombre-sin-definir", kinds)
 
 if __name__ == "__main__":
     unittest.main()

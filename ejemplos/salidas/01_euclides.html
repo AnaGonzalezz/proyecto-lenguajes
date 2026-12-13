@@ -6,69 +6,71 @@
 <title>VisualizadorPython</title>
 <style>
   :root {
-    --fondo: #f3f4f7;
-    --panel: #ffffff;
-    --panel-suave: #f8f9fb;
-    --borde: #d9dce1;
-    --borde-suave: #eceef1;
-    --texto: #1f2328;
-    --tenue: #6a737d;
-    --acento: #2f6feb;
-    --acento-suave: #e8f0fe;
-    --actual: #fff4c2;
-    --actual-borde: #e3b341;
-    --anterior: #eef3fb;
-    --anterior-flecha: #8fb0e6;
-    --error: #c62828;
-    --error-fondo: #fdecea;
-    --cambio: #fff1b8;
-    --cambio-borde: #f0b429;
-    --nuevo: #d9f7e3;
-    --entero: #0b5cad;
-    --cadena: #a3410f;
-    --booleano: #6f42c1;
-    --llamada: #2f6feb;
-    --retorno: #1a7f37;
-    --impresion: #8250df;
-    --calor: 47, 111, 235;
-    --punto: #d1242f;
-    --salida-fondo: #1e1e1e;
-    --salida-texto: #d4d4d4;
-    --sintaxis-palabra: #cf222e;
-    --sintaxis-funcion: #8250df;
+    --fondo: #ecebe5;
+    --panel: #fbfaf6;
+    --panel-suave: #f3f1ea;
+    --borde: #d5d1c5;
+    --borde-suave: #e5e2d8;
+    --texto: #1c2430;
+    --tenue: #59616d;
+    --acento: #2a5bd7;
+    --acento-suave: #e4ebfb;
+    --actual: #e6edfc;
+    --actual-borde: #b7791f;
+    --anterior: #f0eee7;
+    --anterior-flecha: #8ea6dc;
+    --error: #c23a22;
+    --error-fondo: #fbe9e3;
+    --cambio: #fbeec9;
+    --cambio-borde: #c8962c;
+    --nuevo: #e0f1e6;
+    --entero: #1f4fb8;
+    --cadena: #9a4a12;
+    --booleano: #7a3e9d;
+    --llamada: #2a5bd7;
+    --retorno: #1f7a4d;
+    --impresion: #b06d00;
+    --calor: 42, 91, 215;
+    --punto: #c23a22;
+    --salida-fondo: #1c2430;
+    --salida-texto: #e9ecf1;
+    --sintaxis-palabra: #b4321f;
+    --sintaxis-funcion: #1f4fb8;
     --mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --display: "Archivo", "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
   }
   :root[data-tema="oscuro"] {
-    --fondo: #0d1117;
-    --panel: #161b22;
-    --panel-suave: #1c222b;
-    --borde: #30363d;
-    --borde-suave: #262c35;
-    --texto: #e6edf3;
-    --tenue: #8b949e;
-    --acento: #58a6ff;
-    --acento-suave: #1a2a40;
-    --actual: #3b3416;
-    --actual-borde: #d29922;
-    --anterior: #1b2738;
-    --anterior-flecha: #4d7ab8;
-    --error: #ff7b72;
-    --error-fondo: #3b1b1b;
-    --cambio: #4a3d12;
-    --cambio-borde: #d29922;
-    --nuevo: #12361f;
-    --entero: #79c0ff;
-    --cadena: #ffa657;
-    --booleano: #d2a8ff;
-    --llamada: #58a6ff;
-    --retorno: #3fb950;
-    --impresion: #bc8cff;
-    --calor: 88, 166, 255;
-    --punto: #f85149;
-    --salida-fondo: #010409;
-    --salida-texto: #c9d1d9;
-    --sintaxis-palabra: #ff7b72;
-    --sintaxis-funcion: #d2a8ff;
+    --fondo: #11151b;
+    --panel: #181d25;
+    --panel-suave: #1e2530;
+    --borde: #313a47;
+    --borde-suave: #262e3a;
+    --texto: #e8ecf2;
+    --tenue: #a2abb8;
+    --acento: #7aa2ff;
+    --acento-suave: #1d2a47;
+    --actual: #1f2b47;
+    --actual-borde: #e0a948;
+    --anterior: #1b222c;
+    --anterior-flecha: #5b78b8;
+    --error: #ff8a70;
+    --error-fondo: #3a1d18;
+    --cambio: #463916;
+    --cambio-borde: #e0a948;
+    --nuevo: #163626;
+    --entero: #8fb4ff;
+    --cadena: #f0a868;
+    --booleano: #d5a8ff;
+    --llamada: #7aa2ff;
+    --retorno: #5fcf95;
+    --impresion: #f0b44c;
+    --calor: 122, 162, 255;
+    --punto: #ff8a70;
+    --salida-fondo: #0b0e13;
+    --salida-texto: #dfe5ee;
+    --sintaxis-palabra: #ff9b85;
+    --sintaxis-funcion: #9dbcff;
   }
   * { box-sizing: border-box; }
   body {
@@ -98,7 +100,6 @@
     cursor: pointer;
     font-size: 14px;
   }
-  header .boton-cabecera:hover { background: #4a5465; }
   header .boton-cabecera:disabled { opacity: 0.45; cursor: default; }
   header input[type=file] { display: none; }
   main {
@@ -200,38 +201,6 @@
   #descripcion .principal { font-weight: 600; }
   #descripcion .detalle { margin-top: 4px; color: var(--texto); font-size: 13px; }
   #descripcion.error .detalle { color: var(--error); }
-  .evento {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 1px 7px;
-    border-radius: 10px;
-    color: #fff;
-    margin-right: 8px;
-    vertical-align: 1px;
-    cursor: help;
-  }
-  .evento.line { background: var(--tenue); }
-  .evento.call { background: var(--llamada); }
-  .evento.return { background: var(--retorno); }
-  .evento.print { background: var(--impresion); }
-  .evento.error { background: var(--error); }
-  #linea-tiempo { width: 100%; height: 44px; display: block; cursor: pointer; border-radius: 4px; background: var(--panel-suave); border: 1px solid var(--borde-suave); }
-  #linea-tiempo .profundidad { fill: rgba(var(--calor), 0.18); stroke: rgba(var(--calor), 0.6); stroke-width: 1; }
-  #linea-tiempo .marca { stroke-width: 2; }
-  #linea-tiempo .marca.call { stroke: var(--llamada); }
-  #linea-tiempo .marca.return { stroke: var(--retorno); }
-  #linea-tiempo .marca.print { stroke: var(--impresion); }
-  #linea-tiempo .marca.error { stroke: var(--error); stroke-width: 3; }
-  #linea-tiempo .marca.punto { stroke: var(--punto); stroke-dasharray: 2 2; }
-  #linea-tiempo .cursor { stroke: var(--actual-borde); stroke-width: 2; }
-  .leyenda { display: flex; gap: 12px; font-size: 11px; color: var(--tenue); flex-wrap: wrap; }
-  .leyenda span::before { content: ""; display: inline-block; width: 10px; height: 3px; margin-right: 4px; vertical-align: middle; }
-  .leyenda .l-call::before { background: var(--llamada); }
-  .leyenda .l-return::before { background: var(--retorno); }
-  .leyenda .l-print::before { background: var(--impresion); }
-  .leyenda .l-error::before { background: var(--error); }
-  .leyenda .l-profundidad::before { background: rgba(var(--calor), 0.5); height: 8px; }
   #deslizador { width: 100%; accent-color: var(--acento); margin: 0; }
   .botones { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .botones button {
@@ -329,8 +298,8 @@
     overflow: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   }
-  .modal h3 { margin: 0 0 12px; }
-  .modal h4 { margin: 16px 0 6px; font-size: 14px; color: var(--tenue); text-transform: uppercase; letter-spacing: 0.04em; }
+  .modal h2 { margin: 0 0 12px; font-size: 1.17em; }
+  .modal h3 { margin: 16px 0 6px; font-size: 14px; color: var(--tenue); text-transform: uppercase; letter-spacing: 0.04em; }
   .modal table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .modal td { padding: 4px 6px; border-bottom: 1px solid var(--borde-suave); }
   .modal kbd {
@@ -408,7 +377,6 @@
   .columna-barra .indice-barra { font-family: var(--mono); font-size: 11px; color: var(--tenue); border-top: 2px solid var(--borde); width: 100%; text-align: center; padding-top: 2px; }
   .columna-barra .punteros { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 18px; margin-top: 3px; }
   .puntero { font-family: var(--mono); font-size: 11px; padding: 0 5px; border-radius: 8px; color: #fff; white-space: nowrap; }
-  .puntero::before { content: "▲ "; font-size: 8px; }
   .arbol { overflow: auto; max-height: 62vh; padding: 8px; }
   .arbol svg { display: block; }
   .arbol .arista { stroke: var(--borde); stroke-width: 1.5; }
@@ -548,7 +516,7 @@
   .aviso-desactualizado button { margin-left: auto; font-size: 12px; padding: 3px 10px; border: 1px solid var(--cambio-borde); border-radius: 6px; background: var(--panel); cursor: pointer; }
   header a.boton-cabecera { text-decoration: none; }
   header a.boton-cabecera[hidden] { display: none; }
-  @media (max-width: 1500px) { body.editor-abierto main { grid-template-columns: 1fr; } }
+  @media (max-width: 1760px) { body.editor-abierto main { grid-template-columns: 1fr; } }
   #boton-error { border-color: var(--error); color: var(--error); }
   #boton-error[hidden] { display: none; }
   @media (max-width: 900px) {
@@ -557,18 +525,205 @@
     .panel-editor { position: static; flex-basis: auto; height: 70vh; }
     .franja-editor { position: static; writing-mode: horizontal-tb; padding: 8px; }
   }
+  @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fuentes/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fuentes/archivo-latin.woff2") format("woff2"); }
+  body { font-family: var(--sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(var(--calor), 0.22); }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  button, select, a, input { transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  .icono { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .icono .relleno { fill: currentColor; stroke: none; }
+  header {
+    background: var(--panel);
+    color: var(--texto);
+    border-bottom: 1px solid var(--borde);
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+  }
+  header h1 { font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  header .archivo { color: var(--tenue); font-size: 13px; padding-left: 14px; border-left: 1px solid var(--borde); }
+  header .boton-cabecera {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  header .boton-cabecera:hover:not(:disabled) { background: var(--panel-suave); border-color: var(--borde); }
+  header .boton-cabecera.destacado { border-color: var(--borde); }
+  .panel { border-radius: 10px; box-shadow: 0 1px 2px rgba(28, 36, 48, 0.05); }
+  .panel > h2 {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--texto);
+    padding: 10px 14px;
+  }
+  .panel > h2 .extra { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--tenue); }
+  .subtitulo { font-family: var(--display); text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--texto); padding-top: 12px; }
+  .linea .flecha { display: flex; align-items: center; justify-content: center; }
+  .linea .flecha::before { content: ""; width: 9px; height: 11px; }
+  .linea.actual .flecha::before { background: var(--acento); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .linea.anterior .flecha::before { width: 7px; height: 9px; background: var(--anterior-flecha); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .linea.con-error .flecha::before { width: 10px; height: 10px; background: linear-gradient(45deg, transparent 38%, var(--error) 38% 62%, transparent 62%), linear-gradient(-45deg, transparent 38%, var(--error) 38% 62%, transparent 62%); }
+  .linea .calor { font-variant-numeric: tabular-nums; border-radius: 2px; }
+  .linea.actual { box-shadow: inset 0 0 0 1px rgba(var(--calor), 0.25); }
+  #controles { padding: 14px; gap: 12px; }
+  #descripcion {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+    min-height: 74px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--panel-suave);
+    border: 1px solid var(--borde);
+  }
+  #descripcion.error { background: var(--error-fondo); border-color: var(--error); color: var(--texto); }
+  .fotograma { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 2px 10px 2px 0; border-right: 1px solid var(--borde); }
+  .fotograma .numero-fotograma { font-family: var(--display); font-size: 30px; line-height: 1; font-weight: 700; color: var(--acento); font-variant-numeric: tabular-nums; }
+  #descripcion.error .numero-fotograma { color: var(--error); }
+  .fotograma .total-fotogramas { font-size: 12px; color: var(--tenue); margin-top: 4px; white-space: nowrap; }
+  .texto-fotograma { min-width: 0; }
+  .tipo-evento { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--tenue); margin-bottom: 3px; }
+  .tipo-evento svg { width: 11px; height: 11px; }
+  #descripcion .principal { font-weight: 600; font-size: 15px; }
+  #descripcion .detalle { color: var(--texto); font-size: 14px; margin-top: 3px; }
+  #descripcion.error .detalle { color: var(--error); }
+  .forma-evento.call { fill: var(--llamada); }
+  .forma-evento.return { fill: var(--retorno); }
+  .forma-evento.print { fill: var(--impresion); }
+  .forma-evento.error { stroke: var(--error); stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .forma-evento.line { fill: var(--tenue); }
+  .llamadas { border: 1px solid var(--borde); border-radius: 8px; background: var(--panel); overflow: hidden; }
+  .llamadas-encabezado { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; padding: 8px 10px; border-bottom: 1px solid var(--borde-suave); background: var(--panel-suave); }
+  .llamadas-titulo { font-family: var(--display); font-size: 13px; font-weight: 700; }
+  .llamadas-explicacion { font-size: 12.5px; color: var(--tenue); margin-right: auto; }
+  .llamadas-leyenda { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--tenue); }
+  .llamadas-leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+  .llamadas-leyenda svg { width: 10px; height: 10px; }
+  .muestra-barra { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+  .muestra-barra.abierta { background: var(--acento); }
+  .muestra-barra.terminada { background: rgba(var(--calor), 0.26); border: 1px solid rgba(var(--calor), 0.5); }
+  .muestra-barra.futura { border: 1px dashed rgba(var(--calor), 0.6); }
+  .llamadas-lienzo { position: relative; cursor: pointer; touch-action: none; }
+  #linea-tiempo { display: block; width: 100%; height: auto; border: none; border-radius: 0; background: none; user-select: none; }
+  #linea-tiempo text { font-family: var(--sans); font-size: 11px; fill: var(--tenue); }
+  #linea-tiempo .rotulo-fila { font-size: 11.5px; fill: var(--tenue); font-weight: 600; }
+  #linea-tiempo .regla-fondo { fill: var(--panel-suave); }
+  #linea-tiempo .marca-regla { stroke: var(--borde); stroke-width: 1; }
+  #linea-tiempo .marca-regla.mayor { stroke: var(--tenue); }
+  #linea-tiempo .separador-fila { stroke: var(--borde-suave); stroke-width: 1; }
+  #linea-tiempo .barra-llamada rect { fill: rgba(var(--calor), 0.2); stroke: rgba(var(--calor), 0.5); stroke-width: 1; transition: fill 120ms ease-out; }
+  #linea-tiempo .barra-llamada text { font-family: var(--mono); font-size: 11.5px; fill: var(--texto); pointer-events: none; }
+  #linea-tiempo .barra-llamada .valor-retorno { fill: var(--retorno); font-weight: 700; opacity: 0; }
+  #linea-tiempo .barra-llamada.terminada .valor-retorno { opacity: 1; }
+  #linea-tiempo .barra-llamada.abierta.retornando .valor-retorno { opacity: 1; fill: var(--panel); }
+  #linea-tiempo .barra-llamada.futura rect { fill: transparent; stroke: rgba(var(--calor), 0.45); stroke-dasharray: 3 2; }
+  #linea-tiempo .barra-llamada.futura text { fill: var(--tenue); }
+  #linea-tiempo .barra-llamada.abierta rect { fill: var(--acento); stroke: var(--acento); }
+  #linea-tiempo .barra-llamada.abierta text { fill: var(--panel); }
+  #linea-tiempo .barra-llamada.principal rect { fill: var(--panel-suave); stroke: var(--borde); }
+  #linea-tiempo .barra-llamada.principal text { fill: var(--texto); font-family: var(--sans); font-weight: 600; }
+  #linea-tiempo .barra-llamada.interrumpida rect { stroke: var(--error); stroke-width: 1.5; }
+  #linea-tiempo .barra-llamada:hover rect { stroke: var(--texto); stroke-width: 1.5; }
+  #linea-tiempo .marca-print { fill: var(--impresion); }
+  #linea-tiempo .texto-print { font-family: var(--mono); font-size: 11px; fill: var(--texto); }
+  #linea-tiempo .futura.marca-print, #linea-tiempo .futura.texto-print { opacity: 0.35; }
+  #linea-tiempo .forma-evento.error { stroke: var(--error); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+  #linea-tiempo .punto-interrupcion { fill: var(--punto); }
+  #linea-tiempo .cabezal { stroke: var(--texto); stroke-width: 1.5; }
+  #linea-tiempo .caja-cabezal { fill: var(--texto); }
+  #linea-tiempo .texto-cabezal { fill: var(--panel); font-weight: 700; font-size: 11px; }
+  #linea-tiempo .guia { stroke: var(--texto); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.45; }
+  .llamadas-vista-previa {
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    max-width: 340px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--texto);
+    color: var(--panel);
+    font-size: 13px;
+    line-height: 1.4;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(28, 36, 48, 0.22);
+  }
+  .llamadas-vista-previa b { display: block; font-family: var(--mono); font-size: 12.5px; margin-bottom: 2px; }
+  #deslizador { accent-color: var(--acento); }
+  .botones button { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 7px 12px; border-radius: 6px; }
+  .botones button.principal { min-width: 132px; justify-content: center; }
+  .botones label { font-size: 13.5px; }
+  .botones select { padding: 6px 8px; }
+  #contador { font-variant-numeric: tabular-nums; }
+  .insignia { padding: 0; border-radius: 0; background: none; font-size: 11.5px; }
+  .insignia.nueva { background: none; color: var(--retorno); font-weight: 700; }
+  .insignia.antes { background: none; color: var(--tenue); text-decoration: line-through; text-decoration-color: var(--cambio-borde); }
+  .chip-indice { border-radius: 4px; padding: 2px 8px; }
+  .puntero { border-radius: 3px; padding: 1px 5px; }
+  .puntero::before { content: ""; display: inline-block; width: 7px; height: 5px; margin-right: 3px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); vertical-align: 1px; }
+  .pastilla { border-radius: 3px; min-width: 24px; }
+  .tarjeta { border-radius: 8px; }
+  .tarjeta .cifra { font-family: var(--display); font-variant-numeric: tabular-nums; }
+  .icono-aviso { display: inline-flex; color: var(--actual-borde); }
+  .icono-aviso .icono { width: 14px; height: 14px; }
+  .marca-margen::before { content: ""; display: inline-block; }
+  .marca-error .marca-margen::before { width: 8px; height: 8px; border-radius: 50%; background: var(--error); }
+  .marca-aviso .marca-margen::before { width: 9px; height: 8px; background: var(--actual-borde); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .estado-editor { display: flex; align-items: center; gap: 12px; }
+  .estado-editor .resumen { display: inline-flex; align-items: center; gap: 6px; }
+  .estado-editor .resumen::before { content: ""; display: inline-block; }
+  .estado-editor .resumen.error::before { width: 8px; height: 8px; border-radius: 50%; background: var(--error); }
+  .estado-editor .resumen.aviso::before { width: 9px; height: 8px; background: var(--actual-borde); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .estado-editor .icono { width: 14px; height: 14px; }
+  .barra-editor .titulo-editor { font-family: var(--display); text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--texto); }
+  .boton-editor { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 5px 9px; }
+  .boton-editor .icono { width: 14px; height: 14px; }
+  .boton-ejecutar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--acento); border-radius: 6px; }
+  .franja-editor { display: inline-flex; align-items: center; gap: 8px; }
+  .franja-editor .icono { transform: rotate(90deg); }
+  .aviso-desactualizado button { display: inline-flex; align-items: center; gap: 6px; }
+  .pestana { font-family: var(--sans); font-size: 14px; padding: 10px 14px; }
+  .modal { border-radius: 12px; }
+  .modal h2 { font-family: var(--display); }
+  .modal .cerrar { display: inline-flex; padding: 4px; border-radius: 6px; }
+  .modal .cerrar:hover { background: var(--panel-suave); }
+  @media (max-width: 760px) {
+    header { flex-wrap: wrap; row-gap: 6px; padding: 8px 12px; }
+    header .archivo { display: none; }
+    header .acciones { margin-left: 0; flex-wrap: wrap; gap: 2px; }
+    header .boton-cabecera { padding: 6px 8px; font-size: 13px; }
+    .barra-editor { flex-wrap: wrap; }
+    .barra-editor select { flex: 1 1 140px; min-width: 0; }
+    .panel-editor { height: 56vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <a class="boton-cabecera" id="enlace-inicio" href="/" title="Volver a la página de inicio" hidden>← Inicio</a>
+  <a class="boton-cabecera" id="enlace-inicio" href="/" data-icono="volver" title="Volver a la página de inicio" hidden>Inicio</a>
   <h1>VisualizadorPython</h1>
   <span class="archivo" id="nombre-archivo"></span>
   <div class="acciones">
-    <button class="boton-cabecera" id="boton-tema" title="Cambiar entre tema claro y oscuro">🌙 Tema</button>
-    <button class="boton-cabecera" id="boton-descargar" title="Descargar la traza actual en JSON" disabled>⬇ Traza JSON</button>
-    <button class="boton-cabecera" id="boton-ayuda" title="Atajos de teclado y glosario (?)">? Ayuda</button>
-    <label class="boton-cabecera">Cargar traza JSON<input type="file" id="selector-archivo" accept=".json,application/json"></label>
+    <button class="boton-cabecera" id="boton-tema" data-icono="luna" title="Cambiar entre tema claro y oscuro">Tema</button>
+    <button class="boton-cabecera" id="boton-descargar" data-icono="descargar" title="Descargar la traza actual en JSON" disabled>Traza JSON</button>
+    <button class="boton-cabecera" id="boton-ayuda" data-icono="ayuda" title="Atajos de teclado y glosario (?)">Ayuda</button>
+    <label class="boton-cabecera" data-icono="cargar">Cargar traza<input type="file" id="selector-archivo" accept=".json,application/json"></label>
   </div>
 </header>
 <div class="area-trabajo">
@@ -578,8 +733,8 @@
     <select class="selector-ejemplos" id="selector-ejemplos" title="Cargar y ejecutar un ejemplo">
       <option value="">Ejemplos…</option>
     </select>
-    <button class="boton-editor" id="boton-compartir" title="Copiar un enlace con este código">🔗 Compartir</button>
-    <button class="boton-editor" id="boton-minimizar" title="Ocultar el editor para dar más espacio a la visualización">⟨ Ocultar</button>
+    <button class="boton-editor" id="boton-compartir" title="Copiar un enlace con este código" data-icono="enlace">Compartir</button>
+    <button class="boton-editor" id="boton-minimizar" title="Ocultar el editor para dar más espacio a la visualización" data-icono="ocultar">Ocultar</button>
   </div>
   <div class="cuerpo-editor">
     <div class="margen-editor" id="margen-editor"></div>
@@ -591,11 +746,11 @@
   <div class="estado-editor" id="estado-editor"></div>
   <ul class="problemas-editor" id="problemas-editor"></ul>
   <div class="pie-editor">
-    <button class="boton-ejecutar" id="boton-ejecutar" title="Ejecutar el código y mostrar su ejecución paso a paso (Ctrl+Enter)">▶ Ejecutar y visualizar</button>
+    <button class="boton-ejecutar" id="boton-ejecutar" title="Ejecutar el código y mostrar su ejecución paso a paso (Ctrl+Enter)" data-icono="reproducir">Ejecutar y visualizar</button>
     <span class="atajo">Ctrl+Enter</span>
   </div>
 </aside>
-<button class="franja-editor" id="franja-editor" title="Mostrar el editor" hidden>▸ Editor</button>
+<button class="franja-editor" id="franja-editor" title="Mostrar el editor" data-icono="mostrar" hidden>Editor</button>
 <main id="principal">
   <div id="bienvenida" class="panel">
     <p>Carga un archivo de traza (.json) generado con <code>python -m trazador programa.py -o traza.json</code>.</p>
@@ -605,9 +760,9 @@
 </div>
 <div class="modal-fondo" id="modal-ayuda">
   <div class="modal">
-    <button class="cerrar" id="cerrar-ayuda" title="Cerrar">×</button>
-    <h3>Cómo usar el visualizador</h3>
-    <h4>Atajos de teclado</h4>
+    <button class="cerrar" id="cerrar-ayuda" title="Cerrar" aria-label="Cerrar" data-icono="cerrar"></button>
+    <h2>Cómo usar el visualizador</h2>
+    <h3>Atajos de teclado</h3>
     <table>
       <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>Avanzar o retroceder un paso</td></tr>
       <tr><td><kbd>Espacio</kbd></td><td>Reproducir o pausar</td></tr>
@@ -618,30 +773,39 @@
       <tr><td><kbd>Inicio</kbd> / <kbd>Fin</kbd></td><td>Ir al primer o al último paso</td></tr>
       <tr><td><kbd>?</kbd></td><td>Mostrar u ocultar esta ayuda</td></tr>
     </table>
-    <h4>En el código</h4>
+    <h3>En el código</h3>
     <table>
       <tr><td>Clic en el margen izquierdo</td><td>Pone o quita un punto de interrupción (círculo rojo)</td></tr>
-      <tr><td>Flecha amarilla</td><td>Línea que se va a ejecutar</td></tr>
-      <tr><td>Flecha azul</td><td>Línea ejecutada en el paso anterior</td></tr>
+      <tr><td>Flecha azul intensa</td><td>Línea que se va a ejecutar</td></tr>
+      <tr><td>Flecha azul clara</td><td>Línea ejecutada en el paso anterior</td></tr>
       <tr><td>×N en el margen</td><td>Veces que se ha ejecutado la línea hasta este paso (mapa de calor)</td></tr>
     </table>
-    <h4>Vistas (pestañas a la derecha)</h4>
+    <h3>Línea de llamadas</h3>
+    <table>
+      <tr><td>Cada barra</td><td>Una llamada a función con sus argumentos: empieza cuando se llama y termina cuando retorna; al final muestra el valor devuelto</td></tr>
+      <tr><td>Niveles</td><td>Una llamada hecha desde otra queda un nivel más abajo; así se ve la recursión</td></tr>
+      <tr><td>Barras azules</td><td>Las llamadas que siguen abiertas en el paso actual: son los marcos de la pila</td></tr>
+      <tr><td>Barras punteadas</td><td>Llamadas que todavía no ocurren</td></tr>
+      <tr><td>Carril Salida</td><td>Lo que escribe cada print, en el momento en que lo escribe</td></tr>
+      <tr><td>Clic en una barra</td><td>Va al paso en que se hizo esa llamada; clic en otra parte o arrastrar va a ese paso</td></tr>
+    </table>
+    <h3>Vistas (pestañas a la derecha)</h3>
     <table>
       <tr><td>Variables</td><td>Variables globales y pila de llamadas con sus marcos</td></tr>
       <tr><td>Referencias</td><td>Las listas como objetos en memoria y las variables como flechas: muestra cuándo dos variables comparten la misma lista</td></tr>
       <tr><td>Algoritmo</td><td>Las listas de enteros como barras y las variables enteras del marco activo como índices (ideal para ordenamiento y búsqueda)</td></tr>
       <tr><td>Árbol de llamadas</td><td>Todas las llamadas a funciones como un árbol; muestra cómo se despliega la recursión</td></tr>
-      <tr><td>Análisis</td><td>Métricas del código, advertencias (⚠ en el código), perfil de ejecución y el árbol sintáctico generado por ANTLR</td></tr>
+      <tr><td>Análisis</td><td>Métricas del código, advertencias (triángulo en el código), perfil de ejecución y el árbol sintáctico generado por ANTLR</td></tr>
     </table>
-    <h4>Editor (con <code>python -m trazador --servir</code>)</h4>
+    <h3>Editor (con <code>python -m trazador --servir</code>)</h3>
     <table>
       <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Ejecutar el código del editor y visualizarlo</td></tr>
       <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Agregar o quitar 4 espacios de sangría</td></tr>
-      <tr><td>● y ⚠ en el margen</td><td>Errores y advertencias detectados mientras escribes, sin ejecutar el programa</td></tr>
-      <tr><td>🔗 Compartir</td><td>Copia un enlace que abre el visualizador con tu código</td></tr>
-      <tr><td>⟨ / ▸ Editor</td><td>Ocultar o mostrar el editor para ver mejor la ejecución</td></tr>
+      <tr><td>Círculo y triángulo en el margen</td><td>Errores (círculo rojo) y advertencias (triángulo ámbar) detectados mientras escribes, sin ejecutar el programa</td></tr>
+      <tr><td>Compartir</td><td>Copia un enlace que abre el visualizador con tu código</td></tr>
+      <tr><td>Ocultar / Editor</td><td>Ocultar o mostrar el editor para ver mejor la ejecución</td></tr>
     </table>
-    <h4>Glosario</h4>
+    <h3>Glosario</h3>
     <dl>
       <dt>Variable global</dt><dd>Variable creada fuera de cualquier función; existe durante todo el programa.</dd>
       <dt>Marco (frame)</dt><dd>Espacio que se crea en cada llamada a una función para guardar sus parámetros y variables locales.</dd>
@@ -662,27 +826,30 @@
       </h2>
       <div class="aviso-desactualizado" id="aviso-desactualizado" hidden>
         <span>El código del editor cambió desde la última ejecución.</span>
-        <button id="boton-actualizar">▶ Ejecutar para actualizar</button>
+        <button id="boton-actualizar" data-icono="reproducir">Ejecutar para actualizar</button>
       </div>
       <div id="codigo"></div>
     </section>
     <section class="panel" id="controles">
       <div id="descripcion"></div>
-      <svg id="linea-tiempo" preserveAspectRatio="none"></svg>
-      <div class="leyenda">
-        <span class="l-profundidad">profundidad de la pila</span>
-        <span class="l-call">llamada</span>
-        <span class="l-return">retorno</span>
-        <span class="l-print">print</span>
-        <span class="l-error">error</span>
+      <div class="llamadas">
+        <div class="llamadas-encabezado">
+          <span class="llamadas-titulo">Línea de llamadas</span>
+          <span class="llamadas-explicacion">Cada barra es una llamada: empieza al llamar la función y termina al retornar.</span>
+          <div class="llamadas-leyenda" id="llamadas-leyenda"></div>
+        </div>
+        <div class="llamadas-lienzo" id="llamadas-lienzo">
+          <svg id="linea-tiempo" role="img"></svg>
+          <div class="llamadas-vista-previa" id="llamadas-vista-previa" hidden></div>
+        </div>
       </div>
       <input type="range" id="deslizador" min="0" value="0" aria-label="Paso">
       <div class="botones">
-        <button id="boton-inicio" title="Ir al inicio (Inicio)">⏮</button>
-        <button id="boton-atras" title="Paso anterior (←)">◀ Atrás</button>
-        <button id="boton-reproducir" class="principal" title="Reproducir o pausar (Espacio)">▶ Reproducir</button>
-        <button id="boton-adelante" title="Paso siguiente (→)">Adelante ▶</button>
-        <button id="boton-fin" title="Ir al final (Fin)">⏭</button>
+        <button id="boton-inicio" title="Ir al primer paso (Inicio)" aria-label="Primer paso" data-icono="inicio"></button>
+        <button id="boton-atras" title="Paso anterior (←)" data-icono="atras">Atrás</button>
+        <button id="boton-reproducir" class="principal" title="Reproducir o pausar (Espacio)" data-icono="reproducir">Reproducir</button>
+        <button id="boton-adelante" title="Paso siguiente (→)" data-icono="adelante">Adelante</button>
+        <button id="boton-fin" title="Ir al último paso (Fin)" aria-label="Último paso" data-icono="fin"></button>
         <label>Velocidad
           <select id="velocidad">
             <option value="1400">Lenta</option>
@@ -693,14 +860,14 @@
         </label>
       </div>
       <div class="botones">
-        <button id="boton-sobre" title="Paso sobre: ejecuta la llamada completa (S)">↷ Paso sobre</button>
-        <button id="boton-salir" title="Salir de la función hasta su retorno (F)">⤴ Salir de función</button>
-        <button id="boton-llamada" title="Volver al paso donde se llamó esta función (L)">⤶ Volver a la llamada</button>
-        <button id="boton-continuar" title="Continuar hasta el siguiente punto de interrupción (C)">⏩ Continuar</button>
-        <button id="boton-error" title="La ejecución terminó con un error: ir a ese paso" hidden>⚠ Ir al error</button>
+        <button id="boton-sobre" title="Paso sobre: ejecuta la llamada completa (S)" data-icono="sobre">Paso sobre</button>
+        <button id="boton-salir" title="Salir de la función hasta su retorno (F)" data-icono="salir">Salir de función</button>
+        <button id="boton-llamada" title="Volver al paso donde se llamó esta función (L)" data-icono="llamada">Volver a la llamada</button>
+        <button id="boton-continuar" title="Continuar hasta el siguiente punto de interrupción (C)" data-icono="continuar">Continuar</button>
+        <button id="boton-error" title="La ejecución terminó con un error: ir a ese paso" data-icono="aviso" hidden>Ir al error</button>
         <span id="contador"></span>
       </div>
-      <div class="ayuda-rapida">Clic en el margen del código para poner puntos de interrupción. Pulsa <b>?</b> para ver todos los atajos.</div>
+      <div class="ayuda-rapida">Clic en una barra de la línea de llamadas para ir a esa llamada; arrastra para recorrer los pasos. Clic en el margen del código para poner un punto de interrupción. Pulsa <b>?</b> para ver los atajos.</div>
     </section>
   </div>
   <div class="columna">
@@ -752,6 +919,9 @@ const estado = {
   excluidos: new Set(),
   arbol: null,
   analisisDibujado: false,
+  llamadas: [],
+  geometriaLlamadas: null,
+  observadorLlamadas: null,
   servidor: false,
   ejemplos: [],
   nombreEditor: "programa.py",
@@ -762,6 +932,410 @@ function crearElemento(etiqueta, clase, texto) {
   if (clase) elemento.className = clase;
   if (texto !== undefined) elemento.textContent = texto;
   return elemento;
+}
+
+const ICONOS = {
+  "inicio": ["M6 5v14", "M18 6l-9 6 9 6z"],
+  "atras": ["M15 6l-6 6 6 6"],
+  "adelante": ["M9 6l6 6-6 6"],
+  "fin": ["M18 5v14", "M6 6l9 6-9 6z"],
+  "reproducir": [["M8 5.5v13l10.5-6.5z"]],
+  "pausa": [["M7 5h3.5v14H7z"], ["M13.5 5H17v14h-3.5z"]],
+  "sobre": ["M4 15a8 8 0 0 1 15-4", "M19.5 5.5V11h-5.5", "M11.5 19h1"],
+  "salir": ["M12 20V8", "M7 13l5-5 5 5", "M5 4h14"],
+  "llamada": ["M9 15l-5-5 5-5", "M4 10h10a6 6 0 0 1 0 12h-3"],
+  "continuar": ["M4 6l7 6-7 6", "M13 6l7 6-7 6"],
+  "aviso": ["M12 3.5l9.5 16.5h-19z", "M12 10v4.5", "M12 17.5h.01"],
+  "luna": ["M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"],
+  "sol": ["M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z", "M12 2v2", "M12 20v2", "M4.9 4.9l1.4 1.4", "M17.7 17.7l1.4 1.4", "M2 12h2", "M20 12h2", "M4.9 19.1l1.4-1.4", "M17.7 6.3l1.4-1.4"],
+  "descargar": ["M12 4v11", "M7 10l5 5 5-5", "M5 20h14"],
+  "cargar": ["M12 20V9", "M7 14l5-5 5 5", "M5 4h14"],
+  "ayuda": ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4", "M12 17h.01"],
+  "enlace": ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"],
+  "ocultar": ["M4 4h16v16H4z", "M9 4v16", "M16 9l-3 3 3 3"],
+  "mostrar": ["M4 4h16v16H4z", "M9 4v16", "M13 9l3 3-3 3"],
+  "volver": ["M19 12H5", "M11 6l-6 6 6 6"],
+  "cerrar": ["M6 6l12 12", "M18 6L6 18"],
+  "listo": ["M5 12.5l4.5 4.5L19 7.5"],
+};
+
+function svgIcono(nombre) {
+  const svg = crearSvg("svg", { viewBox: "0 0 24 24", class: "icono", "aria-hidden": "true", focusable: "false" });
+  (ICONOS[nombre] || []).forEach(trazo => {
+    const relleno = Array.isArray(trazo);
+    svg.appendChild(crearSvg("path", { d: relleno ? trazo[0] : trazo, class: relleno ? "relleno" : "" }));
+  });
+  return svg;
+}
+
+function ponerEtiqueta(boton, icono, texto) {
+  boton.replaceChildren(svgIcono(icono));
+  if (texto) boton.appendChild(crearElemento("span", null, texto));
+}
+
+function aplicarIconos(raiz) {
+  raiz.querySelectorAll("[data-icono]").forEach(elemento => {
+    const primero = elemento.firstElementChild;
+    if (primero && primero.classList.contains("icono")) primero.remove();
+    elemento.prepend(svgIcono(elemento.dataset.icono));
+  });
+}
+
+const ANCHO_ROTULOS = 74;
+const ALTO_REGLA = 22;
+const ALTO_SALIDA = 24;
+const SEPARACION_FILAS = 3;
+const ANCHO_CARACTER = 6.9;
+const INTERVALOS_REGLA = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+
+function formaEvento(evento, cx, cy, radio) {
+  if (evento === "call") {
+    return crearSvg("polygon", { class: "forma-evento call", points: [cx, cy - radio, cx + radio, cy + radio * 0.85, cx - radio, cy + radio * 0.85].map(n => n.toFixed(1)).join(" ") });
+  }
+  if (evento === "return") {
+    return crearSvg("polygon", { class: "forma-evento return", points: [cx - radio, cy - radio * 0.85, cx + radio, cy - radio * 0.85, cx, cy + radio].map(n => n.toFixed(1)).join(" ") });
+  }
+  if (evento === "error") {
+    const r = radio * 0.85;
+    return crearSvg("path", { class: "forma-evento error", d: "M" + (cx - r) + " " + (cy - r) + "L" + (cx + r) + " " + (cy + r) + "M" + (cx + r) + " " + (cy - r) + "L" + (cx - r) + " " + (cy + r) });
+  }
+  const lado = radio * 1.6;
+  return crearSvg("rect", { class: "forma-evento " + evento, x: (cx - lado / 2).toFixed(1), y: (cy - lado / 2).toFixed(1), width: lado.toFixed(1), height: lado.toFixed(1) });
+}
+
+function iconoEvento(evento) {
+  const svg = crearSvg("svg", { viewBox: "0 0 12 12", "aria-hidden": "true" });
+  svg.appendChild(formaEvento(evento, 6, 6, 5));
+  return svg;
+}
+
+function calcularLlamadas(pasos) {
+  const llamadas = [];
+  const abiertas = [];
+  const cerrarHasta = (profundidad, indice) => {
+    while (abiertas.length > profundidad) {
+      const llamada = abiertas.pop();
+      llamada.fin = indice - 1;
+      llamada.terminada = true;
+    }
+  };
+  pasos.forEach((paso, indice) => {
+    const profundidad = paso.stack.length;
+    cerrarHasta(profundidad, indice);
+    if (paso.event === "call" && profundidad > 0) {
+      cerrarHasta(profundidad - 1, indice);
+      const marco = paso.stack[profundidad - 1];
+      const argumentos = Object.entries(marco.locals);
+      llamadas.push({
+        nivel: profundidad,
+        inicio: indice,
+        fin: pasos.length - 1,
+        funcion: marco.function,
+        etiqueta: marco.function + "(" + argumentos.map(([, valor]) => textoCorto(valor)).join(", ") + ")",
+        firma: marco.function + "(" + argumentos.map(([nombre, valor]) => nombre + " = " + textoCorto(valor)).join(", ") + ")",
+        retorno: null,
+        terminada: false,
+      });
+      abiertas.push(llamadas[llamadas.length - 1]);
+    }
+    abiertas.forEach((llamada, posicion) => {
+      const marco = paso.stack[posicion];
+      if (marco && marco.returnValue) llamada.retorno = marco.returnValue;
+    });
+  });
+  return llamadas;
+}
+
+function calcularImpresiones(pasos) {
+  const impresiones = [];
+  pasos.forEach((paso, indice) => {
+    if (paso.event !== "print") return;
+    const anterior = indice > 0 ? pasos[indice - 1].output : "";
+    const texto = paso.output.startsWith(anterior) ? paso.output.slice(anterior.length) : paso.output;
+    impresiones.push({ indice, texto: texto.replace(/\n/g, " ").trim() || "(línea vacía)" });
+  });
+  return impresiones;
+}
+
+function recortarTexto(texto, ancho) {
+  const caracteres = Math.floor(ancho / ANCHO_CARACTER);
+  if (caracteres <= 1) return "";
+  return texto.length <= caracteres ? texto : texto.slice(0, Math.max(1, caracteres - 1)) + "…";
+}
+
+function prepararLineaLlamadas() {
+  const leyenda = document.getElementById("llamadas-leyenda");
+  if (!leyenda) return;
+  const pasos = estado.traza.steps;
+  estado.llamadas = calcularLlamadas(pasos);
+  leyenda.replaceChildren();
+  [["abierta", "Abierta en este paso"], ["terminada", "Ya terminó"], ["futura", "Todavía no ocurre"]].forEach(([clase, texto]) => {
+    const elemento = crearElemento("span");
+    elemento.append(crearElemento("span", "muestra-barra " + clase), document.createTextNode(texto));
+    leyenda.appendChild(elemento);
+  });
+  const impresion = crearElemento("span");
+  impresion.append(iconoEvento("print"), document.createTextNode("print"));
+  leyenda.appendChild(impresion);
+  const lienzo = document.getElementById("llamadas-lienzo");
+  let inicioArrastre = null;
+  let arrastrando = false;
+  const indiceDesde = evento => {
+    const caja = lienzo.getBoundingClientRect();
+    const geometria = estado.geometriaLlamadas;
+    if (!geometria) return 0;
+    const x = evento.clientX - caja.left - ANCHO_ROTULOS;
+    return Math.max(0, Math.min(pasos.length - 1, Math.floor(x / geometria.anchoCelda)));
+  };
+  const llamadaDesde = evento => {
+    const barra = evento.target.closest ? evento.target.closest("[data-llamada]") : null;
+    return barra ? estado.llamadas[Number(barra.dataset.llamada)] : null;
+  };
+  lienzo.onpointerdown = evento => {
+    if (pasos.length === 0) return;
+    inicioArrastre = { x: evento.clientX, llamada: llamadaDesde(evento) };
+    arrastrando = false;
+    lienzo.setPointerCapture(evento.pointerId);
+  };
+  lienzo.onpointermove = evento => {
+    if (pasos.length === 0) return;
+    if (inicioArrastre) {
+      if (!arrastrando && Math.abs(evento.clientX - inicioArrastre.x) > 4) {
+        arrastrando = true;
+        detenerReproduccion();
+      }
+      if (arrastrando) {
+        const indice = indiceDesde(evento);
+        if (indice !== estado.indice) mostrarPaso(indice);
+        ocultarVistaPrevia();
+      }
+      return;
+    }
+    mostrarVistaPrevia(evento, llamadaDesde(evento), indiceDesde(evento));
+  };
+  lienzo.onpointerup = evento => {
+    if (inicioArrastre && !arrastrando) {
+      const llamada = inicioArrastre.llamada;
+      const destino = llamada ? llamada.inicio : indiceDesde(evento);
+      accionManual(() => mostrarPaso(destino));
+    }
+    inicioArrastre = null;
+    arrastrando = false;
+  };
+  lienzo.onpointercancel = () => { inicioArrastre = null; arrastrando = false; };
+  lienzo.onpointerleave = ocultarVistaPrevia;
+  if (estado.observadorLlamadas) estado.observadorLlamadas.disconnect();
+  let anchoPrevio = 0;
+  estado.observadorLlamadas = new ResizeObserver(entradas => {
+    const ancho = Math.round(entradas[0].contentRect.width);
+    if (ancho !== anchoPrevio) {
+      anchoPrevio = ancho;
+      dibujarLineaTiempo();
+    }
+  });
+  estado.observadorLlamadas.observe(lienzo);
+}
+
+function mostrarVistaPrevia(evento, llamada, indice) {
+  const vista = document.getElementById("llamadas-vista-previa");
+  const guia = document.getElementById("guia-llamadas");
+  const geometria = estado.geometriaLlamadas;
+  if (!vista || !geometria) return;
+  if (llamada) {
+    const duracion = llamada.fin - llamada.inicio + 1;
+    let texto = "Se llama en el paso " + (llamada.inicio + 1);
+    if (llamada.terminada) {
+      texto += " y retorna " + (llamada.retorno ? textoDeValor(llamada.retorno) : "None") + " en el paso " + (llamada.fin + 1) + " (" + duracion + " pasos).";
+    } else {
+      texto += "; no llega a retornar.";
+    }
+    vista.replaceChildren(crearElemento("b", null, llamada.firma), document.createTextNode(texto + " Clic para ir a la llamada."));
+  } else {
+    const paso = estado.traza.steps[indice];
+    const [etiqueta] = NOMBRES_EVENTOS[paso.event] || [paso.event];
+    vista.replaceChildren(
+      crearElemento("b", null, "Paso " + (indice + 1) + " · " + etiqueta + " · línea " + paso.line),
+      document.createTextNode(paso.detail || describirPaso(paso, indice === estado.traza.steps.length - 1))
+    );
+  }
+  vista.hidden = false;
+  const lienzo = document.getElementById("llamadas-lienzo");
+  const caja = lienzo.getBoundingClientRect();
+  const x = evento.clientX - caja.left;
+  vista.style.left = Math.max(0, Math.min(caja.width - vista.offsetWidth, x + 12)) + "px";
+  vista.style.top = (geometria.alto + 6) + "px";
+  if (guia) {
+    const centro = ANCHO_ROTULOS + (indice + 0.5) * geometria.anchoCelda;
+    guia.setAttribute("x1", centro.toFixed(1));
+    guia.setAttribute("x2", centro.toFixed(1));
+    guia.style.display = "";
+  }
+}
+
+function ocultarVistaPrevia() {
+  const vista = document.getElementById("llamadas-vista-previa");
+  const guia = document.getElementById("guia-llamadas");
+  if (vista) vista.hidden = true;
+  if (guia) guia.style.display = "none";
+}
+
+function intervaloRegla(anchoCelda) {
+  return INTERVALOS_REGLA.find(intervalo => intervalo * anchoCelda >= 44) || INTERVALOS_REGLA[INTERVALOS_REGLA.length - 1];
+}
+
+function dibujarBarra(svg, datos) {
+  const grupo = crearSvg("g", { class: "barra-llamada " + datos.clase });
+  if (datos.indiceLlamada !== undefined) grupo.dataset.llamada = String(datos.indiceLlamada);
+  grupo.dataset.inicio = String(datos.inicio);
+  grupo.dataset.fin = String(datos.fin);
+  grupo.appendChild(crearSvg("rect", { x: datos.x.toFixed(1), y: datos.y.toFixed(1), width: datos.ancho.toFixed(1), height: datos.alto.toFixed(1), rx: 3 }));
+  const disponible = datos.ancho - 10;
+  if (disponible > 10 && datos.alto >= 13) {
+    const texto = crearSvg("text", { x: (datos.x + 5).toFixed(1), y: (datos.y + datos.alto / 2 + 4).toFixed(1) });
+    const etiqueta = recortarTexto(datos.etiqueta, disponible);
+    texto.appendChild(document.createTextNode(etiqueta));
+    const restante = disponible - etiqueta.length * ANCHO_CARACTER;
+    if (datos.retorno && etiqueta === datos.etiqueta && restante > ANCHO_CARACTER * 4) {
+      const valor = crearSvg("tspan", { class: "valor-retorno" });
+      valor.textContent = recortarTexto(" → " + datos.retorno, restante);
+      texto.appendChild(valor);
+    }
+    grupo.appendChild(texto);
+  }
+  svg.appendChild(grupo);
+}
+
+function dibujarLineaTiempo() {
+  const svg = document.getElementById("linea-tiempo");
+  const lienzo = document.getElementById("llamadas-lienzo");
+  if (!svg || !lienzo) return;
+  const pasos = estado.traza.steps;
+  svg.replaceChildren();
+  if (pasos.length === 0) return;
+  const llamadas = estado.llamadas;
+  const impresiones = calcularImpresiones(pasos);
+  const niveles = Math.max(0, ...llamadas.map(llamada => llamada.nivel));
+  const altoFila = niveles <= 5 ? 24 : Math.max(13, 24 - (niveles - 5) * 2);
+  const ancho = Math.max(320, Math.round(lienzo.clientWidth));
+  const anchoCelda = (ancho - ANCHO_ROTULOS - 8) / pasos.length;
+  const yFila = nivel => ALTO_REGLA + 6 + nivel * (altoFila + SEPARACION_FILAS);
+  const ySalida = yFila(niveles + 1) + 2;
+  const alto = ySalida + ALTO_SALIDA + 4;
+  const xPaso = indice => ANCHO_ROTULOS + indice * anchoCelda;
+  estado.geometriaLlamadas = { ancho, alto, anchoCelda };
+  svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
+  svg.setAttribute("width", String(ancho));
+  svg.setAttribute("height", String(alto));
+  svg.setAttribute("aria-label", "Línea de llamadas: " + llamadas.length + " llamadas a funciones en " + pasos.length + " pasos.");
+
+  svg.appendChild(crearSvg("rect", { x: 0, y: 0, width: ancho, height: ALTO_REGLA, class: "regla-fondo" }));
+  const intervalo = intervaloRegla(anchoCelda);
+  for (let indice = 0; indice < pasos.length; indice++) {
+    const numero = indice + 1;
+    const esMayor = numero === 1 || numero % intervalo === 0;
+    const x = (xPaso(indice) + anchoCelda / 2).toFixed(1);
+    if (esMayor || anchoCelda >= 5) {
+      svg.appendChild(crearSvg("line", { x1: x, x2: x, y1: esMayor ? ALTO_REGLA - 7 : ALTO_REGLA - 3, y2: ALTO_REGLA, class: "marca-regla" + (esMayor ? " mayor" : "") }));
+    }
+    if (esMayor) {
+      const texto = crearSvg("text", { x, y: 11, "text-anchor": "middle" });
+      texto.textContent = String(numero);
+      svg.appendChild(texto);
+    }
+    if (pasos[indice].event === "line" && estado.puntos.has(pasos[indice].line)) {
+      svg.appendChild(crearSvg("rect", { x: (Number(x) - 2).toFixed(1), y: ALTO_REGLA - 9, width: 4, height: 9, class: "punto-interrupcion" }));
+    }
+  }
+  const rotuloPaso = crearSvg("text", { x: 8, y: 14 });
+  rotuloPaso.textContent = "Paso";
+  svg.appendChild(rotuloPaso);
+
+  for (let nivel = 0; nivel <= niveles; nivel++) {
+    const rotulo = crearSvg("text", { x: 8, y: (yFila(nivel) + altoFila / 2 + 4).toFixed(1), class: "rotulo-fila" });
+    rotulo.textContent = nivel === 0 ? "Programa" : "Nivel " + nivel;
+    svg.appendChild(rotulo);
+  }
+  svg.appendChild(crearSvg("line", { x1: 0, x2: ancho, y1: ySalida - 3, y2: ySalida - 3, class: "separador-fila" }));
+  const rotuloSalida = crearSvg("text", { x: 8, y: ySalida + ALTO_SALIDA / 2 + 4, class: "rotulo-fila" });
+  rotuloSalida.textContent = "Salida";
+  svg.appendChild(rotuloSalida);
+
+  const ultimo = pasos[pasos.length - 1];
+  const terminoConError = ultimo.event === "error";
+  dibujarBarra(svg, { clase: "principal" + (terminoConError ? " interrumpida" : ""), x: xPaso(0), y: yFila(0), ancho: Math.max(2, pasos.length * anchoCelda - 1), alto: altoFila, etiqueta: "programa principal", inicio: 0, fin: pasos.length - 1 });
+  llamadas.forEach((llamada, posicion) => {
+    dibujarBarra(svg, {
+      clase: llamada.terminada ? "" : "interrumpida",
+      indiceLlamada: posicion,
+      x: xPaso(llamada.inicio),
+      y: yFila(llamada.nivel),
+      ancho: Math.max(2, (llamada.fin - llamada.inicio + 1) * anchoCelda - 1),
+      alto: altoFila,
+      etiqueta: llamada.etiqueta,
+      retorno: llamada.terminada ? (llamada.retorno ? textoCorto(llamada.retorno) : "None") : null,
+      inicio: llamada.inicio,
+      fin: llamada.fin,
+    });
+  });
+
+  impresiones.forEach((impresion, posicion) => {
+    const x = xPaso(impresion.indice) + anchoCelda / 2;
+    const lado = 7;
+    const marca = crearSvg("rect", { x: (x - lado / 2).toFixed(1), y: (ySalida + ALTO_SALIDA / 2 - lado / 2).toFixed(1), width: lado, height: lado, class: "marca-print" });
+    marca.dataset.paso = String(impresion.indice);
+    svg.appendChild(marca);
+    const siguiente = impresiones[posicion + 1];
+    const limite = siguiente ? xPaso(siguiente.indice) : ancho - 4;
+    const texto = recortarTexto(impresion.texto, limite - x - 10);
+    if (texto) {
+      const elemento = crearSvg("text", { x: (x + 6).toFixed(1), y: ySalida + ALTO_SALIDA / 2 + 4, class: "texto-print" });
+      elemento.dataset.paso = String(impresion.indice);
+      elemento.textContent = texto;
+      svg.appendChild(elemento);
+    }
+  });
+  if (terminoConError) {
+    const x = xPaso(pasos.length - 1) + anchoCelda / 2;
+    svg.appendChild(formaEvento("error", Math.min(ancho - 8, x), ySalida + ALTO_SALIDA / 2, 5));
+  }
+
+  svg.appendChild(crearSvg("line", { id: "guia-llamadas", x1: 0, x2: 0, y1: ALTO_REGLA, y2: alto, class: "guia", style: "display:none" }));
+  svg.appendChild(crearSvg("line", { id: "cabezal", x1: 0, x2: 0, y1: ALTO_REGLA - 2, y2: alto, class: "cabezal" }));
+  svg.appendChild(crearSvg("rect", { id: "caja-cabezal", x: 0, y: 2, width: 30, height: 17, rx: 3, class: "caja-cabezal" }));
+  svg.appendChild(crearSvg("text", { id: "texto-cabezal", x: 0, y: 14.5, "text-anchor": "middle", class: "texto-cabezal" }));
+  moverCursorTiempo();
+}
+
+function moverCursorTiempo() {
+  const geometria = estado.geometriaLlamadas;
+  const cabezal = document.getElementById("cabezal");
+  if (!geometria || !cabezal) return;
+  const { anchoCelda, ancho } = geometria;
+  const indice = estado.indice;
+  document.querySelectorAll("#linea-tiempo .barra-llamada").forEach(barra => {
+    if (barra.classList.contains("principal")) return;
+    const inicio = Number(barra.dataset.inicio);
+    const fin = Number(barra.dataset.fin);
+    barra.classList.toggle("futura", inicio > indice);
+    barra.classList.toggle("abierta", inicio <= indice && indice <= fin);
+    barra.classList.toggle("terminada", fin < indice);
+    barra.classList.toggle("retornando", fin === indice);
+  });
+  document.querySelectorAll("#linea-tiempo [data-paso]").forEach(elemento => {
+    elemento.classList.toggle("futura", Number(elemento.dataset.paso) > indice);
+  });
+  const centro = ANCHO_ROTULOS + (indice + 0.5) * anchoCelda;
+  cabezal.setAttribute("x1", centro.toFixed(1));
+  cabezal.setAttribute("x2", centro.toFixed(1));
+  const texto = String(indice + 1);
+  const anchoCaja = 12 + texto.length * 7;
+  const xCaja = Math.max(ANCHO_ROTULOS - 4, Math.min(ancho - anchoCaja, centro - anchoCaja / 2));
+  const caja = document.getElementById("caja-cabezal");
+  caja.setAttribute("x", xCaja.toFixed(1));
+  caja.setAttribute("width", String(anchoCaja));
+  const etiqueta = document.getElementById("texto-cabezal");
+  etiqueta.setAttribute("x", (xCaja + anchoCaja / 2).toFixed(1));
+  etiqueta.textContent = texto;
 }
 
 function crearSvg(etiqueta, atributos) {
@@ -935,24 +1509,20 @@ function marcarLineas(paso, pasoAnterior) {
   document.querySelectorAll(".mensaje-error-linea").forEach(mensaje => mensaje.remove());
   document.querySelectorAll(".linea").forEach(linea => {
     linea.classList.remove("actual", "anterior", "con-error");
-    linea.querySelector(".flecha").textContent = "";
   });
   if (pasoAnterior && pasoAnterior.line !== paso.line) {
     const anterior = document.querySelector('.linea[data-numero="' + pasoAnterior.line + '"]');
     if (anterior) {
       anterior.classList.add("anterior");
-      anterior.querySelector(".flecha").textContent = "→";
     }
   }
   const actual = document.querySelector('.linea[data-numero="' + paso.line + '"]');
   if (!actual) return;
   if (paso.event === "error") {
     actual.classList.add("con-error");
-    actual.querySelector(".flecha").textContent = "✖";
     actual.insertAdjacentElement("afterend", crearElemento("div", "mensaje-error-linea", paso.error));
   } else {
     actual.classList.add("actual");
-    actual.querySelector(".flecha").textContent = "➜";
   }
   actual.scrollIntoView({ block: "nearest" });
 }
@@ -988,57 +1558,18 @@ function dibujarDescripcion(paso, esUltimo) {
   descripcion.replaceChildren();
   descripcion.classList.toggle("error", paso.event === "error");
   const [etiqueta, explicacion] = NOMBRES_EVENTOS[paso.event] || [paso.event, ""];
-  const principal = crearElemento("div", "principal");
-  const insignia = crearElemento("span", "evento " + paso.event, etiqueta);
-  insignia.title = explicacion;
-  principal.appendChild(insignia);
-  principal.appendChild(document.createTextNode(describirPaso(paso, esUltimo)));
-  descripcion.appendChild(principal);
-  if (paso.detail) descripcion.appendChild(crearElemento("div", "detalle", paso.detail));
-}
-
-function dibujarLineaTiempo() {
-  const svg = document.getElementById("linea-tiempo");
-  if (!svg) return;
-  const pasos = estado.traza.steps;
-  svg.replaceChildren();
-  const ancho = 1000;
-  const alto = 44;
-  svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
-  if (pasos.length === 0) return;
-  const total = Math.max(1, pasos.length - 1);
-  const xDe = indice => (indice / total) * (ancho - 8) + 4;
-  const maximaProfundidad = Math.max(1, ...pasos.map(paso => paso.stack.length));
-  const yDe = profundidad => alto - 4 - (profundidad / maximaProfundidad) * (alto - 16);
-  let puntos = "4," + (alto - 4);
-  pasos.forEach((paso, indice) => { puntos += " " + xDe(indice).toFixed(1) + "," + yDe(paso.stack.length).toFixed(1); });
-  puntos += " " + (ancho - 4) + "," + (alto - 4);
-  svg.appendChild(crearSvg("polyline", { points: puntos, class: "profundidad" }));
-  pasos.forEach((paso, indice) => {
-    const esRetornoDeFuncion = paso.event === "return" && paso.stack.length > 0;
-    const marcable = paso.event === "call" || paso.event === "print" || paso.event === "error" || esRetornoDeFuncion;
-    const enPunto = paso.event === "line" && estado.puntos.has(paso.line);
-    if (!marcable && !enPunto) return;
-    const x = xDe(indice).toFixed(1);
-    const clase = enPunto && !marcable ? "punto" : paso.event;
-    const marca = crearSvg("line", { x1: x, x2: x, y1: 2, y2: 12, class: "marca " + clase });
-    const titulo = crearSvg("title", {});
-    titulo.textContent = "Paso " + (indice + 1) + ": " + (paso.detail || describirPaso(paso, indice === pasos.length - 1));
-    marca.appendChild(titulo);
-    svg.appendChild(marca);
-  });
-  const cursor = crearSvg("line", { x1: 0, x2: 0, y1: 0, y2: alto, class: "cursor", id: "cursor-tiempo" });
-  svg.appendChild(cursor);
-  moverCursorTiempo();
-}
-
-function moverCursorTiempo() {
-  const cursor = document.getElementById("cursor-tiempo");
-  if (!cursor) return;
-  const total = Math.max(1, estado.traza.steps.length - 1);
-  const x = ((estado.indice / total) * 992 + 4).toFixed(1);
-  cursor.setAttribute("x1", x);
-  cursor.setAttribute("x2", x);
+  const fotograma = crearElemento("div", "fotograma");
+  fotograma.appendChild(crearElemento("span", "numero-fotograma", String(estado.indice + 1)));
+  fotograma.appendChild(crearElemento("span", "total-fotogramas", "de " + estado.traza.steps.length));
+  const texto = crearElemento("div", "texto-fotograma");
+  const tipo = crearElemento("div", "tipo-evento");
+  tipo.title = explicacion;
+  const nombreEvento = paso.event === "line" ? "Línea " + paso.line : etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1) + " · línea " + paso.line;
+  tipo.append(iconoEvento(paso.event), crearElemento("span", null, nombreEvento));
+  texto.appendChild(tipo);
+  texto.appendChild(crearElemento("div", "principal", describirPaso(paso, esUltimo)));
+  if (paso.detail) texto.appendChild(crearElemento("div", "detalle", paso.detail));
+  descripcion.append(fotograma, texto);
 }
 
 function buscarAdelante(condicion) {
@@ -1127,7 +1658,7 @@ function detenerReproduccion() {
   if (estado.temporizador) clearInterval(estado.temporizador);
   estado.temporizador = null;
   const boton = document.getElementById("boton-reproducir");
-  if (boton) boton.textContent = "▶ Reproducir";
+  if (boton) ponerEtiqueta(boton, "reproducir", "Reproducir");
   if (estado.traza) actualizarBotones();
 }
 
@@ -1148,7 +1679,7 @@ function iniciarReproduccion() {
   if (estado.indice >= estado.traza.steps.length - 1) mostrarPaso(0);
   const intervalo = Number(document.getElementById("velocidad").value);
   estado.temporizador = setInterval(avanzarReproduccion, intervalo);
-  document.getElementById("boton-reproducir").textContent = "⏸ Pausa";
+  ponerEtiqueta(document.getElementById("boton-reproducir"), "pausa", "Pausa");
   actualizarBotones();
 }
 
@@ -1183,11 +1714,6 @@ function conectarControles() {
     }
   });
   document.getElementById("opcion-calor").addEventListener("change", pintarCalor);
-  document.getElementById("linea-tiempo").addEventListener("click", evento => {
-    const caja = evento.currentTarget.getBoundingClientRect();
-    const fraccion = Math.max(0, Math.min(1, (evento.clientX - caja.left) / caja.width));
-    accionManual(() => mostrarPaso(Math.round(fraccion * (pasos.length - 1))));
-  });
 }
 
 const VISTAS = ["variables", "referencias", "algoritmo", "recursion", "analisis"];
@@ -1804,7 +2330,8 @@ function marcarAvisosEnCodigo() {
   Object.entries(porLinea).forEach(([numero, mensajes]) => {
     const linea = document.querySelector('.linea[data-numero="' + numero + '"]');
     if (!linea) return;
-    const icono = crearElemento("span", "icono-aviso", "⚠");
+    const icono = crearElemento("span", "icono-aviso");
+    icono.appendChild(svgIcono("aviso"));
     icono.title = mensajes.join("\n");
     icono.addEventListener("click", () => cambiarVista("analisis"));
     linea.appendChild(icono);
@@ -1891,7 +2418,7 @@ function dibujarEditor() {
   lineas.forEach((_, posicion) => {
     const diagnostico = porLinea.get(posicion + 1);
     const fila = crearElemento("div", "fila-margen" + (diagnostico ? " marca-" + diagnostico.tipo : ""));
-    const marca = crearElemento("span", "marca-margen", diagnostico ? (diagnostico.tipo === "error" ? "●" : "⚠") : "");
+    const marca = crearElemento("span", "marca-margen");
     if (diagnostico) {
       marca.title = editor.diagnosticos.filter(item => item.linea === posicion + 1).map(item => item.mensaje).join("\n");
     }
@@ -1922,13 +2449,12 @@ function dibujarProblemasEditor() {
   if (editor.analizando) {
     estadoEditor.textContent = "Analizando…";
   } else if (editor.diagnosticos.length === 0) {
-    estadoEditor.textContent = "✓ Sin problemas detectados";
+    estadoEditor.replaceChildren(svgIcono("listo"), crearElemento("span", null, "Sin problemas detectados"));
     estadoEditor.classList.add("correcto");
   } else {
-    const partes = [];
-    if (errores) partes.push("● " + errores + (errores === 1 ? " error" : " errores"));
-    if (avisos) partes.push("⚠ " + avisos + (avisos === 1 ? " advertencia" : " advertencias"));
-    estadoEditor.textContent = partes.join("   ");
+    estadoEditor.replaceChildren();
+    if (errores) estadoEditor.appendChild(crearElemento("span", "resumen error", errores + (errores === 1 ? " error" : " errores")));
+    if (avisos) estadoEditor.appendChild(crearElemento("span", "resumen aviso", avisos + (avisos === 1 ? " advertencia" : " advertencias")));
     estadoEditor.classList.add(errores ? "con-errores" : "con-avisos");
   }
   editor.diagnosticos.slice(0, MAXIMO_PROBLEMAS_VISIBLES).forEach(diagnostico => {
@@ -2073,8 +2599,8 @@ async function compartirCodigo() {
   const boton = document.getElementById("boton-compartir");
   try {
     await navigator.clipboard.writeText(enlace);
-    boton.textContent = "✓ Enlace copiado";
-    setTimeout(() => { boton.textContent = "🔗 Compartir"; }, 1800);
+    ponerEtiqueta(boton, "listo", "Enlace copiado");
+    setTimeout(() => ponerEtiqueta(boton, "enlace", "Compartir"), 1800);
   } catch (error) {
     prompt("Copia este enlace para compartir el código:", enlace);
   }
@@ -2106,8 +2632,17 @@ function elegirEjemplo(selector) {
 function prepararEditor() {
   document.getElementById("enlace-inicio").hidden = false;
   const selector = document.getElementById("selector-ejemplos");
+  const grupos = new Map();
   estado.ejemplos.forEach((ejemplo, posicion) => {
-    selector.appendChild(new Option(ejemplo.titulo + " (" + ejemplo.nombre + ")", String(posicion)));
+    const categoria = ejemplo.categoria || "Ejemplos";
+    if (!grupos.has(categoria)) {
+      const grupo = document.createElement("optgroup");
+      grupo.label = categoria;
+      grupos.set(categoria, grupo);
+      selector.appendChild(grupo);
+    }
+    const titulo = ejemplo.titulo && !/^\d/.test(ejemplo.titulo) ? ejemplo.titulo : ejemplo.nombre.replace(/^\d+_/, "").replace(/\.py$/, "").replace(/_/g, " ");
+    grupos.get(categoria).appendChild(new Option(titulo, String(posicion)));
   });
   selector.addEventListener("change", () => elegirEjemplo(selector));
   const area = areaEditor();
@@ -2155,7 +2690,7 @@ async function ejecutarEditor() {
   } finally {
     editor.ejecutando = false;
     boton.disabled = false;
-    boton.textContent = "▶ Ejecutar y visualizar";
+    ponerEtiqueta(boton, "reproducir", "Ejecutar y visualizar");
   }
 }
 
@@ -2222,10 +2757,12 @@ function cargarTraza(traza) {
   const principal = document.getElementById("principal");
   principal.replaceChildren(document.getElementById("plantilla-visor").content.cloneNode(true));
   document.getElementById("nombre-archivo").textContent = traza.file || "";
+  aplicarIconos(principal);
   calcularConteos();
   calcularTrozosSalida();
   dibujarCodigo();
   marcarAvisosEnCodigo();
+  prepararLineaLlamadas();
   dibujarLineaTiempo();
   conectarControles();
   estado.arbol = construirArbol();
@@ -2249,7 +2786,7 @@ function cargarTraza(traza) {
 
 function aplicarTema(tema) {
   document.documentElement.dataset.tema = tema;
-  document.getElementById("boton-tema").textContent = tema === "oscuro" ? "☀ Tema" : "🌙 Tema";
+  ponerEtiqueta(document.getElementById("boton-tema"), tema === "oscuro" ? "sol" : "luna", "Tema");
   try { localStorage.setItem("visualizador-tema", tema); } catch (error) { return; }
 }
 
@@ -2324,6 +2861,7 @@ document.getElementById("selector-archivo").addEventListener("change", evento =>
   lector.readAsText(archivo, "utf-8");
 });
 
+aplicarIconos(document);
 aplicarTema(temaGuardado());
 const trazaEmbebida = JSON.parse(document.getElementById("traza-embebida").textContent);
 if (trazaEmbebida) cargarTraza(trazaEmbebida);

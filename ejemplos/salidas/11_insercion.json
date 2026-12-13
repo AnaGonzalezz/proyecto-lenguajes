@@ -1,0 +1,7295 @@
+{
+ "source": "def insercion(lista):\n    for i in range(1, len(lista)):\n        actual = lista[i]\n        j = i - 1\n        while j >= 0 and lista[j] > actual:\n            lista[j + 1] = lista[j]\n            j -= 1\n        lista[j + 1] = actual\n    return lista\n\n\nnumeros = [8, 3, 5, 1, 9, 2]\nprint(\"Antes:\", numeros)\ninsercion(numeros)\nprint(\"Después:\", numeros)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 13,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 13,
+   "event": "print",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 14,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 1,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "Llamada a insercion([8, 3, 5, 1, 9, 2])"
+  },
+  {
+   "step": 7,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 8,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "Iteración 1 de 5: i = 1"
+  },
+  {
+   "step": 9,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 10,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 11,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 12,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 13,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 14,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es falsa; el ciclo while termina"
+  },
+  {
+   "step": 15,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 1
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 16,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 3
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "Iteración 2 de 5: i = 2"
+  },
+  {
+   "step": 17,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 18,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 19,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 20,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 21,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 22,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es falsa; el ciclo while termina"
+  },
+  {
+   "step": 23,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 2
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 24,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 5
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "Iteración 3 de 5: i = 3"
+  },
+  {
+   "step": 25,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 26,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 28,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 29,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 30,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 31,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 32,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 33,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 34,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 35,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 36,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es falsa; el ciclo while termina"
+  },
+  {
+   "step": 37,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 3
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 38,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "actual": {
+       "type": "int",
+       "value": 1
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "Iteración 4 de 5: i = 4"
+  },
+  {
+   "step": 39,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "actual": {
+       "type": "int",
+       "value": 9
+      },
+      "j": {
+       "type": "int",
+       "value": -1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 40,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "actual": {
+       "type": "int",
+       "value": 9
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 41,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "actual": {
+       "type": "int",
+       "value": 9
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es falsa; el ciclo while termina"
+  },
+  {
+   "step": 42,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 4
+      },
+      "actual": {
+       "type": "int",
+       "value": 9
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 43,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 9
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "Iteración 5 de 5: i = 5"
+  },
+  {
+   "step": 44,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 45,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 46,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 47,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 48,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 49,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 50,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 51,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 52,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 53,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 54,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 55,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 6,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es verdadera; se ejecuta el cuerpo del ciclo"
+  },
+  {
+   "step": 56,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 7,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 57,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 58,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 8,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "La condición «j >= 0 and lista[j] > actual» es falsa; el ciclo while termina"
+  },
+  {
+   "step": 59,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 60,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 9,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 5 iteración(es)"
+  },
+  {
+   "step": 61,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "insercion",
+     "line": 9,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 1
+        },
+        {
+         "type": "int",
+         "value": 2
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 8
+        },
+        {
+         "type": "int",
+         "value": 9
+        }
+       ],
+       "id": 1
+      },
+      "i": {
+       "type": "int",
+       "value": 5
+      },
+      "actual": {
+       "type": "int",
+       "value": 2
+      },
+      "j": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "list",
+      "value": [
+       {
+        "type": "int",
+        "value": 1
+       },
+       {
+        "type": "int",
+        "value": 2
+       },
+       {
+        "type": "int",
+        "value": 3
+       },
+       {
+        "type": "int",
+        "value": 5
+       },
+       {
+        "type": "int",
+        "value": 8
+       },
+       {
+        "type": "int",
+        "value": 9
+       }
+      ],
+      "id": 1
+     }
+    }
+   ],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": "insercion([8, 3, 5, 1, 9, 2]) retorna [1, 2, 3, 5, 8, 9]"
+  },
+  {
+   "step": 62,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 63,
+   "line": 15,
+   "event": "print",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\nDespués: [1, 2, 3, 5, 8, 9]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 64,
+   "line": 15,
+   "event": "return",
+   "globals": {
+    "insercion": {
+     "type": "function",
+     "value": "insercion(lista)"
+    },
+    "numeros": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 2
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 8
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Antes: [8, 3, 5, 1, 9, 2]\nDespués: [1, 2, 3, 5, 8, 9]\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 64,
+  "lineCounts": {
+   "1": 1,
+   "2": 6,
+   "3": 5,
+   "4": 5,
+   "5": 14,
+   "6": 9,
+   "7": 9,
+   "8": 5,
+   "9": 1,
+   "12": 1,
+   "13": 1,
+   "14": 1,
+   "15": 1
+  },
+  "callCounts": {
+   "insercion": 1
+  },
+  "maxStackDepth": 1
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 15,
+   "codeLines": 13,
+   "functions": 1,
+   "loops": 2,
+   "conditionals": 0,
+   "maxNesting": 3,
+   "moduleComplexity": 1
+  },
+  "functions": [
+   {
+    "name": "insercion",
+    "line": 1,
+    "endLine": 9,
+    "parameters": [
+     "lista"
+    ],
+    "complexity": 4,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "insercion",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "lista",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "for_stmt",
+        "line": 2,
+        "children": [
+         {
+          "token": "FOR",
+          "text": "for",
+          "line": 2
+         },
+         {
+          "rule": "name",
+          "line": 2,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "i",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "exprlist",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "IN",
+          "text": "in",
+          "line": 2
+         },
+         {
+          "rule": "atom_expr",
+          "line": 2,
+          "children": [
+           {
+            "rule": "name",
+            "line": 2,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "range",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 2,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 2
+             },
+             {
+              "rule": "arglist",
+              "line": 2,
+              "children": [
+               {
+                "rule": "atom",
+                "line": 2,
+                "children": [
+                 {
+                  "token": "NUMBER",
+                  "text": "1",
+                  "line": 2
+                 }
+                ],
+                "chain": [
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               },
+               {
+                "token": "COMMA",
+                "text": ",",
+                "line": 2
+               },
+               {
+                "rule": "atom_expr",
+                "line": 2,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 2,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "len",
+                    "line": 2
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 2,
+                  "children": [
+                   {
+                    "token": "OPEN_PAREN",
+                    "text": "(",
+                    "line": 2
+                   },
+                   {
+                    "rule": "name",
+                    "line": 2,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "lista",
+                      "line": 2
+                     }
+                    ],
+                    "chain": [
+                     "arglist",
+                     "argument",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "CLOSE_PAREN",
+                    "text": ")",
+                    "line": 2
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr"
+                ]
+               }
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 2
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 2
+         },
+         {
+          "rule": "block",
+          "line": 2,
+          "children": [
+           {
+            "rule": "expr_stmt",
+            "line": 3,
+            "children": [
+             {
+              "rule": "name",
+              "line": 3,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "actual",
+                "line": 3
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "ASSIGN",
+              "text": "=",
+              "line": 3
+             },
+             {
+              "rule": "atom_expr",
+              "line": 3,
+              "children": [
+               {
+                "rule": "name",
+                "line": 3,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "lista",
+                  "line": 3
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 3,
+                "children": [
+                 {
+                  "token": "OPEN_BRACK",
+                  "text": "[",
+                  "line": 3
+                 },
+                 {
+                  "rule": "name",
+                  "line": 3,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "i",
+                    "line": 3
+                   }
+                  ],
+                  "chain": [
+                   "subscriptlist",
+                   "subscript_",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_BRACK",
+                  "text": "]",
+                  "line": 3
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt"
+            ]
+           },
+           {
+            "rule": "expr_stmt",
+            "line": 4,
+            "children": [
+             {
+              "rule": "name",
+              "line": 4,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "j",
+                "line": 4
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "ASSIGN",
+              "text": "=",
+              "line": 4
+             },
+             {
+              "rule": "expr",
+              "line": 4,
+              "children": [
+               {
+                "rule": "name",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "i",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "MINUS",
+                "text": "-",
+                "line": 4
+               },
+               {
+                "rule": "atom",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "NUMBER",
+                  "text": "1",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt"
+            ]
+           },
+           {
+            "rule": "while_stmt",
+            "line": 5,
+            "children": [
+             {
+              "token": "WHILE",
+              "text": "while",
+              "line": 5
+             },
+             {
+              "rule": "and_test",
+              "line": 5,
+              "children": [
+               {
+                "rule": "comparison",
+                "line": 5,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 5,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "j",
+                    "line": 5
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "comp_op",
+                  "line": 5,
+                  "children": [
+                   {
+                    "token": "GT_EQ",
+                    "text": ">=",
+                    "line": 5
+                   }
+                  ]
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 5,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "0",
+                    "line": 5
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "not_test",
+                 "comparison"
+                ]
+               },
+               {
+                "token": "AND",
+                "text": "and",
+                "line": 5
+               },
+               {
+                "rule": "comparison",
+                "line": 5,
+                "children": [
+                 {
+                  "rule": "atom_expr",
+                  "line": 5,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 5,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "lista",
+                      "line": 5
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 5,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 5
+                     },
+                     {
+                      "rule": "name",
+                      "line": 5,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "j",
+                        "line": 5
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 5
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr"
+                  ]
+                 },
+                 {
+                  "rule": "comp_op",
+                  "line": 5,
+                  "children": [
+                   {
+                    "token": "GREATER_THAN",
+                    "text": ">",
+                    "line": 5
+                   }
+                  ]
+                 },
+                 {
+                  "rule": "name",
+                  "line": 5,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "actual",
+                    "line": 5
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "not_test",
+                 "comparison"
+                ]
+               }
+              ],
+              "chain": [
+               "test",
+               "or_test",
+               "and_test"
+              ]
+             },
+             {
+              "token": "COLON",
+              "text": ":",
+              "line": 5
+             },
+             {
+              "rule": "block",
+              "line": 5,
+              "children": [
+               {
+                "rule": "expr_stmt",
+                "line": 6,
+                "children": [
+                 {
+                  "rule": "atom_expr",
+                  "line": 6,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "lista",
+                      "line": 6
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 6
+                     },
+                     {
+                      "rule": "expr",
+                      "line": 6,
+                      "children": [
+                       {
+                        "rule": "name",
+                        "line": 6,
+                        "children": [
+                         {
+                          "token": "NAME",
+                          "text": "j",
+                          "line": 6
+                         }
+                        ],
+                        "chain": [
+                         "expr",
+                         "atom_expr",
+                         "atom",
+                         "name"
+                        ]
+                       },
+                       {
+                        "token": "ADD",
+                        "text": "+",
+                        "line": 6
+                       },
+                       {
+                        "rule": "atom",
+                        "line": 6,
+                        "children": [
+                         {
+                          "token": "NUMBER",
+                          "text": "1",
+                          "line": 6
+                         }
+                        ],
+                        "chain": [
+                         "expr",
+                         "atom_expr",
+                         "atom"
+                        ]
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 6
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "testlist_star_expr",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr"
+                  ]
+                 },
+                 {
+                  "token": "ASSIGN",
+                  "text": "=",
+                  "line": 6
+                 },
+                 {
+                  "rule": "atom_expr",
+                  "line": 6,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "lista",
+                      "line": 6
+                     }
+                    ],
+                    "chain": [
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "rule": "trailer",
+                    "line": 6,
+                    "children": [
+                     {
+                      "token": "OPEN_BRACK",
+                      "text": "[",
+                      "line": 6
+                     },
+                     {
+                      "rule": "name",
+                      "line": 6,
+                      "children": [
+                       {
+                        "token": "NAME",
+                        "text": "j",
+                        "line": 6
+                       }
+                      ],
+                      "chain": [
+                       "subscriptlist",
+                       "subscript_",
+                       "test",
+                       "or_test",
+                       "and_test",
+                       "not_test",
+                       "comparison",
+                       "expr",
+                       "atom_expr",
+                       "atom",
+                       "name"
+                      ]
+                     },
+                     {
+                      "token": "CLOSE_BRACK",
+                      "text": "]",
+                      "line": 6
+                     }
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "testlist_star_expr",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "stmt",
+                 "simple_stmts",
+                 "simple_stmt",
+                 "expr_stmt"
+                ]
+               },
+               {
+                "rule": "expr_stmt",
+                "line": 7,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "j",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "testlist_star_expr",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "augassign",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "SUB_ASSIGN",
+                    "text": "-=",
+                    "line": 7
+                   }
+                  ]
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "1",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "testlist",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "stmt",
+                 "simple_stmts",
+                 "simple_stmt",
+                 "expr_stmt"
+                ]
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "compound_stmt",
+             "while_stmt"
+            ]
+           },
+           {
+            "rule": "expr_stmt",
+            "line": 8,
+            "children": [
+             {
+              "rule": "atom_expr",
+              "line": 8,
+              "children": [
+               {
+                "rule": "name",
+                "line": 8,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "lista",
+                  "line": 8
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 8,
+                "children": [
+                 {
+                  "token": "OPEN_BRACK",
+                  "text": "[",
+                  "line": 8
+                 },
+                 {
+                  "rule": "expr",
+                  "line": 8,
+                  "children": [
+                   {
+                    "rule": "name",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "j",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "ADD",
+                    "text": "+",
+                    "line": 8
+                   },
+                   {
+                    "rule": "atom",
+                    "line": 8,
+                    "children": [
+                     {
+                      "token": "NUMBER",
+                      "text": "1",
+                      "line": 8
+                     }
+                    ],
+                    "chain": [
+                     "expr",
+                     "atom_expr",
+                     "atom"
+                    ]
+                   }
+                  ],
+                  "chain": [
+                   "subscriptlist",
+                   "subscript_",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_BRACK",
+                  "text": "]",
+                  "line": 8
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr"
+              ]
+             },
+             {
+              "token": "ASSIGN",
+              "text": "=",
+              "line": 8
+             },
+             {
+              "rule": "name",
+              "line": 8,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "actual",
+                "line": 8
+               }
+              ],
+              "chain": [
+               "testlist_star_expr",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             }
+            ],
+            "chain": [
+             "stmt",
+             "simple_stmts",
+             "simple_stmt",
+             "expr_stmt"
+            ]
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "for_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 9,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 9
+         },
+         {
+          "rule": "name",
+          "line": 9,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "lista",
+            "line": 9
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 12,
+    "children": [
+     {
+      "rule": "name",
+      "line": 12,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "numeros",
+        "line": 12
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 12
+     },
+     {
+      "rule": "atom",
+      "line": 12,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 12
+       },
+       {
+        "rule": "testlist_comp",
+        "line": 12,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "8",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "3",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "5",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "1",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "9",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "2",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 12
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 13,
+    "children": [
+     {
+      "rule": "name",
+      "line": 13,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 13
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 13,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 13
+       },
+       {
+        "rule": "arglist",
+        "line": 13,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 13,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Antes:\"",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 13
+         },
+         {
+          "rule": "name",
+          "line": 13,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "numeros",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 13
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 14,
+    "children": [
+     {
+      "rule": "name",
+      "line": 14,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "insercion",
+        "line": 14
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 14,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 14
+       },
+       {
+        "rule": "name",
+        "line": 14,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "numeros",
+          "line": 14
+         }
+        ],
+        "chain": [
+         "arglist",
+         "argument",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr",
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 14
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 15,
+    "children": [
+     {
+      "rule": "name",
+      "line": 15,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 15
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 15,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 15
+       },
+       {
+        "rule": "arglist",
+        "line": 15,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 15,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Después:\"",
+            "line": 15
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 15
+         },
+         {
+          "rule": "name",
+          "line": 15,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "numeros",
+            "line": 15
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 15
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "11_insercion.py"
+}
