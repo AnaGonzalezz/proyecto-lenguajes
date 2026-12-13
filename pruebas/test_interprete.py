@@ -64,7 +64,7 @@ class ErrorTests(unittest.TestCase):
         self.assertIn(expected_fragment, error)
 
     def test_syntax_error_reports_line(self):
-        self.assert_error("x = 1\nif x > :\n    x = 2\n", "Error de sintaxis en la línea 2", "no se esperaba")
+        self.assert_error("x = 1\nif x > :\n    x = 2\n", "Error de sintaxis en la línea 2", "falta un valor después de '>'")
 
     def test_unsupported_class_reports_line(self):
         self.assert_error("x = 1\nclass A:\n    pass\n", "Construcción no soportada en la línea 2", "clases")
@@ -75,8 +75,8 @@ class ErrorTests(unittest.TestCase):
     def test_division_by_zero(self):
         self.assert_error("a = 0\nb = 5 // a\n", "Error de ejecución en la línea 2", "división por cero")
 
-    def test_true_division_is_rejected(self):
-        self.assert_error("x = 5 / 2\n", "Construcción no soportada en la línea 1", "'//'")
+    def test_complex_numbers_are_rejected(self):
+        self.assert_error("x = (-8) ** 0.5\n", "Construcción no soportada en la línea 1", "complejos")
 
     def test_incompatible_types(self):
         self.assert_error('x = "a" + 1\n', "Error de ejecución en la línea 1", "str y int")
@@ -84,8 +84,8 @@ class ErrorTests(unittest.TestCase):
     def test_infinite_loop_hits_step_limit(self):
         self.assert_error("while True:\n    pass\n", "Error de ejecución en la línea", "límite de")
 
-    def test_floats_are_rejected(self):
-        self.assert_error("x = 3.5\n", "Construcción no soportada en la línea 1", "enteros")
+    def test_input_is_explained(self):
+        self.assert_error("n = input()\n", "Construcción no soportada en la línea 1", "teclado")
 
     def test_output_is_kept_until_the_error(self):
         trace = trace_of('print("antes")\nx = 1 // 0\n')

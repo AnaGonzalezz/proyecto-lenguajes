@@ -1,0 +1,25 @@
+{
+ "source": "def promedio(notas):\n    suma = 0\n    for nota in notas:\n        suma += nota\n    return suma // len(notas)\n\nnotas = [4, 3, 5, 2]\nprint(\"Promedio:\", promedio(notas)\nprint(\"Fin del programa\")\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 8,
+   "event": "error",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": "Error de sintaxis en la línea 8: este '(' no se cerró con ')'",
+   "detail": null,
+   "column": 6
+  }
+ ],
+ "profile": {
+  "totalSteps": 1,
+  "lineCounts": {},
+  "callCounts": {},
+  "maxStackDepth": 0
+ },
+ "analysis": null,
+ "parseTree": null,
+ "file": "19_error_sintaxis.py"
+}

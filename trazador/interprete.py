@@ -7,11 +7,12 @@ import threading
 from antlr4.tree.Tree import TerminalNode
 
 from .analisis_estatico import analyze_program, build_parse_tree
-from .analizador import parse_program
+from .analizador import parse_expression, parse_program
 from .entorno import BreakSignal, ContinueSignal, Environment, Frame, ReturnSignal, UserFunction
-from .errores import ExecutionError, TracerError, UnsupportedError
+from .errores import ExecutionError, PythonSyntaxError, TracerError, UnsupportedError, unsupported_message
 from .generado.Python3Parser import Python3Parser
 from .generado.Python3ParserVisitor import Python3ParserVisitor
+from .subconjunto import DICT_METHODS, LIST_METHODS, PYTHON_BUILTINS, STRING_METHODS, SUPPORTED_METHODS, unsupported_builtin_feature
 from .traza import Tracer, describe_value
 
 MAX_EXPONENT = 10000
@@ -22,8 +23,11 @@ INTERPRETER_RECURSION_LIMIT = 200000
 TYPE_NAMES = {
     bool: "bool",
     int: "int",
+    float: "float",
     str: "str",
     list: "list",
+    tuple: "tuple",
+    dict: "dict",
     range: "range",
     type(None): "NoneType",
     UserFunction: "function",
@@ -36,6 +40,7 @@ BINARY_OPERATIONS = {
     "//": operator.floordiv,
     "%": operator.mod,
     "**": operator.pow,
+    "/": operator.truediv,
 }
 
 AUGMENTED_OPERATIONS = {
@@ -45,16 +50,34 @@ AUGMENTED_OPERATIONS = {
     "//=": ("//", operator.floordiv),
     "%=": ("%", operator.mod),
     "**=": ("**", operator.pow),
-    "/=": ("/", None),
+    "/=": ("/", operator.truediv),
 }
 
-INDEXABLE_TYPES = (list, str, range)
+UNBOUND = object()
+QUOTES = ("'", '"')
+TRIPLE_QUOTES = ('"""', "'''")
+INDEXABLE_TYPES = (list, str, range, tuple)
+DICT_VIEW_TYPES = (type({}.keys()), type({}.values()), type({}.items()))
+ITERABLE_TYPES = (list, str, range, tuple, dict) + DICT_VIEW_TYPES
+SLICEABLE_TYPES = (list, str, tuple)
+NUMBER_TYPES = (int, float)
 
 CONTAINER_DESCRIPTIONS = {
     list: "la lista",
     str: "el str",
     range: "el range",
+    tuple: "la tupla",
 }
+
+LIST_METHOD_ARITY = {
+    "append": (1, 1), "pop": (0, 1), "insert": (2, 2), "remove": (1, 1), "index": (1, 1),
+    "count": (1, 1), "reverse": (0, 0), "extend": (1, 1),
+}
+STRING_METHOD_ARITY = {
+    "upper": (0, 0), "lower": (0, 0), "title": (0, 0), "isdigit": (0, 0), "strip": (0, 1), "split": (0, 1),
+    "join": (1, 1), "replace": (2, 2), "find": (1, 1), "count": (1, 1), "startswith": (1, 1), "endswith": (1, 1),
+}
+DICT_METHOD_ARITY = {"get": (1, 2), "keys": (0, 0), "values": (0, 0), "items": (0, 0), "pop": (1, 2)}
 
 COMPARISONS = {
     "<": operator.lt,
@@ -63,6 +86,8 @@ COMPARISONS = {
     ">=": operator.ge,
     "<=": operator.le,
     "!=": operator.ne,
+    "is": operator.is_,
+    "isnot": operator.is_not,
 }
 
 
@@ -92,11 +117,24 @@ class Interpreter(Python3ParserVisitor):
             "range": self.builtin_range,
             "str": self.builtin_str,
             "int": self.builtin_int,
+            "float": self.builtin_float,
+            "bool": self.builtin_bool,
+            "abs": self.builtin_abs,
+            "max": self.builtin_max,
+            "min": self.builtin_min,
+            "sum": self.builtin_sum,
+            "sorted": self.builtin_sorted,
+            "reversed": self.builtin_reversed,
+            "enumerate": self.builtin_enumerate,
+            "zip": self.builtin_zip,
+            "list": self.builtin_list,
+            "tuple": self.builtin_tuple,
+            "round": self.builtin_round,
         }
 
     def unsupported(self, ctx, feature):
         raise UnsupportedError(
-            f"{feature} no forma parte del subconjunto de Python soportado", ctx.start.line, ctx.start.column + 1
+            unsupported_message(feature), ctx.start.line, ctx.start.column + 1
         )
 
     def fail(self, ctx, message):
@@ -316,8 +354,10 @@ class Interpreter(Python3ParserVisitor):
         body = ctx.block(0)
         self.record_line(line)
         iterable = self.evaluate_expression_list(ctx.testlist())
-        if not isinstance(iterable, INDEXABLE_TYPES):
+        if not isinstance(iterable, ITERABLE_TYPES):
             self.fail(ctx.testlist(), f"no se puede recorrer con 'for' un valor de tipo {type_name(iterable)}")
+        if isinstance(iterable, (dict,) + DICT_VIEW_TYPES):
+            iterable = list(iterable)
         target_text = self.source_text(ctx.exprlist())
         total = len(iterable)
         iterations = 0
@@ -377,25 +417,21 @@ class Interpreter(Python3ParserVisitor):
         items = expression_items(ctx)
         self.check_no_star(items)
         if has_comma(ctx):
-            self.unsupported(ctx, "Las tuplas")
+            return tuple(self.visit(item) for item in items)
         return self.visit(items[0])
 
     def evaluate_assigned_value(self, ctx):
-        if not has_comma(ctx):
-            return self.evaluate_expression_list(ctx)
-        items = expression_items(ctx)
-        self.check_no_star(items)
-        return tuple(self.visit(item) for item in items)
+        return self.evaluate_expression_list(ctx)
 
     def assign_target(self, target_ctx, value):
         items = expression_items(target_ctx)
         self.check_no_star(items)
         if not has_comma(target_ctx):
-            if isinstance(value, tuple):
-                self.unsupported(target_ctx, "Las tuplas (asigne cada valor a una variable distinta)")
             self.resolve_target(items[0])[1](value)
             return
-        if not isinstance(value, (tuple, list, str)):
+        if isinstance(value, dict):
+            value = list(value)
+        if not isinstance(value, (tuple, list, str, range)):
             self.fail(target_ctx, f"no se puede desempaquetar un valor de tipo {type_name(value)}")
         if len(value) != len(items):
             self.fail(target_ctx, f"se esperaban {len(items)} valores para desempaquetar pero hay {len(value)}")
@@ -420,7 +456,9 @@ class Interpreter(Python3ParserVisitor):
         if not is_token(last.getChild(0), "["):
             self.fail(target_ctx, f"no se puede asignar un valor a '{target_ctx.getText()}'")
         container = self.evaluate_trailers(atom, trailers[:-1])
-        index = self.visit(self.single_index(last))
+        index, is_slice = self.evaluate_subscript(last)
+        if is_slice:
+            self.unsupported(last, "Asignar a una rebanada")
         return (
             lambda: self.read_item(last, container, index),
             lambda value: self.write_item(last, container, index, value),
@@ -438,8 +476,15 @@ class Interpreter(Python3ParserVisitor):
         if ctx.lambdef() is not None:
             self.unsupported(ctx, "Las funciones lambda")
         if ctx.getChildCount() > 1:
-            self.unsupported(ctx, "La expresión condicional 'x if c else y'")
+            if self.visit(ctx.or_test(1)):
+                return self.visit(ctx.or_test(0))
+            return self.visit(ctx.test())
         return self.visit(ctx.or_test(0))
+
+    def visitTest_nocond(self, ctx):
+        if ctx.lambdef_nocond() is not None:
+            self.unsupported(ctx, "Las funciones lambda")
+        return self.visit(ctx.or_test())
 
     def visitOr_test(self, ctx):
         operands = ctx.and_test()
@@ -479,8 +524,6 @@ class Interpreter(Python3ParserVisitor):
 
     def compare(self, ctx, left, right):
         symbol = ctx.getText()
-        if symbol in ("is", "isnot"):
-            self.unsupported(ctx, "El operador 'is'")
         if symbol == "<>":
             self.unsupported(ctx, "El operador '<>'")
         if symbol in ("in", "notin"):
@@ -491,11 +534,14 @@ class Interpreter(Python3ParserVisitor):
             self.fail(ctx, f"no se puede comparar {type_name(left)} con {type_name(right)} usando '{symbol}'")
 
     def evaluate_membership(self, ctx, symbol, left, right):
-        if not isinstance(right, (list, str, range)):
+        if not isinstance(right, ITERABLE_TYPES):
             self.fail(ctx, f"no se puede usar 'in' con un valor de tipo {type_name(right)}")
         if isinstance(right, str) and not isinstance(left, str):
             self.fail(ctx, f"'in' sobre un str requiere un str a la izquierda, no {type_name(left)}")
-        result = left in right
+        try:
+            result = left in right
+        except TypeError:
+            self.fail(ctx, f"un valor de tipo {type_name(left)} no puede ser clave de un diccionario")
         return result if symbol == "in" else not result
 
     def visitExpr(self, ctx):
@@ -515,16 +561,16 @@ class Interpreter(Python3ParserVisitor):
     def apply_unary(self, ctx, symbol, value):
         if symbol == "~":
             self.unsupported(ctx, "Los operadores de bits")
-        if not isinstance(value, int):
+        if not isinstance(value, NUMBER_TYPES):
             self.fail(ctx, f"el operador unario '{symbol}' no se puede aplicar a un valor de tipo {type_name(value)}")
         return -value if symbol == "-" else +value
 
     def apply_binary(self, ctx, symbol, left, right, operation=None):
-        if symbol == "/":
-            self.unsupported(ctx, "El operador '/' (produce números decimales; use '//' para la división entera)")
         if symbol not in BINARY_OPERATIONS:
             self.unsupported(ctx, f"El operador '{symbol}'")
-        if symbol == "%" and not (isinstance(left, int) and isinstance(right, int)):
+        if symbol == "%" and isinstance(left, str):
+            self.unsupported(ctx, "El formato de cadenas con '%' (use f-strings)")
+        if symbol == "%" and not (isinstance(left, NUMBER_TYPES) and isinstance(right, NUMBER_TYPES)):
             self.fail(ctx, f"no se puede aplicar '%' entre {type_name(left)} y {type_name(right)}")
         if symbol == "**" and isinstance(right, int) and right > MAX_EXPONENT:
             self.fail(ctx, f"el exponente {right} es demasiado grande (máximo {MAX_EXPONENT})")
@@ -532,10 +578,12 @@ class Interpreter(Python3ParserVisitor):
             result = (operation or BINARY_OPERATIONS[symbol])(left, right)
         except ZeroDivisionError:
             self.fail(ctx, "división por cero")
+        except OverflowError:
+            self.fail(ctx, "el resultado es demasiado grande para representarlo")
         except TypeError:
             self.fail(ctx, f"no se puede aplicar '{symbol}' entre {type_name(left)} y {type_name(right)}")
-        if isinstance(result, float):
-            self.unsupported(ctx, "Los números decimales (resultado de '**' con exponente negativo)")
+        if isinstance(result, complex):
+            self.unsupported(ctx, "Los números complejos (resultado de una potencia con base negativa)")
         return result
 
     def visitAtom_expr(self, ctx):
@@ -554,7 +602,8 @@ class Interpreter(Python3ParserVisitor):
             trailer = trailers[position]
             opening = trailer.getChild(0).getText()
             if opening == "[":
-                value = self.read_item(trailer, value, self.visit(self.single_index(trailer)))
+                key, is_slice = self.evaluate_subscript(trailer)
+                value = self.read_item(trailer, value, key, is_slice)
                 position += 1
             elif opening == ".":
                 method_name = trailer.name().getText()
@@ -569,14 +618,29 @@ class Interpreter(Python3ParserVisitor):
     def is_call(self, trailer):
         return is_token(trailer.getChild(0), "(")
 
-    def single_index(self, trailer):
+    def evaluate_subscript(self, trailer):
         subscripts = trailer.subscriptlist().subscript_()
         if len(subscripts) != 1 or has_comma(trailer.subscriptlist()):
             self.unsupported(trailer, "Los índices múltiples")
         subscript = subscripts[0]
-        if subscript.getChildCount() != 1:
-            self.unsupported(trailer, "Las rebanadas (slices) como a[1:3]")
-        return subscript.test(0)
+        if subscript.COLON() is None:
+            return self.visit(subscript.test(0)), False
+        bounds = {"start": None, "stop": None, "step": None}
+        seen_colon = False
+        for child in subscript.getChildren():
+            if is_token(child, ":"):
+                seen_colon = True
+            elif isinstance(child, Python3Parser.SliceopContext):
+                if child.test() is not None:
+                    bounds["step"] = self.visit(child.test())
+            else:
+                bounds["stop" if seen_colon else "start"] = self.visit(child)
+        for value in bounds.values():
+            if value is not None and not isinstance(value, int):
+                self.fail(trailer, f"los límites de una rebanada deben ser enteros, no {type_name(value)}")
+        if bounds["step"] == 0:
+            self.fail(trailer, "el paso de una rebanada no puede ser 0")
+        return slice(bounds["start"], bounds["stop"], bounds["step"]), True
 
     def check_index(self, ctx, container, index):
         if not isinstance(container, INDEXABLE_TYPES):
@@ -594,13 +658,34 @@ class Interpreter(Python3ParserVisitor):
                 f"índices válidos de 0 a {size - 1}",
             )
 
-    def read_item(self, ctx, container, index):
+    def check_key(self, ctx, key):
+        try:
+            hash(key)
+        except TypeError:
+            self.fail(ctx, f"un valor de tipo {type_name(key)} no puede ser clave de un diccionario")
+
+    def read_item(self, ctx, container, index, is_slice=False):
+        if is_slice:
+            if not isinstance(container, SLICEABLE_TYPES):
+                self.fail(ctx, f"no se pueden tomar rebanadas de un valor de tipo {type_name(container)}")
+            return container[index]
+        if isinstance(container, dict):
+            self.check_key(ctx, index)
+            if index not in container:
+                self.fail(ctx, f"la clave {describe_value(index)} no existe en el diccionario")
+            return container[index]
         self.check_index(ctx, container, index)
         return container[index]
 
     def write_item(self, ctx, container, index, value):
+        if isinstance(container, dict):
+            self.check_key(ctx, index)
+            container[index] = value
+            return
         if isinstance(container, str):
             self.fail(ctx, "los str no se pueden modificar por índice")
+        if isinstance(container, tuple):
+            self.fail(ctx, "las tuplas no se pueden modificar")
         if not isinstance(container, list):
             self.fail(ctx, f"no se puede asignar por índice en un valor de tipo {type_name(container)}")
         self.check_index(ctx, container, index)
@@ -608,20 +693,77 @@ class Interpreter(Python3ParserVisitor):
 
     def call_method(self, ctx, receiver, method_name, call_trailer):
         positional, keywords = self.evaluate_arguments(call_trailer)
-        if method_name not in ("append", "pop"):
+        if method_name not in SUPPORTED_METHODS:
             self.unsupported(ctx, f"El método '.{method_name}()'")
-        if not isinstance(receiver, list):
-            self.fail(ctx, f"{method_name}() solo se puede usar con listas, no con {type_name(receiver)}")
-        if method_name == "append":
-            self.expect_arguments(ctx, "append", positional, keywords, 1, 1)
-            receiver.append(positional[0])
+        if isinstance(receiver, list) and method_name in LIST_METHODS:
+            return self.call_list_method(ctx, receiver, method_name, positional, keywords)
+        if isinstance(receiver, str) and method_name in STRING_METHODS:
+            return self.call_string_method(ctx, receiver, method_name, positional, keywords)
+        if isinstance(receiver, dict) and method_name in DICT_METHODS:
+            return self.call_dict_method(ctx, receiver, method_name, positional, keywords)
+        self.fail(ctx, f"el método .{method_name}() no se puede usar con un valor de tipo {type_name(receiver)}")
+
+    def call_list_method(self, ctx, receiver, method_name, positional, keywords):
+        if method_name == "sort":
+            reverse = self.sort_order(ctx, "sort", keywords)
+            self.expect_arguments(ctx, "sort", positional, {}, 0, 0)
+            try:
+                receiver.sort(reverse=reverse)
+            except TypeError:
+                self.fail(ctx, "sort() no puede ordenar valores de tipos distintos")
             return None
-        self.expect_arguments(ctx, "pop", positional, keywords, 0, 1)
-        if not receiver:
-            self.fail(ctx, "pop() no puede sacar elementos de una lista vacía")
-        index = positional[0] if positional else -1
-        self.check_index(ctx, receiver, index)
-        return receiver.pop(index)
+        self.expect_arguments(ctx, method_name, positional, keywords, *LIST_METHOD_ARITY[method_name])
+        if method_name == "pop":
+            if not receiver:
+                self.fail(ctx, "pop() no puede sacar elementos de una lista vacía")
+            index = positional[0] if positional else -1
+            self.check_index(ctx, receiver, index)
+            return receiver.pop(index)
+        if method_name == "insert" and not isinstance(positional[0], int):
+            self.fail(ctx, f"insert() necesita una posición entera, no {type_name(positional[0])}")
+        if method_name in ("remove", "index") and positional[0] not in receiver:
+            self.fail(ctx, f"{method_name}(): el valor {describe_value(positional[0])} no está en la lista")
+        if method_name == "extend":
+            positional = [self.iterable_items(ctx, positional[0], "extend")]
+        return getattr(receiver, method_name)(*positional)
+
+    def call_string_method(self, ctx, receiver, method_name, positional, keywords):
+        self.expect_arguments(ctx, method_name, positional, keywords, *STRING_METHOD_ARITY[method_name])
+        if method_name == "join":
+            items = self.iterable_items(ctx, positional[0], "join")
+            for item in items:
+                if not isinstance(item, str):
+                    self.fail(ctx, f"join() solo une valores str, pero encontró un {type_name(item)}")
+            return receiver.join(items)
+        for argument in positional:
+            if not isinstance(argument, str):
+                self.fail(ctx, f".{method_name}() espera argumentos de tipo str, no {type_name(argument)}")
+        if method_name == "split" and positional and positional[0] == "":
+            self.fail(ctx, "split() no acepta un separador vacío")
+        return getattr(receiver, method_name)(*positional)
+
+    def call_dict_method(self, ctx, receiver, method_name, positional, keywords):
+        self.expect_arguments(ctx, method_name, positional, keywords, *DICT_METHOD_ARITY[method_name])
+        if method_name in ("keys", "values", "items"):
+            return getattr(receiver, method_name)()
+        self.check_key(ctx, positional[0])
+        if method_name == "pop" and len(positional) == 1 and positional[0] not in receiver:
+            self.fail(ctx, f"pop(): la clave {describe_value(positional[0])} no existe en el diccionario")
+        return getattr(receiver, method_name)(*positional)
+
+    def sort_order(self, ctx, function_name, keywords):
+        for keyword in keywords:
+            if keyword != "reverse":
+                self.unsupported(ctx, f"El argumento '{keyword}' de {function_name}()")
+        reverse = keywords.get("reverse", False)
+        if not isinstance(reverse, bool):
+            self.fail(ctx, f"el argumento 'reverse' de {function_name}() debe ser True o False")
+        return reverse
+
+    def iterable_items(self, ctx, value, function_name):
+        if not isinstance(value, ITERABLE_TYPES):
+            self.fail(ctx, f"{function_name}() necesita una lista, tupla, str, range o diccionario, no {type_name(value)}")
+        return list(value)
 
     def evaluate_arguments(self, trailer):
         positional = []
@@ -631,7 +773,10 @@ class Interpreter(Python3ParserVisitor):
             return positional, keywords
         for argument in arglist.argument():
             if argument.comp_for() is not None:
-                self.unsupported(argument, "Las comprensiones y generadores")
+                if len(arglist.argument()) != 1:
+                    self.unsupported(argument, "Un generador junto a otros argumentos")
+                positional.append(self.evaluate_comprehension(argument.test(0), argument.comp_for()))
+                continue
             if is_token(argument.getChild(0)):
                 self.unsupported(argument, "Los argumentos con '*' o '**'")
             tests = argument.test()
@@ -652,6 +797,8 @@ class Interpreter(Python3ParserVisitor):
             return self.call_user_function(trailer, function, positional)
         if name in self.builtins:
             return self.builtins[name](trailer, positional, keywords)
+        if name in PYTHON_BUILTINS:
+            self.unsupported(trailer, unsupported_builtin_feature(name))
         self.fail(trailer, f"la función '{name}' no está definida{self.suggest_name(name)}")
 
     def expect_arguments(self, ctx, function_name, positional, keywords, minimum, maximum):
@@ -664,7 +811,7 @@ class Interpreter(Python3ParserVisitor):
     def builtin_len(self, ctx, positional, keywords):
         self.expect_arguments(ctx, "len", positional, keywords, 1, 1)
         value = positional[0]
-        if not isinstance(value, INDEXABLE_TYPES):
+        if not isinstance(value, ITERABLE_TYPES):
             self.fail(ctx, f"len() no se puede aplicar a un valor de tipo {type_name(value)}")
         return len(value)
 
@@ -684,14 +831,108 @@ class Interpreter(Python3ParserVisitor):
     def builtin_int(self, ctx, positional, keywords):
         self.expect_arguments(ctx, "int", positional, keywords, 1, 1)
         value = positional[0]
-        if isinstance(value, int):
-            return int(value)
+        if isinstance(value, NUMBER_TYPES):
+            try:
+                return int(value)
+            except (OverflowError, ValueError):
+                self.fail(ctx, f"no se puede convertir {describe_value(value)} a int")
         if isinstance(value, str):
             try:
                 return int(value)
             except ValueError:
                 self.fail(ctx, f"no se puede convertir '{value}' a int")
         self.fail(ctx, f"int() no se puede aplicar a un valor de tipo {type_name(value)}")
+
+    def builtin_float(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "float", positional, keywords, 1, 1)
+        value = positional[0]
+        if isinstance(value, (int, float, str)):
+            try:
+                return float(value)
+            except ValueError:
+                self.fail(ctx, f"no se puede convertir '{value}' a float")
+        self.fail(ctx, f"float() no se puede aplicar a un valor de tipo {type_name(value)}")
+
+    def builtin_bool(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "bool", positional, keywords, 1, 1)
+        return bool(positional[0])
+
+    def builtin_abs(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "abs", positional, keywords, 1, 1)
+        if not isinstance(positional[0], NUMBER_TYPES):
+            self.fail(ctx, f"abs() necesita un número, no {type_name(positional[0])}")
+        return abs(positional[0])
+
+    def builtin_max(self, ctx, positional, keywords):
+        return self.extreme(ctx, "max", max, positional, keywords)
+
+    def builtin_min(self, ctx, positional, keywords):
+        return self.extreme(ctx, "min", min, positional, keywords)
+
+    def extreme(self, ctx, function_name, function, positional, keywords):
+        if keywords:
+            self.unsupported(ctx, f"Los argumentos por nombre en {function_name}()")
+        if not positional:
+            self.fail(ctx, f"{function_name}() espera al menos 1 argumento")
+        items = self.iterable_items(ctx, positional[0], function_name) if len(positional) == 1 else positional
+        if not items:
+            self.fail(ctx, f"{function_name}() no puede trabajar con una secuencia vacía")
+        try:
+            return function(items)
+        except TypeError:
+            self.fail(ctx, f"{function_name}() no puede comparar valores de tipos distintos")
+
+    def builtin_sum(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "sum", positional, keywords, 1, 2)
+        items = self.iterable_items(ctx, positional[0], "sum")
+        total = positional[1] if len(positional) == 2 else 0
+        for item in [total] + items:
+            if not isinstance(item, NUMBER_TYPES):
+                self.fail(ctx, f"sum() solo suma números, pero encontró un {type_name(item)}")
+        for item in items:
+            total = total + item
+        return total
+
+    def builtin_sorted(self, ctx, positional, keywords):
+        reverse = self.sort_order(ctx, "sorted", keywords)
+        self.expect_arguments(ctx, "sorted", positional, {}, 1, 1)
+        try:
+            return sorted(self.iterable_items(ctx, positional[0], "sorted"), reverse=reverse)
+        except TypeError:
+            self.fail(ctx, "sorted() no puede ordenar valores de tipos distintos")
+
+    def builtin_reversed(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "reversed", positional, keywords, 1, 1)
+        if isinstance(positional[0], dict):
+            self.fail(ctx, "reversed() no se puede aplicar a un diccionario")
+        return list(reversed(self.iterable_items(ctx, positional[0], "reversed")))
+
+    def builtin_enumerate(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "enumerate", positional, keywords, 1, 2)
+        start = positional[1] if len(positional) == 2 else 0
+        if not isinstance(start, int):
+            self.fail(ctx, f"enumerate() necesita un inicio entero, no {type_name(start)}")
+        return list(enumerate(self.iterable_items(ctx, positional[0], "enumerate"), start))
+
+    def builtin_zip(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "zip", positional, keywords, 1, 10)
+        return list(zip(*(self.iterable_items(ctx, value, "zip") for value in positional)))
+
+    def builtin_list(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "list", positional, keywords, 0, 1)
+        return self.iterable_items(ctx, positional[0], "list") if positional else []
+
+    def builtin_tuple(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "tuple", positional, keywords, 0, 1)
+        return tuple(self.iterable_items(ctx, positional[0], "tuple")) if positional else ()
+
+    def builtin_round(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "round", positional, keywords, 1, 2)
+        if not isinstance(positional[0], NUMBER_TYPES):
+            self.fail(ctx, f"round() necesita un número, no {type_name(positional[0])}")
+        if len(positional) == 2 and not isinstance(positional[1], int):
+            self.fail(ctx, f"round() necesita una cantidad de decimales entera, no {type_name(positional[1])}")
+        return round(*positional)
 
     def builtin_print(self, ctx, positional, keywords):
         separator = " "
@@ -727,31 +968,85 @@ class Interpreter(Python3ParserVisitor):
             if ctx.yield_expr() is not None:
                 self.unsupported(ctx, "La expresión 'yield'")
             if ctx.testlist_comp() is None:
-                self.unsupported(ctx, "Las tuplas")
+                return ()
             return self.evaluate_parenthesized(ctx.testlist_comp())
         if first == "[":
             content = ctx.testlist_comp()
             if content is None:
                 return []
             if content.comp_for() is not None:
-                self.unsupported(content, "Las comprensiones de listas")
+                return self.evaluate_comprehension(content.getChild(0), content.comp_for())
             items = expression_items(content)
             self.check_no_star(items)
             return [self.visit(item) for item in items]
         if first == "{":
-            self.unsupported(ctx, "Los diccionarios y conjuntos")
+            return self.evaluate_dictionary(ctx.dictorsetmaker())
         self.unsupported(ctx, f"La expresión '{ctx.getText()}'")
 
     def evaluate_parenthesized(self, ctx):
         if ctx.comp_for() is not None:
-            self.unsupported(ctx, "Las comprensiones y generadores")
+            return self.evaluate_comprehension(ctx.getChild(0), ctx.comp_for())
         return self.evaluate_expression_list(ctx)
+
+    def evaluate_dictionary(self, ctx):
+        if ctx is None:
+            return {}
+        if ctx.comp_for() is not None:
+            self.unsupported(ctx, "Las comprensiones de diccionarios y conjuntos")
+        if ctx.POWER():
+            self.unsupported(ctx, "El desempaquetado '**' en diccionarios")
+        if not ctx.COLON():
+            self.unsupported(ctx, "Los conjuntos")
+        tests = ctx.test()
+        result = {}
+        for key_ctx, value_ctx in zip(tests[0::2], tests[1::2]):
+            key = self.visit(key_ctx)
+            self.check_key(key_ctx, key)
+            result[key] = self.visit(value_ctx)
+        return result
+
+    def evaluate_comprehension(self, element_ctx, comp_for):
+        frame = self.environment.current_frame()
+        saved = {}
+        results = []
+        try:
+            self.run_comprehension_clause(comp_for, element_ctx, results, frame, saved)
+        finally:
+            for name, previous in saved.items():
+                if previous is UNBOUND:
+                    frame.variables.pop(name, None)
+                else:
+                    frame.variables[name] = previous
+        return results
+
+    def run_comprehension_clause(self, clause, element_ctx, results, frame, saved):
+        if clause.ASYNC() is not None:
+            self.unsupported(clause, "La palabra 'async'")
+        items = self.iterable_items(clause, self.visit(clause.or_test()), "for")
+        for item in items:
+            for name_ctx in expression_items(clause.exprlist()):
+                saved.setdefault(name_ctx.getText(), frame.variables.get(name_ctx.getText(), UNBOUND))
+            self.assign_target(clause.exprlist(), item)
+            self.continue_comprehension(clause.comp_iter(), element_ctx, results, frame, saved)
+
+    def continue_comprehension(self, iteration, element_ctx, results, frame, saved):
+        if iteration is None:
+            results.append(self.visit(element_ctx))
+            return
+        if iteration.comp_for() is not None:
+            self.run_comprehension_clause(iteration.comp_for(), element_ctx, results, frame, saved)
+            return
+        condition = iteration.comp_if()
+        if self.visit(condition.test_nocond()):
+            self.continue_comprehension(condition.comp_iter(), element_ctx, results, frame, saved)
 
     def lookup_variable(self, name_ctx):
         name = name_ctx.getText()
         if not self.environment.is_defined(name):
             if name in self.builtins:
                 self.fail(name_ctx, f"'{name}' es una función y solo puede usarse llamándola con paréntesis")
+            if name in PYTHON_BUILTINS:
+                self.unsupported(name_ctx, unsupported_builtin_feature(name))
             self.fail(name_ctx, f"la variable '{name}' no está definida{self.suggest_name(name)}")
         return self.environment.lookup(name)
 
@@ -760,19 +1055,128 @@ class Interpreter(Python3ParserVisitor):
         try:
             return int(text, 0)
         except ValueError:
-            self.unsupported(ctx, f"El número '{text}' (solo se admiten enteros)")
+            pass
+        try:
+            return float(text)
+        except ValueError:
+            self.unsupported(ctx, f"Los números complejos como '{text}'")
 
     def parse_strings(self, ctx):
         pieces = []
         for token in ctx.STRING():
             text = token.getText()
-            prefix = text[:min(text.find(quote) for quote in "'\"" if quote in text)].lower()
-            if "f" in prefix:
-                self.unsupported(ctx, "Las f-strings")
+            quote_position = min(text.find(quote) for quote in QUOTES if quote in text)
+            prefix = text[:quote_position].lower()
             if "b" in prefix:
                 self.unsupported(ctx, "Los literales de bytes")
-            pieces.append(ast.literal_eval(text))
+            if "f" in prefix:
+                pieces.append(self.format_fstring(ctx, token, text, quote_position, prefix))
+            else:
+                pieces.append(ast.literal_eval(text))
         return "".join(pieces)
+
+    def format_fstring(self, ctx, token, text, quote_position, prefix):
+        opening = text[quote_position:quote_position + 3]
+        quote = opening if opening in TRIPLE_QUOTES else text[quote_position]
+        body = text[quote_position + len(quote):len(text) - len(quote)]
+        plain_prefix = prefix.replace("f", "")
+        pieces = []
+        literal = []
+        position = 0
+        while position < len(body):
+            character = body[position]
+            if body[position:position + 2] in ("{{", "}}"):
+                literal.append(character)
+                position += 2
+                continue
+            if character == "}":
+                self.fail(ctx, "en la f-string hay una '}' sin su '{'")
+            if character == "{":
+                pieces.append(self.fstring_literal(plain_prefix, quote, "".join(literal)))
+                literal = []
+                end = self.fstring_field_end(ctx, body, position + 1)
+                pieces.append(self.fstring_field(ctx, token, body[position + 1:end]))
+                position = end + 1
+                continue
+            literal.append(character)
+            position += 1
+        pieces.append(self.fstring_literal(plain_prefix, quote, "".join(literal)))
+        return "".join(pieces)
+
+    def fstring_literal(self, prefix, quote, text):
+        return ast.literal_eval(prefix + quote + text + quote) if text else ""
+
+    def fstring_field_end(self, ctx, body, start):
+        depth = 0
+        quote = None
+        for position in range(start, len(body)):
+            character = body[position]
+            if quote:
+                if character == quote:
+                    quote = None
+            elif character in QUOTES:
+                quote = character
+            elif character in "([{":
+                depth += 1
+            elif character in ")]}":
+                if depth == 0 and character == "}":
+                    return position
+                depth -= 1
+        self.fail(ctx, "en la f-string falta la '}' de cierre")
+
+    def split_fstring_field(self, field):
+        depth = 0
+        quote = None
+        for position, character in enumerate(field):
+            if quote:
+                if character == quote:
+                    quote = None
+            elif character in QUOTES:
+                quote = character
+            elif character in "([{":
+                depth += 1
+            elif character in ")]}":
+                depth -= 1
+            elif depth == 0 and character == "!" and field[position + 1:position + 2] != "=":
+                conversion, _, specification = field[position + 1:].partition(":")
+                return field[:position], conversion, specification
+            elif depth == 0 and character == ":":
+                return field[:position], "", field[position + 1:]
+        return field, "", ""
+
+    def fstring_field(self, ctx, token, field):
+        expression, conversion, specification = self.split_fstring_field(field)
+        label = ""
+        stripped = expression.rstrip()
+        if stripped.endswith("=") and not stripped.endswith(("==", "!=", "<=", ">=")):
+            label = expression
+            expression = stripped[:-1]
+            if not conversion and not specification:
+                conversion = "r"
+        if not expression.strip():
+            self.fail(ctx, "en la f-string hay unas llaves vacías {}")
+        if "{" in specification:
+            self.unsupported(ctx, "Los formatos anidados en f-strings")
+        if conversion not in ("", "r", "s"):
+            self.unsupported(ctx, f"La conversión '!{conversion}' en f-strings")
+        try:
+            value = self.evaluate_expression_list(parse_expression(expression))
+        except PythonSyntaxError as error:
+            raise PythonSyntaxError(
+                f"la expresión '{expression.strip()}' de la f-string no es válida: {error.message}",
+                token.symbol.line,
+                token.symbol.column + 1,
+            )
+        except TracerError as error:
+            raise type(error)(error.message, token.symbol.line, token.symbol.column + 1)
+        if conversion == "r":
+            value = repr(value)
+        elif conversion == "s":
+            value = str(value)
+        try:
+            return label + format(value, specification)
+        except (TypeError, ValueError):
+            self.fail(ctx, f"el formato ':{specification}' no sirve para un valor de tipo {type_name(value)}")
 
 
 def describe_problems(problems):

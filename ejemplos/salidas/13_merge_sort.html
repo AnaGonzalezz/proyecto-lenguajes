@@ -250,7 +250,7 @@
   .marco .cuerpo { padding: 6px 8px; }
   .retorno { font-size: 13px; padding: 6px 10px; border-top: 1px dashed var(--borde); background: var(--nuevo); }
   .valor { font-family: var(--mono); font-size: 14px; }
-  .valor.int { color: var(--entero); }
+  .valor.int, .valor.float { color: var(--entero); }
   .valor.str { color: var(--cadena); }
   .valor.bool, .valor.none { color: var(--booleano); }
   .valor.function { color: var(--tenue); }
@@ -261,6 +261,8 @@
   .lista .indice { font-size: 10px; color: var(--tenue); padding: 1px 4px 0; font-family: var(--mono); }
   .lista .dato { padding: 2px 6px 3px; }
   .lista-vacia { font-family: var(--mono); color: var(--tenue); }
+  .lista.tuple { border-style: dashed; }
+  .lista.dict .indice { color: var(--cadena); max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #salida {
     margin: 0;
     padding: 10px 12px;
@@ -497,6 +499,20 @@
   .boton-ejecutar:hover { filter: brightness(1.1); }
   .boton-ejecutar:disabled { opacity: 0.6; cursor: progress; }
   .pie-editor .atajo { font-size: 12px; color: var(--tenue); }
+  .herramientas-editor { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--borde); background: var(--panel-suave); }
+  .herramientas-editor .rotulo-herramientas { font-size: 12px; color: var(--tenue); margin-right: auto; }
+  .barra-renombrar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--borde); font-size: 13px; }
+  .barra-renombrar[hidden], .aviso-transformacion[hidden] { display: none; }
+  .barra-renombrar label { display: flex; align-items: center; gap: 6px; flex: 1 1 100%; }
+  .barra-renombrar code { font-family: var(--mono); color: var(--acento); }
+  .barra-renombrar input { flex: 1; min-width: 80px; font-family: var(--mono); font-size: 13px; padding: 4px 8px; border: 1px solid var(--borde); border-radius: 6px; background: var(--panel); color: var(--texto); }
+  .barra-renombrar input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+  .barra-renombrar .ambito { flex-basis: 100%; font-size: 12px; color: var(--tenue); }
+  .aviso-transformacion { padding: 8px 12px; border-top: 1px solid var(--borde); font-size: 12.5px; line-height: 1.4; background: var(--acento-suave); }
+  .aviso-transformacion.fallo { background: transparent; color: var(--error); }
+  .aviso-transformacion .encabezado-aviso { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .aviso-transformacion .encabezado-aviso span { margin-right: auto; }
+  .aviso-transformacion ul { margin: 4px 0 0; padding-left: 18px; }
   .franja-editor {
     position: sticky;
     top: 16px;
@@ -745,6 +761,18 @@
   </div>
   <div class="estado-editor" id="estado-editor"></div>
   <ul class="problemas-editor" id="problemas-editor"></ul>
+  <div class="herramientas-editor">
+    <span class="rotulo-herramientas">Transformar el código</span>
+    <button class="boton-editor" id="boton-corregir" title="Cambiar nombres mal escritos por su sugerencia y quitar el código que nunca se ejecuta" data-icono="corregir">Corregir</button>
+    <button class="boton-editor" id="boton-renombrar" title="Renombrar la variable o función que está bajo el cursor, respetando su ámbito" data-icono="renombrar">Renombrar</button>
+  </div>
+  <form class="barra-renombrar" id="barra-renombrar" hidden>
+    <label>Renombrar <code id="renombrar-actual"></code> a <input id="renombrar-nuevo" autocomplete="off" spellcheck="false" aria-label="Nombre nuevo"></label>
+    <button class="boton-editor" type="submit" data-icono="listo">Aplicar</button>
+    <button class="boton-editor" type="button" id="renombrar-cancelar" data-icono="cerrar">Cancelar</button>
+    <span class="ambito" id="renombrar-ambito"></span>
+  </form>
+  <div class="aviso-transformacion" id="aviso-transformacion" role="status" hidden></div>
   <div class="pie-editor">
     <button class="boton-ejecutar" id="boton-ejecutar" title="Ejecutar el código y mostrar su ejecución paso a paso (Ctrl+Enter)" data-icono="reproducir">Ejecutar y visualizar</button>
     <span class="atajo">Ctrl+Enter</span>
@@ -803,6 +831,8 @@
       <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Agregar o quitar 4 espacios de sangría</td></tr>
       <tr><td>Círculo y triángulo en el margen</td><td>Errores (círculo rojo) y advertencias (triángulo ámbar) detectados mientras escribes, sin ejecutar el programa</td></tr>
       <tr><td>Compartir</td><td>Copia un enlace que abre el visualizador con tu código</td></tr>
+      <tr><td>Corregir</td><td>Cambia los nombres mal escritos por el que sugiere el análisis (por ejemplo <code>totl</code> por <code>total</code>) y quita el código que está después de un <code>return</code>, <code>break</code> o <code>continue</code></td></tr>
+      <tr><td>Renombrar</td><td>Cambia el nombre de la variable o función que está bajo el cursor. Una variable local solo cambia dentro de su función; una global cambia en todo el programa menos donde otra función tiene una local con ese nombre</td></tr>
       <tr><td>Ocultar / Editor</td><td>Ocultar o mostrar el editor para ver mejor la ejecución</td></tr>
     </table>
     <h3>Glosario</h3>
@@ -957,6 +987,9 @@ const ICONOS = {
   "volver": ["M19 12H5", "M11 6l-6 6 6 6"],
   "cerrar": ["M6 6l12 12", "M18 6L6 18"],
   "listo": ["M5 12.5l4.5 4.5L19 7.5"],
+  "corregir": ["M4 20l10-10", "M14 4l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z", "M19 13l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"],
+  "renombrar": ["M4 20h4l10-10-4-4L4 16z", "M13 7l4 4"],
+  "deshacer": ["M9 14l-5-5 5-5", "M4 9h10a6 6 0 0 1 0 12h-2"],
 };
 
 function svgIcono(nombre) {
@@ -1354,7 +1387,11 @@ function textoDeValor(valor) {
     case "none": return "None";
     case "str": return "'" + valor.value + "'";
     case "function": return "función " + valor.value;
+    case "float": return valor.text !== undefined ? valor.text : String(valor.value);
     case "list": return "[" + valor.value.map(textoDeValor).join(", ") + "]";
+    case "tuple": return "(" + valor.value.map(textoDeValor).join(", ") + (valor.value.length === 1 ? ",)" : ")");
+    case "dict": return "{" + valor.value.map(([clave, dato]) => textoDeValor(clave) + ": " + textoDeValor(dato)).join(", ") + "}";
+    case "view": return valor.name + "([" + valor.value.map(textoDeValor).join(", ") + "])";
     default: return String(valor.value);
   }
 }
@@ -1364,23 +1401,39 @@ function textoCorto(valor) {
   return texto.length > 24 ? texto.slice(0, 21) + "..." : texto;
 }
 
+const CONTENEDORES_VACIOS = { list: "[ ]", tuple: "( )", dict: "{ }" };
+
+function esContenedor(valor) {
+  return valor.type in CONTENEDORES_VACIOS;
+}
+
+function elementosDe(valor) {
+  if (valor.type === "dict") return valor.value.map(([clave, dato]) => ({ rotulo: textoDeValor(clave), valor: dato }));
+  return valor.value.map((dato, posicion) => ({ rotulo: String(posicion), valor: dato }));
+}
+
+function dibujarCeldas(valor, anterior, dibujarElemento) {
+  if (valor.value.length === 0) return crearElemento("span", "lista-vacia", CONTENEDORES_VACIOS[valor.type]);
+  const previos = anterior && anterior.type === valor.type
+    ? new Map(elementosDe(anterior).map(elemento => [elemento.rotulo, elemento.valor]))
+    : null;
+  const lista = crearElemento("span", "lista " + valor.type);
+  lista.title = valor.type === "dict" ? "Diccionario: arriba la clave, abajo su valor" : valor.type === "tuple" ? "Tupla: no se puede modificar" : "";
+  elementosDe(valor).forEach(({ rotulo, valor: elemento }) => {
+    const previo = previos ? previos.get(rotulo) : undefined;
+    const cambio = previos !== null && (previo === undefined || !mismoValor(previo, elemento));
+    const celda = crearElemento("span", "celda" + (cambio ? " cambiada" : ""));
+    celda.appendChild(crearElemento("span", "indice", rotulo));
+    const dato = crearElemento("span", "dato");
+    dato.appendChild(dibujarElemento(elemento, previo));
+    celda.appendChild(dato);
+    lista.appendChild(celda);
+  });
+  return lista;
+}
+
 function dibujarValor(valor, anterior) {
-  if (valor.type === "list") {
-    if (valor.value.length === 0) return crearElemento("span", "lista-vacia", "[ ]");
-    const valoresPrevios = anterior && anterior.type === "list" ? anterior.value : null;
-    const lista = crearElemento("span", "lista");
-    valor.value.forEach((elemento, posicion) => {
-      const previo = valoresPrevios ? valoresPrevios[posicion] : undefined;
-      const cambio = valoresPrevios !== null && (previo === undefined || !mismoValor(previo, elemento));
-      const celda = crearElemento("span", "celda" + (cambio ? " cambiada" : ""));
-      celda.appendChild(crearElemento("span", "indice", String(posicion)));
-      const dato = crearElemento("span", "dato");
-      dato.appendChild(dibujarValor(elemento, previo));
-      celda.appendChild(dato);
-      lista.appendChild(celda);
-    });
-    return lista;
-  }
+  if (esContenedor(valor)) return dibujarCeldas(valor, anterior, dibujarValor);
   return crearElemento("span", "valor " + valor.type, textoDeValor(valor));
 }
 
@@ -1400,7 +1453,7 @@ function dibujarVariables(variables, anteriores) {
     fila.appendChild(celda);
     const nota = crearElemento("td", "nota");
     if (esNueva) nota.appendChild(crearElemento("span", "insignia nueva", "nueva"));
-    if (cambio && valor.type !== "list") nota.appendChild(crearElemento("span", "insignia antes", "antes: " + textoCorto(previo)));
+    if (cambio && !esContenedor(valor)) nota.appendChild(crearElemento("span", "insignia antes", "antes: " + textoCorto(previo)));
     fila.appendChild(nota);
     tabla.appendChild(fila);
   });
@@ -1761,13 +1814,17 @@ function dibujarVistaActual(paso, pasoAnterior) {
 }
 
 function esReferencia(valor) {
-  return (valor.type === "list" || valor.type === "cycle") && valor.id !== undefined;
+  return (valor.type === "list" || valor.type === "dict" || valor.type === "cycle") && valor.id !== undefined;
 }
 
 function recolectarObjetos(valor, objetos) {
-  if (valor.type !== "list" || valor.id === undefined || objetos.has(valor.id)) return;
+  if (valor.type === "tuple" || valor.type === "view") {
+    valor.value.forEach(elemento => recolectarObjetos(elemento, objetos));
+    return;
+  }
+  if ((valor.type !== "list" && valor.type !== "dict") || valor.id === undefined || objetos.has(valor.id)) return;
   objetos.set(valor.id, valor);
-  valor.value.forEach(elemento => recolectarObjetos(elemento, objetos));
+  elementosDe(valor).forEach(elemento => recolectarObjetos(elemento.valor, objetos));
 }
 
 function objetosDePaso(paso) {
@@ -1790,9 +1847,10 @@ function dibujarValorReferencia(valor) {
   if (esReferencia(valor)) {
     const ancla = crearElemento("span", "ancla");
     ancla.dataset.destino = String(valor.id);
-    ancla.title = "Referencia a la lista #" + valor.id;
+    ancla.title = (valor.type === "dict" ? "Referencia al diccionario #" : "Referencia a la lista #") + valor.id;
     return ancla;
   }
+  if (valor.type === "tuple") return dibujarCeldas(valor, undefined, elemento => dibujarValorReferencia(elemento));
   return dibujarValor(valor);
 }
 
@@ -1832,25 +1890,14 @@ function dibujarMarcoReferencias(titulo, variables, anteriores, activo, valorRet
 function dibujarObjeto(valor, previo) {
   const caja = crearElemento("div", "objeto" + (previo ? "" : " nuevo"));
   caja.dataset.id = String(valor.id);
-  caja.appendChild(crearElemento("div", "titulo", "list #" + valor.id + " · " + valor.value.length + " elemento(s)"));
+  caja.appendChild(crearElemento("div", "titulo", valor.type + " #" + valor.id + " · " + valor.value.length + " elemento(s)"));
   if (valor.value.length === 0) {
-    const vacia = crearElemento("div", "lista-vacia", "[ ]");
+    const vacia = crearElemento("div", "lista-vacia", CONTENEDORES_VACIOS[valor.type]);
     vacia.style.padding = "4px 8px";
     caja.appendChild(vacia);
     return caja;
   }
-  const lista = crearElemento("span", "lista");
-  valor.value.forEach((elemento, posicion) => {
-    const anterior = previo ? previo.value[posicion] : undefined;
-    const cambio = previo && (anterior === undefined || !mismoValor(anterior, elemento));
-    const celda = crearElemento("span", "celda" + (cambio ? " cambiada" : ""));
-    celda.appendChild(crearElemento("span", "indice", String(posicion)));
-    const dato = crearElemento("span", "dato");
-    dato.appendChild(dibujarValorReferencia(elemento));
-    celda.appendChild(dato);
-    lista.appendChild(celda);
-  });
-  caja.appendChild(lista);
+  caja.appendChild(dibujarCeldas(valor, previo, elemento => dibujarValorReferencia(elemento)));
   return caja;
 }
 
@@ -1861,7 +1908,7 @@ function dibujarReferencias(paso, pasoAnterior) {
     vista.appendChild(crearElemento("div", "nota-vista", "Esta traza no tiene identidades de listas. Vuelve a generarla con la versión actual del trazador."));
     return;
   }
-  vista.appendChild(crearElemento("div", "nota-vista", "Cada lista es un objeto en memoria. Si dos flechas llegan al mismo objeto, ambas variables comparten la misma lista."));
+  vista.appendChild(crearElemento("div", "nota-vista", "Cada lista o diccionario es un objeto en memoria. Si dos flechas llegan al mismo objeto, ambas variables comparten el mismo objeto."));
   const lienzo = crearElemento("div", "referencias");
   lienzo.id = "lienzo-referencias";
   const columnaMarcos = crearElemento("div", "ref-columna");
@@ -1982,7 +2029,7 @@ function dibujarGraficoLista(valor, nombres, previo, punteros) {
     bloque.appendChild(crearElemento("span", "lista-vacia", "[ ] (lista vacía)"));
     return bloque;
   }
-  const numerica = valor.value.every(elemento => elemento.type === "int" && typeof elemento.value === "number");
+  const numerica = valor.value.every(elemento => (elemento.type === "int" || elemento.type === "float") && typeof elemento.value === "number");
   const numeros = numerica ? valor.value.map(elemento => elemento.value) : [];
   const maximo = numerica ? Math.max(1, ...numeros.map(Math.abs)) : 1;
   const barras = crearElemento("div", "barras");
@@ -1992,7 +2039,7 @@ function dibujarGraficoLista(valor, nombres, previo, punteros) {
     const senalada = punteros.some(puntero => puntero.valor === posicion);
     const columna = crearElemento("div", "columna-barra" + (cambio ? " cambiada" : "") + (senalada ? " senalada" : ""));
     if (numerica) {
-      columna.appendChild(crearElemento("span", "valor-barra", String(elemento.value)));
+      columna.appendChild(crearElemento("span", "valor-barra", textoDeValor(elemento)));
       const barra = crearElemento("div", "barra" + (elemento.value < 0 ? " negativa" : ""));
       barra.style.height = Math.max(3, Math.round(Math.abs(elemento.value) / maximo * 130)) + "px";
       columna.appendChild(barra);
@@ -2348,7 +2395,7 @@ const PALABRAS_CLAVE = new Set([
   "elif", "else", "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal",
   "not", "or", "pass", "raise", "return", "try", "while", "with", "yield",
 ]);
-const FUNCIONES_INTEGRADAS = new Set(["print", "len", "range", "str", "int"]);
+const FUNCIONES_INTEGRADAS = new Set(["print", "len", "range", "str", "int", "float", "bool", "abs", "max", "min", "sum", "sorted", "reversed", "enumerate", "zip", "list", "tuple", "round"]);
 const PATRON_TOKENS = /(#.*$)|([rRbBfFuU]?"(?:[^"\\]|\\.)*"?|[rRbBfFuU]?'(?:[^'\\]|\\.)*'?)|(\b\d+\b)|([A-Za-z_][A-Za-z0-9_]*)/g;
 
 const editor = {
@@ -2606,6 +2653,143 @@ async function compartirCodigo() {
   }
 }
 
+const PATRON_NOMBRE = /[A-Za-z_][A-Za-z0-9_]*/g;
+
+function nombreBajoCursor() {
+  const area = areaEditor();
+  const texto = area.value;
+  const seleccion = texto.slice(area.selectionStart, area.selectionEnd).trim();
+  const posicion = area.selectionStart;
+  const linea = texto.slice(0, posicion).split("\n").length;
+  if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(seleccion)) return { nombre: seleccion, linea };
+  const comienzo = inicioDeLinea(texto, posicion);
+  const final = texto.indexOf("\n", posicion);
+  const renglon = texto.slice(comienzo, final === -1 ? texto.length : final);
+  const columna = posicion - comienzo;
+  for (const coincidencia of renglon.matchAll(PATRON_NOMBRE)) {
+    if (coincidencia.index <= columna && columna <= coincidencia.index + coincidencia[0].length) {
+      return { nombre: coincidencia[0], linea };
+    }
+  }
+  return null;
+}
+
+async function pedirTransformacion(cuerpo) {
+  const respuesta = await fetch("/api/transformar", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(cuerpo),
+  });
+  const resultado = await respuesta.json();
+  if (!respuesta.ok) {
+    const mensaje = resultado.error || "no se pudo transformar el código";
+    throw new Error(mensaje.charAt(0).toUpperCase() + mensaje.slice(1) + (mensaje.endsWith(".") ? "" : "."));
+  }
+  return resultado;
+}
+
+function reemplazarTextoEditor(codigo) {
+  const area = areaEditor();
+  area.focus();
+  area.select();
+  const insertado = document.execCommand && document.execCommand("insertText", false, codigo);
+  if (!insertado || area.value !== codigo) area.value = codigo;
+  area.setSelectionRange(0, 0);
+  area.scrollTop = 0;
+  alCambiarEditor();
+}
+
+function mostrarAvisoTransformacion(titulo, cambios, anterior, fallo) {
+  const aviso = document.getElementById("aviso-transformacion");
+  aviso.className = "aviso-transformacion" + (fallo ? " fallo" : "");
+  aviso.replaceChildren();
+  const encabezado = crearElemento("div", "encabezado-aviso");
+  encabezado.appendChild(crearElemento("span", null, titulo));
+  if (anterior !== null) {
+    const deshacer = crearElemento("button", "boton-editor");
+    deshacer.type = "button";
+    ponerEtiqueta(deshacer, "deshacer", "Deshacer");
+    deshacer.addEventListener("click", () => {
+      reemplazarTextoEditor(anterior);
+      aviso.hidden = true;
+    });
+    encabezado.appendChild(deshacer);
+  }
+  const cerrar = crearElemento("button", "boton-editor");
+  cerrar.type = "button";
+  cerrar.title = "Cerrar el aviso";
+  cerrar.setAttribute("aria-label", "Cerrar el aviso");
+  ponerEtiqueta(cerrar, "cerrar");
+  cerrar.addEventListener("click", () => { aviso.hidden = true; });
+  encabezado.appendChild(cerrar);
+  aviso.appendChild(encabezado);
+  if (cambios.length > 0) {
+    const lista = crearElemento("ul");
+    cambios.forEach(cambio => lista.appendChild(crearElemento("li", null, cambio.descripcion)));
+    aviso.appendChild(lista);
+  }
+  aviso.hidden = false;
+}
+
+async function corregirCodigo() {
+  cerrarRenombrar();
+  const anterior = areaEditor().value;
+  try {
+    const resultado = await pedirTransformacion({ codigo: anterior, accion: "corregir" });
+    if (resultado.cambios.length === 0) {
+      mostrarAvisoTransformacion("No hay nada que corregir: no se encontraron nombres mal escritos ni código inalcanzable.", [], null, false);
+      return;
+    }
+    reemplazarTextoEditor(resultado.codigo);
+    mostrarAvisoTransformacion("Se hicieron " + resultado.cambios.length + " corrección(es):", resultado.cambios, anterior, false);
+  } catch (error) {
+    mostrarAvisoTransformacion(error.message, [], null, true);
+  }
+}
+
+function abrirRenombrar() {
+  const objetivo = nombreBajoCursor();
+  if (!objetivo) {
+    mostrarAvisoTransformacion("Ponga el cursor sobre el nombre de una variable o función para renombrarla.", [], null, true);
+    return;
+  }
+  document.getElementById("aviso-transformacion").hidden = true;
+  const barra = document.getElementById("barra-renombrar");
+  barra.dataset.nombre = objetivo.nombre;
+  barra.dataset.linea = String(objetivo.linea);
+  document.getElementById("renombrar-actual").textContent = objetivo.nombre;
+  document.getElementById("renombrar-ambito").textContent = "Tomado de la línea " + objetivo.linea + ". Si es una variable local, solo cambia dentro de su función.";
+  const entrada = document.getElementById("renombrar-nuevo");
+  entrada.value = objetivo.nombre;
+  barra.hidden = false;
+  entrada.focus();
+  entrada.select();
+}
+
+function cerrarRenombrar() {
+  document.getElementById("barra-renombrar").hidden = true;
+}
+
+async function aplicarRenombrar() {
+  const barra = document.getElementById("barra-renombrar");
+  const anterior = areaEditor().value;
+  try {
+    const resultado = await pedirTransformacion({
+      codigo: anterior,
+      accion: "renombrar",
+      nombre: barra.dataset.nombre,
+      nuevo: document.getElementById("renombrar-nuevo").value,
+      linea: Number(barra.dataset.linea),
+    });
+    cerrarRenombrar();
+    reemplazarTextoEditor(resultado.codigo);
+    mostrarAvisoTransformacion("Nombre cambiado:", resultado.cambios, anterior, false);
+  } catch (error) {
+    mostrarAvisoTransformacion(error.message, [], null, true);
+    document.getElementById("renombrar-nuevo").focus();
+  }
+}
+
 function aplicarMinimizado(minimizado) {
   guardarAlmacen(CLAVE_MINIMIZADO, minimizado ? "1" : "0");
   document.getElementById("panel-editor").hidden = minimizado;
@@ -2651,6 +2835,19 @@ function prepararEditor() {
   area.addEventListener("keydown", manejarTeclasEditor);
   document.getElementById("boton-ejecutar").addEventListener("click", ejecutarEditor);
   document.getElementById("boton-compartir").addEventListener("click", compartirCodigo);
+  document.getElementById("boton-corregir").addEventListener("click", corregirCodigo);
+  document.getElementById("boton-renombrar").addEventListener("click", abrirRenombrar);
+  document.getElementById("barra-renombrar").addEventListener("submit", evento => {
+    evento.preventDefault();
+    aplicarRenombrar();
+  });
+  document.getElementById("renombrar-cancelar").addEventListener("click", cerrarRenombrar);
+  document.getElementById("renombrar-nuevo").addEventListener("keydown", evento => {
+    if (evento.key === "Escape") {
+      evento.stopPropagation();
+      cerrarRenombrar();
+    }
+  });
   document.getElementById("boton-minimizar").addEventListener("click", () => aplicarMinimizado(true));
   document.getElementById("franja-editor").addEventListener("click", () => aplicarMinimizado(false));
   aplicarMinimizado(leerAlmacen(CLAVE_MINIMIZADO) === "1");

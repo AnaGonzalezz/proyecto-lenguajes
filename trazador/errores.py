@@ -21,3 +21,8 @@ class UnsupportedError(TracerError):
 
 class ExecutionError(TracerError):
     kind = "Error de ejecución"
+
+
+def unsupported_message(feature):
+    verb = "no forman parte" if feature.startswith(("Los ", "Las ")) else "no forma parte"
+    return f"{feature} {verb} del subconjunto de Python soportado"

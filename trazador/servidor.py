@@ -8,6 +8,7 @@ from pathlib import Path
 from .analisis_estatico import analyze_source
 from .exportar_html import TEMPLATE_PATH
 from .interprete import generate_trace
+from .transformaciones import TransformationError, correct_source, rename_symbol
 
 EXAMPLES_DIRECTORY = Path(__file__).resolve().parent.parent / "ejemplos"
 LANDING_PATH = TEMPLATE_PATH.parent / "inicio.html"
@@ -41,6 +42,9 @@ EXAMPLE_DESCRIPTIONS = {
     "16_matriz.py": ("Estructuras de datos", "Matriz: transponer filas y columnas", "Listas de listas recorridas por filas y columnas."),
     "17_lista_enlazada.py": ("Estructuras de datos", "Lista enlazada con nodos", "Nodos con valor y siguiente; insertar es cambiar un enlace."),
     "18_hanoi.py": ("Búsqueda y recursión", "Torres de Hanoi", "Tres llamadas por disco: la recursión clásica que se resuelve sola."),
+    "19_error_sintaxis.py": ("Errores y análisis", "Error de sintaxis: paréntesis sin cerrar", "Entrada inválida: el parser de ANTLR rechaza el programa y señala el '(' que nunca se cerró."),
+    "20_error_no_soportado.py": ("Errores y análisis", "Construcción no soportada: import", "Entrada fuera del subconjunto: el análisis estático lista cada construcción no soportada antes de ejecutar."),
+    "21_inventario.py": ("Estructuras de datos", "Diccionario: inventario de una tienda", "Diccionarios, tuplas, decimales y f-strings para vender productos y llevar las existencias."),
 }
 
 
@@ -151,12 +155,29 @@ class TracerRequestHandler(BaseHTTPRequestHandler):
             )
         return request, code
 
+    def send_transformation(self, request, code):
+        action = request.get("accion")
+        try:
+            if action == "corregir":
+                result = correct_source(code)
+            elif action == "renombrar":
+                name, new_name, line = request.get("nombre"), request.get("nuevo"), request.get("linea")
+                if not isinstance(name, str) or not isinstance(new_name, str) or not (line is None or isinstance(line, int)):
+                    raise TransformationError("para renombrar se necesitan 'nombre' y 'nuevo' de tipo texto y 'linea' entera")
+                result = rename_symbol(code, name, new_name, line)
+            else:
+                raise TransformationError("la acción debe ser 'corregir' o 'renombrar'")
+        except TransformationError as error:
+            self.send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": error.message})
+            return
+        self.send_json(HTTPStatus.OK, result)
+
     def do_POST(self):
         if not self.host_allowed() or not self.origin_allowed():
             self.send_json(HTTPStatus.FORBIDDEN, {"error": "Solo se aceptan peticiones locales."})
             return
         path = self.path_only()
-        if path not in ("/api/trazar", "/api/analizar"):
+        if path not in ("/api/trazar", "/api/analizar", "/api/transformar"):
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "Recurso no encontrado."})
             return
         try:
@@ -166,6 +187,9 @@ class TracerRequestHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/analizar":
             self.send_json(HTTPStatus.OK, analyze_source(code))
+            return
+        if path == "/api/transformar":
+            self.send_transformation(request, code)
             return
         name = request.get("nombre")
         trace = generate_trace(code)

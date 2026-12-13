@@ -292,7 +292,7 @@
           <a class="boton" href="#ejemplos">Ver los ejemplos</a>
         </div>
         <ul class="hechos" data-entrada="3">
-          <li><b id="cuenta-ejemplos">18</b>programas de ejemplo</li>
+          <li><b id="cuenta-ejemplos">21</b>programas de ejemplo</li>
           <li><b>5</b>vistas de la ejecución</li>
         </ul>
       </div>
@@ -444,6 +444,10 @@ function textoValor(valor) {
   if (valor.type === "bool") return valor.value ? "True" : "False";
   if (valor.type === "none") return "None";
   if (valor.type === "list") return "[" + valor.value.map(textoValor).join(", ") + "]";
+  if (valor.type === "tuple") return "(" + valor.value.map(textoValor).join(", ") + (valor.value.length === 1 ? ",)" : ")");
+  if (valor.type === "dict") return "{" + valor.value.map(([clave, dato]) => textoValor(clave) + ": " + textoValor(dato)).join(", ") + "}";
+  if (valor.type === "float" && valor.text !== undefined) return valor.text;
+  if (valor.type === "view") return valor.name + "([" + valor.value.map(textoValor).join(", ") + "])";
   return String(valor.value);
 }
 
@@ -602,7 +606,7 @@ function etapasProceso(traza) {
   return [
     {
       titulo: "Escribes el programa",
-      texto: "Un subconjunto de Python 3: enteros, cadenas, listas, condicionales, ciclos y funciones con recursión.",
+      texto: "Un subconjunto de Python 3: números, cadenas, listas, tuplas, diccionarios, f-strings, condicionales, ciclos, comprensiones y funciones con recursión.",
       archivo: "Factorial recursivo",
       dibujar: cuerpo => {
         const pre = crear("pre");

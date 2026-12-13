@@ -138,11 +138,10 @@ class FunctionAndListErrorTests(unittest.TestCase):
         self.assert_error("x = 1\nbreak\n", "Error de ejecución en la línea 2", "dentro de un ciclo")
 
     def test_unsupported_list_features(self):
-        self.assert_error("a = [x for x in range(3)]\n", "Construcción no soportada en la línea 1", "comprensiones")
-        self.assert_error("a = [1, 2]\nb = a[0:1]\n", "Construcción no soportada en la línea 2", "slices")
-        self.assert_error("a = [1, 2]\na.sort()\n", "Construcción no soportada en la línea 2", ".sort()")
-        self.assert_error("a = (1, 2)\n", "Construcción no soportada en la línea 1", "tuplas")
-        self.assert_error("d = {}\n", "Construcción no soportada en la línea 1", "diccionarios")
+        self.assert_error("a = {x: x for x in range(3)}\n", "Construcción no soportada en la línea 1", "comprensiones de diccionarios")
+        self.assert_error("a = [1, 2]\na[0:1] = [5]\n", "Construcción no soportada en la línea 2", "rebanada")
+        self.assert_error("a = [1, 2]\na.sort(key=None)\n", "Construcción no soportada en la línea 2", "'key'")
+        self.assert_error("a = {1, 2}\n", "Construcción no soportada en la línea 1", "Los conjuntos no forman parte")
         self.assert_error("f = lambda x: x\n", "Construcción no soportada en la línea 1", "lambda")
         self.assert_error("import math\n", "Construcción no soportada en la línea 1", "import")
 

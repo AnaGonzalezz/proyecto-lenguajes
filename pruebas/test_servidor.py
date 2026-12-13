@@ -73,7 +73,7 @@ class ServerTests(unittest.TestCase):
         self.assertIn("'=='", result["syntaxError"]["message"])
 
     def test_analysis_reports_unsupported_constructions(self):
-        result = self.analyze("x = 1.5\nprint(x)\n")
+        result = self.analyze("x = {1, 2}\nprint(x)\n")
         self.assertIsNone(result["syntaxError"])
         self.assertEqual([problem["line"] for problem in result["problems"]], [1])
 
@@ -109,6 +109,31 @@ class ServerTests(unittest.TestCase):
     def test_unknown_path(self):
         status, _ = self.request("/no-existe")
         self.assertEqual(status, 404)
+
+    def transform(self, payload):
+        status, body = self.request("/api/transformar", payload)
+        return status, json.loads(body)
+
+    def test_transform_corrects_code(self):
+        status, result = self.transform({"codigo": "valor = 1\nprint(valr)\n", "accion": "corregir"})
+        self.assertEqual(status, 200)
+        self.assertEqual(result["codigo"], "valor = 1\nprint(valor)\n")
+        self.assertEqual(result["cambios"][0]["linea"], 2)
+
+    def test_transform_renames_a_symbol(self):
+        payload = {"codigo": "x = 1\nprint(x)\n", "accion": "renombrar", "nombre": "x", "nuevo": "contador", "linea": 2}
+        status, result = self.transform(payload)
+        self.assertEqual(status, 200)
+        self.assertEqual(result["codigo"], "contador = 1\nprint(contador)\n")
+
+    def test_transform_reports_invalid_requests(self):
+        status, result = self.transform({"codigo": "x = 1\n", "accion": "renombrar", "nombre": "x", "nuevo": "if", "linea": 1})
+        self.assertEqual(status, 422)
+        self.assertIn("palabra reservada", result["error"])
+        status, result = self.transform({"codigo": "x = 1\n", "accion": "borrar"})
+        self.assertEqual(status, 422)
+        status, result = self.transform({"codigo": "x = 1\n", "accion": "renombrar", "nombre": "x"})
+        self.assertEqual(status, 422)
 
 
 if __name__ == "__main__":

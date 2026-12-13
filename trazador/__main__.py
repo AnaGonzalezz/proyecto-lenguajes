@@ -6,6 +6,7 @@ from pathlib import Path
 from .exportar_html import export_html
 from .interprete import generate_trace
 from .servidor import serve
+from .transformaciones import TransformationError, correct_source, rename_symbol
 
 
 class SpanishHelpFormatter(argparse.HelpFormatter):
@@ -34,8 +35,35 @@ def build_argument_parser():
     parser.add_argument("--servir", action="store_true", help="abre el visor con editor en un servidor local")
     parser.add_argument("--puerto", type=int, default=8000, help="puerto del servidor local (por defecto 8000)")
     parser.add_argument("--sin-navegador", action="store_true", help="no abre el navegador al iniciar el servidor")
+    parser.add_argument("--corregir", action="store_true", help="corrige nombres mal escritos y quita el código inalcanzable")
+    parser.add_argument("--renombrar", nargs=2, metavar=("VIEJO", "NUEVO"), help="renombra una variable o función respetando su ámbito")
+    parser.add_argument("--linea", type=int, metavar="N", help="con --renombrar: línea donde está la variable local a renombrar")
+    parser.add_argument("--salida-codigo", metavar="ARCHIVO.py", help="archivo donde se guarda el código transformado (por defecto, la salida estándar)")
     parser.add_argument("-h", "--help", action="help", help="muestra esta ayuda y termina")
     return parser
+
+
+def transform(arguments, source):
+    if arguments.corregir and arguments.renombrar:
+        print("Use --corregir o --renombrar, no ambas a la vez.", file=sys.stderr)
+        return 2
+    try:
+        if arguments.corregir:
+            result = correct_source(source)
+        else:
+            result = rename_symbol(source, arguments.renombrar[0], arguments.renombrar[1], arguments.linea)
+    except TransformationError as error:
+        print(f"No se pudo transformar el programa: {error.message}", file=sys.stderr)
+        return 1
+    if arguments.salida_codigo:
+        Path(arguments.salida_codigo).write_text(result["codigo"], encoding="utf-8")
+    else:
+        sys.stdout.write(result["codigo"])
+    if not result["cambios"]:
+        print("No hubo nada que cambiar.", file=sys.stderr)
+    for change in result["cambios"]:
+        print(f"  línea {change['linea']}: {change['descripcion']}", file=sys.stderr)
+    return 0
 
 
 def main():
@@ -53,6 +81,11 @@ def main():
     except OSError:
         print(f"No se pudo leer el archivo '{program_path}'.", file=sys.stderr)
         return 2
+
+    if arguments.corregir or arguments.renombrar:
+        return transform(arguments, source)
+    if arguments.linea is not None or arguments.salida_codigo:
+        argument_parser.error("--linea y --salida-codigo solo se usan con --corregir o --renombrar")
 
     trace = generate_trace(source)
     trace["file"] = program_path.name

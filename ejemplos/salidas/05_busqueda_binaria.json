@@ -4169,8 +4169,8 @@
     "line": 1,
     "endLine": 12,
     "parameters": [
-     "lista",
-     "objetivo"
+     "objetivo",
+     "lista"
     ],
     "complexity": 4,
     "recursion": null,

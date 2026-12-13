@@ -1,8 +1,10 @@
+import math
 from collections import Counter
 
 from .entorno import UserFunction
 from .errores import ExecutionError
 
+DICT_VIEW_TYPES = (type({}.keys()), type({}.values()), type({}.items()))
 MAX_STEPS = 10000
 MAX_SAFE_JSON_INTEGER = 2 ** 53
 MAX_DETAIL_VALUE_LENGTH = 60
@@ -51,8 +53,13 @@ class Tracer:
             if abs(value) < MAX_SAFE_JSON_INTEGER:
                 return {"type": "int", "value": value}
             return {"type": "int", "value": str(value)}
+        if isinstance(value, float):
+            text = repr(value)
+            return {"type": "float", "value": value if math.isfinite(value) else text, "text": text}
         if isinstance(value, str):
             return {"type": "str", "value": value}
+        if isinstance(value, tuple):
+            return {"type": "tuple", "value": [self.serialize_value(item, visiting) for item in value]}
         if isinstance(value, range):
             return {"type": "range", "value": str(value)}
         if isinstance(value, UserFunction):
@@ -65,6 +72,16 @@ class Tracer:
             items = [self.serialize_value(item, visiting) for item in value]
             visiting.discard(id(value))
             return {"type": "list", "value": items, "id": identity}
+        if isinstance(value, DICT_VIEW_TYPES):
+            return {"type": "view", "name": type(value).__name__, "value": [self.serialize_value(item, visiting) for item in value]}
+        if isinstance(value, dict):
+            identity = self.list_identity(value)
+            if id(value) in visiting:
+                return {"type": "cycle", "value": "{...}", "id": identity}
+            visiting.add(id(value))
+            pairs = [[self.serialize_value(key, visiting), self.serialize_value(item, visiting)] for key, item in value.items()]
+            visiting.discard(id(value))
+            return {"type": "dict", "value": pairs, "id": identity}
         return {"type": "unknown", "value": repr(value)}
 
     def serialize_variables(self, variables):

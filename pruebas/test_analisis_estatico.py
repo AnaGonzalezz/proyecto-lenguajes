@@ -28,8 +28,8 @@ class UnsupportedDetectionTests(unittest.TestCase):
 
     def test_all_unsupported_constructs_are_listed(self):
         trace = trace_of(program("""
-            a = [x for x in range(3)]
-            b = 7 / 2
+            a = lambda x: x
+            b = {1, 2}
             class C:
                 pass
         """))
@@ -38,7 +38,7 @@ class UnsupportedDetectionTests(unittest.TestCase):
         self.assertIn("2 construcción(es) no soportada(s) más en la(s) línea(s) 2, 3", final_error(trace))
 
     def test_supported_programs_have_no_problems(self):
-        for program_path in sorted(EXAMPLES_DIRECTORY.glob("*.py")):
+        for program_path in sorted(path for path in EXAMPLES_DIRECTORY.glob("*.py") if "no_soportado" not in path.stem and "sintaxis" not in path.stem):
             with self.subTest(ejemplo=program_path.name):
                 analysis = trace_of(program_path.read_text(encoding="utf-8"))["analysis"]
                 self.assertEqual(analysis["problems"], [])

@@ -1,17 +1,21 @@
 import difflib
+import keyword
+import re
 
 from antlr4 import ParseTreeWalker
 from antlr4.tree.Tree import TerminalNode
 
 from .analizador import parse_program
-from .errores import PythonSyntaxError
+from .errores import PythonSyntaxError, unsupported_message
 from .generado.Python3Parser import Python3Parser
 from .generado.Python3ParserListener import Python3ParserListener
+from .subconjunto import PYTHON_BUILTINS, SUPPORTED_BUILTINS, SUPPORTED_METHODS, unsupported_builtin_feature
 
-BUILTIN_NAMES = {"print", "len", "range", "str", "int"}
-SUPPORTED_METHODS = {"append", "pop"}
-SUPPORTED_AUGMENTED = {"+=", "-=", "*=", "//=", "%=", "**="}
-UNSUPPORTED_BINARY = {"/", "@", "<<", ">>", "&", "^", "|"}
+BUILTIN_NAMES = SUPPORTED_BUILTINS
+SUPPORTED_AUGMENTED = {"+=", "-=", "*=", "/=", "//=", "%=", "**="}
+UNSUPPORTED_BINARY = {"@", "<<", ">>", "&", "^", "|"}
+IDENTIFIER_PATTERN = re.compile(r"(?<![\w.])[A-Za-z_]\w*")
+QUOTED_PATTERN = re.compile(r"'[^']*'|\"[^\"]*\"")
 HIDDEN_TOKEN_TYPES = {Python3Parser.NEWLINE, Python3Parser.INDENT, Python3Parser.DEDENT, Python3Parser.EOF}
 FLOW_ENDING_RULES = (Python3Parser.Return_stmtContext, Python3Parser.Break_stmtContext, Python3Parser.Continue_stmtContext)
 MAX_PARSE_TREE_NODES = 5000
@@ -20,6 +24,47 @@ MODULE_SCOPE = "<módulo>"
 
 def is_token(node, text=None):
     return isinstance(node, TerminalNode) and (text is None or node.getText() == text)
+
+
+def single_atom_expr(ctx):
+    node = ctx
+    while not isinstance(node, Python3Parser.Atom_exprContext):
+        if isinstance(node, TerminalNode) or node.getChildCount() != 1:
+            return None
+        node = node.getChild(0)
+    return node
+
+
+def assigns_to_slice(ctx):
+    atom_expr = single_atom_expr(ctx)
+    if atom_expr is None or not atom_expr.trailer():
+        return False
+    last = atom_expr.trailer()[-1]
+    if not is_token(last.getChild(0), "["):
+        return False
+    return any(subscript.COLON() is not None for subscript in last.subscriptlist().subscript_())
+
+
+def fstring_fields(text):
+    fields = []
+    depth = 0
+    start = None
+    position = 0
+    while position < len(text):
+        character = text[position]
+        if depth == 0 and text[position:position + 2] in ("{{", "}}"):
+            position += 2
+            continue
+        if character == "{":
+            if depth == 0:
+                start = position + 1
+            depth += 1
+        elif character == "}" and depth > 0:
+            depth -= 1
+            if depth == 0:
+                fields.append(text[start:position])
+        position += 1
+    return fields
 
 
 def simple_name(ctx):
@@ -86,6 +131,10 @@ class StaticAnalyzer(Python3ParserListener):
         self.loops = 0
         self.conditionals = 0
         self.unresolved_reads = {}
+        self.builtin_reads = {}
+        self.local_candidates = {}
+        self.misspellings = {}
+        self.unreachable_blocks = []
 
     def current(self):
         return self.scopes[-1]
@@ -94,7 +143,7 @@ class StaticAnalyzer(Python3ParserListener):
         problem = {
             "line": ctx.start.line,
             "column": ctx.start.column + 1,
-            "message": f"{feature} no forma parte del subconjunto de Python soportado",
+            "message": unsupported_message(feature),
         }
         if problem not in self.problems:
             self.problems.append(problem)
@@ -155,7 +204,10 @@ class StaticAnalyzer(Python3ParserListener):
         self.unsupported(ctx, "Las funciones lambda")
 
     def enterComp_for(self, ctx):
-        self.unsupported(ctx, "Las comprensiones y generadores")
+        if ctx.ASYNC() is not None:
+            self.unsupported(ctx, "La palabra 'async'")
+        for item in expression_items(ctx.exprlist()):
+            self.mark_store(item, ctx.start.line)
 
     def enterStar_expr(self, ctx):
         self.unsupported(ctx, "El operador de desempaquetado '*'")
@@ -163,33 +215,19 @@ class StaticAnalyzer(Python3ParserListener):
     def enterAnnassign(self, ctx):
         self.unsupported(ctx, "Las anotaciones de tipo")
 
-    def enterTest(self, ctx):
-        if ctx.getChildCount() > 1 and ctx.lambdef() is None:
-            self.unsupported(ctx, "La expresión condicional 'x if c else y'")
-
-    def enterSubscript_(self, ctx):
-        if ctx.getChildCount() != 1:
-            self.unsupported(ctx, "Las rebanadas (slices) como a[1:3]")
-
     def enterSubscriptlist(self, ctx):
         if len(ctx.subscript_()) > 1:
             self.unsupported(ctx, "Los índices múltiples")
 
     def enterComp_op(self, ctx):
         symbol = ctx.getText()
-        if symbol in ("is", "isnot"):
-            self.unsupported(ctx, "El operador 'is'")
         if symbol == "<>":
             self.unsupported(ctx, "El operador '<>'")
 
     def enterExpr(self, ctx):
         children = list(ctx.getChildren())
         if len(children) == 3 and is_token(children[1]) and children[1].getText() in UNSUPPORTED_BINARY:
-            symbol = children[1].getText()
-            if symbol == "/":
-                self.unsupported(ctx, "El operador '/' (produce números decimales; use '//' para la división entera)")
-            else:
-                self.unsupported(ctx, f"El operador '{symbol}'")
+            self.unsupported(ctx, f"El operador '{children[1].getText()}'")
         if children and is_token(children[0], "~"):
             self.unsupported(ctx, "Los operadores de bits")
 
@@ -197,30 +235,38 @@ class StaticAnalyzer(Python3ParserListener):
         first = ctx.getChild(0).getText()
         if ctx.NUMBER() is not None:
             text = ctx.NUMBER().getText()
-            try:
-                int(text, 0)
-            except ValueError:
-                self.unsupported(ctx, f"El número '{text}' (solo se admiten enteros)")
+            if text.lower().endswith("j"):
+                self.unsupported(ctx, f"Los números complejos como '{text}'")
         for token in ctx.STRING():
             text = token.getText()
             prefix = text[:min(text.find(quote) for quote in "'\"" if quote in text)].lower()
-            if "f" in prefix:
-                self.unsupported(ctx, "Las f-strings")
             if "b" in prefix:
                 self.unsupported(ctx, "Los literales de bytes")
-        if first == "{":
-            self.unsupported(ctx, "Los diccionarios y conjuntos")
+            if "f" in prefix:
+                self.register_fstring_reads(text[len(prefix):], ctx.start.line)
+        if first == "{" and ctx.dictorsetmaker() is not None:
+            content = ctx.dictorsetmaker()
+            if content.comp_for() is not None:
+                self.unsupported(ctx, "Las comprensiones de diccionarios y conjuntos")
+            elif content.POWER():
+                self.unsupported(ctx, "El desempaquetado '**' en diccionarios")
+            elif not content.COLON():
+                self.unsupported(ctx, "Los conjuntos")
         if first == "...":
             self.unsupported(ctx, "La expresión '...'")
-        if first == "(":
-            content = ctx.testlist_comp()
-            if content is None and ctx.yield_expr() is None:
-                self.unsupported(ctx, "Las tuplas")
-            elif content is not None and any(is_token(child, ",") for child in content.getChildren()):
-                self.unsupported(ctx, "Las tuplas")
         name = ctx.name()
         if name is not None and id(name) not in self.store_names:
             self.register_read(name.getText(), ctx.start.line)
+            if name.getText() in PYTHON_BUILTINS and name.getText() not in SUPPORTED_BUILTINS:
+                self.builtin_reads.setdefault(name.getText(), ctx)
+
+    def register_fstring_reads(self, body, line):
+        for field in fstring_fields(body):
+            expression = QUOTED_PATTERN.sub("", field.split("!")[0] if "!=" not in field else field)
+            for match in IDENTIFIER_PATTERN.finditer(expression):
+                word = match.group(0)
+                if not keyword.iskeyword(word):
+                    self.register_read(word, line)
 
     def enterAtom_expr(self, ctx):
         if ctx.AWAIT() is not None:
@@ -261,9 +307,7 @@ class StaticAnalyzer(Python3ParserListener):
         line = ctx.start.line
         if ctx.augassign() is not None:
             symbol = ctx.augassign().getText()
-            if symbol == "/=":
-                self.unsupported(ctx.augassign(), "El operador '/=' (produce números decimales; use '//=')")
-            elif symbol not in SUPPORTED_AUGMENTED:
+            if symbol not in SUPPORTED_AUGMENTED:
                 self.unsupported(ctx.augassign(), f"El operador '{symbol}'")
             name = simple_name(ctx.testlist_star_expr(0))
             if name is not None:
@@ -272,13 +316,9 @@ class StaticAnalyzer(Python3ParserListener):
         sides = ctx.testlist_star_expr()
         for target in sides[:-1]:
             for item in expression_items(target):
+                if assigns_to_slice(item):
+                    self.unsupported(item, "Asignar a una rebanada")
                 self.mark_store(item, line)
-        if len(sides) > 1 and len(expression_items(sides[0])) == 1 and any(is_token(child, ",") for child in sides[-1].getChildren()):
-            self.unsupported(sides[-1], "Las tuplas (asigne cada valor a una variable distinta)")
-
-    def enterReturn_stmt(self, ctx):
-        if ctx.testlist() is not None and any(is_token(child, ",") for child in ctx.testlist().getChildren()):
-            self.unsupported(ctx, "Retornar varios valores (tuplas)")
 
     def enterFor_stmt(self, ctx):
         self.loops += 1
@@ -358,6 +398,7 @@ class StaticAnalyzer(Python3ParserListener):
             if name not in scope.stores:
                 self.unresolved_reads.setdefault(name, line)
                 self.module.reads.setdefault(name, line)
+                self.local_candidates.setdefault(name, set()).update(scope.stores)
         for name, line in scope.stores.items():
             if name not in scope.reads and name not in scope.parameters and not name.startswith("_"):
                 self.warn(line, "variable-sin-uso", f"la variable local '{name}' de {scope.name}() se asigna pero nunca se usa")
@@ -377,6 +418,7 @@ class StaticAnalyzer(Python3ParserListener):
             if isinstance(last, Python3Parser.Flow_stmtContext) and isinstance(last.getChild(0), FLOW_ENDING_RULES):
                 keyword = last.getChild(0).start.text
                 following = statements[position + 1]
+                self.unreachable_blocks.append((following, statements[-1], keyword))
                 self.warn(
                     following.start.line,
                     "codigo-inalcanzable",
@@ -391,11 +433,20 @@ class StaticAnalyzer(Python3ParserListener):
                 continue
             self.warn(line, "variable-sin-uso", f"la variable '{name}' se asigna pero nunca se usa")
         known = set(self.module.stores) | BUILTIN_NAMES
+        every_store = set(self.module.stores)
+        for scope in self.functions:
+            every_store |= set(scope.stores)
+        for name, ctx in self.builtin_reads.items():
+            if name not in every_store:
+                self.unsupported(ctx, unsupported_builtin_feature(name))
         for name, line in self.module.reads.items():
-            if name in known:
+            if name in known or (name in self.builtin_reads and name not in every_store):
                 continue
-            suggestion = difflib.get_close_matches(name, sorted(known), n=1, cutoff=0.6)
+            candidates = known | self.local_candidates.get(name, set())
+            suggestion = difflib.get_close_matches(name, sorted(candidates), n=1, cutoff=0.6)
             hint = f"; ¿quiso decir '{suggestion[0]}'?" if suggestion else ""
+            if suggestion:
+                self.misspellings[name] = suggestion[0]
             self.warn(line, "nombre-sin-definir", f"el nombre '{name}' se usa pero nunca se le asigna un valor{hint}")
         called = set(self.module.calls)
         for scope in self.functions:
@@ -457,10 +508,14 @@ class StaticAnalyzer(Python3ParserListener):
         }
 
 
-def analyze_program(tree, source):
+def run_analyzer(tree, source):
     analyzer = StaticAnalyzer(source)
     ParseTreeWalker.DEFAULT.walk(analyzer, tree)
-    return analyzer.result()
+    return analyzer
+
+
+def analyze_program(tree, source):
+    return run_analyzer(tree, source).result()
 
 
 def analyze_source(source):

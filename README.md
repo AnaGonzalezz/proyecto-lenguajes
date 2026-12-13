@@ -21,11 +21,12 @@ Todo el procesamiento del lenguaje se hace con **ANTLR v4**:
 
 - un **Listener** analiza el programa sin ejecutarlo;
 - un **Visitor** lo interpreta y registra cada paso en una traza JSON;
+- un módulo de **transformación** usa los tokens de ANTLR para corregir y renombrar código fuente;
 - un visor web en JavaScript reproduce esa traza.
 
 ## Requisitos
 
-- Python 3.11 o superior
+- Python 3.11 o superior (probado con Python 3.11.9 en Windows 11)
 - Un navegador moderno (Edge o Chrome)
 - Java, solo si se quiere regenerar el parser desde la gramática (`antlr4-tools` lo descarga si no está instalado)
 
@@ -36,6 +37,8 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+En Linux o macOS la activación es `source .venv/bin/activate`.
 
 `requirements.txt` instala dos paquetes: `antlr4-python3-runtime` 4.13.2, que es el runtime del parser, y `antlr4-tools`, que trae la herramienta para generar el parser.
 
@@ -80,6 +83,15 @@ python -m trazador ejemplos\02_factorial.py --html factorial.html
 | Solo el programa | Imprime la traza JSON en la consola |
 | `-o` | Guarda la traza en JSON |
 | `--html` | Genera un visor autocontenido: un solo archivo HTML con la traza embebida, que se abre sin servidor |
+| `--corregir` | Imprime el programa corregido: nombres mal escritos cambiados por su sugerencia y código inalcanzable eliminado |
+| `--renombrar VIEJO NUEVO` | Renombra una variable o función respetando su ámbito |
+| `--linea N` | Con `--renombrar`: línea donde está la variable local que se quiere renombrar |
+| `--salida-codigo ARCHIVO` | Guarda el código transformado en un archivo en lugar de imprimirlo |
+
+```powershell
+python -m trazador ejemplos\09_advertencias.py --corregir --salida-codigo corregido.py
+python -m trazador ejemplos\21_inventario.py --renombrar total suma_total
+```
 
 ## El visor
 
@@ -116,6 +128,8 @@ python -m trazador ejemplos\02_factorial.py --html factorial.html
 - Resaltado de sintaxis.
 - Análisis en vivo mientras se escribe: marca errores de sintaxis, construcciones no soportadas y advertencias en el margen.
 - Botón *Compartir*: genera un enlace con el código.
+- Botón *Corregir*: aplica las correcciones automáticas y muestra la lista de cambios con un botón *Deshacer*.
+- Botón *Renombrar*: renombra el nombre que está bajo el cursor; una variable local solo cambia dentro de su función.
 - Se puede ocultar para dar más espacio al visor.
 
 **Otros**
@@ -126,32 +140,38 @@ python -m trazador ejemplos\02_factorial.py --html factorial.html
 ## Subconjunto de Python soportado
 
 **Tipos**
-- Enteros, cadenas, booleanos, `None` y listas, que pueden ser anidadas.
+- Enteros, decimales (`float`), cadenas, booleanos y `None`.
+- Listas, tuplas y diccionarios, que pueden anidarse.
 
 **Sentencias**
-- Asignación simple y múltiple (`a, b = b, a`).
-- Asignación a índices (`lista[i] = x`).
-- Asignación aumentada: `+=`, `-=`, `*=`, `//=`, `%=`, `**=`.
+- Asignación simple, múltiple y con desempaquetado (`a, b = b, a`, `x, y = punto`).
+- Asignación a índices y claves (`lista[i] = x`, `edades["ana"] = 20`).
+- Asignación aumentada: `+=`, `-=`, `*=`, `/=`, `//=`, `%=`, `**=`.
 - `if` / `elif` / `else`, `while`, `for ... in`, `break`, `continue`, `pass`.
-- `def` con parámetros y `return`. La recursión está soportada.
+- `def` con parámetros y `return`, que puede devolver varios valores. La recursión está soportada.
 
-**Operadores**
-- Aritméticos: `+`, `-`, `*`, `//`, `%`, `**`.
-- Comparación: `==`, `!=`, `<`, `<=`, `>`, `>=`, `in`, `not in`.
-- Lógicos: `and`, `or`, `not`.
-- Indexación de listas y cadenas.
+**Expresiones**
+- Aritméticas: `+`, `-`, `*`, `/`, `//`, `%`, `**`.
+- Comparación: `==`, `!=`, `<`, `<=`, `>`, `>=`, `in`, `not in`, `is`, `is not`.
+- Lógicas: `and`, `or`, `not`, y la expresión condicional `x if c else y`.
+- Índices y rebanadas de lectura (`texto[1:4]`, `lista[::-1]`).
+- Comprensiones de listas con varios `for` e `if`, y generadores como argumento (`sum(x * x for x in datos)`).
+- f-strings con formato (`f"{total:.2f}"`, `f"{nombre!r:>8}"`, `f"{x=}"`).
 
 **Funciones y métodos integrados**
-- Funciones: `print` (con `sep=` y `end=`), `len`, `range`, `str`, `int`.
-- Métodos de listas: `append` y `pop`.
+- Funciones: `print` (con `sep=` y `end=`), `len`, `range`, `str`, `int`, `float`, `bool`, `abs`, `round`, `max`, `min`, `sum`, `sorted` (con `reverse=`), `reversed`, `enumerate`, `zip`, `list`, `tuple`.
+- Listas: `append`, `pop`, `insert`, `remove`, `index`, `count`, `sort` (con `reverse=`), `reverse`, `extend`.
+- Cadenas: `upper`, `lower`, `title`, `strip`, `split`, `join`, `replace`, `find`, `count`, `startswith`, `endswith`, `isdigit`.
+- Diccionarios: `get`, `keys`, `values`, `items`, `pop`.
 
 **Fuera del subconjunto**
 
-Cualquier construcción fuera del subconjunto se rechaza con un mensaje en español que indica la línea. Entre ellas:
+Cualquier construcción fuera del subconjunto se rechaza con un mensaje en español que indica la línea, antes de ejecutar. Entre ellas:
 
-- clases, `import`, excepciones (`try`, `raise`), `lambda`, tuplas;
-- el operador `/` y los números decimales;
-- funciones anidadas, `global`, `with`, decoradores.
+- clases, `import`, excepciones (`try`, `raise`), `lambda`, conjuntos y comprensiones de diccionarios;
+- asignación a rebanadas, argumentos por nombre en funciones propias, valores por defecto;
+- funciones anidadas, `global`, `with`, decoradores;
+- funciones integradas no listadas arriba, como `input` u `open`.
 
 **Límites de seguridad**
 - 10 000 pasos como máximo, para detectar ciclos infinitos.
@@ -165,12 +185,28 @@ Antes de ejecutar, `trazador/analisis_estatico.py` recorre el árbol sintáctico
 - **Rechaza** las construcciones que están fuera del subconjunto.
 - **Mide** el código: líneas, funciones, ciclos, condicionales, anidamiento máximo y complejidad ciclomática por función.
 - **Detecta recursión** directa (una función se llama a sí misma) e indirecta (a través de otras funciones).
+- **Rechaza** las funciones integradas de Python que no están en el subconjunto (por ejemplo `input`), salvo que el programa defina una función con ese nombre.
 - **Advierte** sobre estos problemas:
-  - nombres usados sin definir, con sugerencia del nombre parecido;
+  - nombres usados sin definir, con sugerencia del nombre parecido (también dentro de f-strings);
   - variables que se asignan pero nunca se usan;
   - funciones que nunca se llaman;
   - código inalcanzable;
   - ciclos `while` que nunca terminan.
+
+Los errores de sintaxis se explican a partir de los tokens de ANTLR: por ejemplo "falta un valor después de '+'", "este '(' no se cerró con ')'" o "para comparar se usa '=='".
+
+## Transformación de código fuente
+
+`trazador/transformaciones.py` modifica el programa original sin perder su formato. Primero obtiene del parser de ANTLR la posición exacta, en caracteres, de cada token. Luego reemplaza solo esos fragmentos y conserva comentarios, espacios y líneas en blanco. El resultado se vuelve a analizar para garantizar que sigue siendo válido.
+
+- **Corregir**:
+  - cambia cada nombre sin definir por la sugerencia del análisis estático, por ejemplo `totl` por `total`;
+  - elimina el código inalcanzable que hay después de `return`, `break` o `continue`.
+- **Renombrar** respeta los ámbitos:
+  - una variable local o un parámetro solo cambia dentro de su función;
+  - un nombre global cambia en todo el programa, menos en las funciones que tienen una variable local con ese nombre;
+  - no toca los atributos (`.append`) ni los nombres de argumentos (`sep=`), y sí cambia los nombres dentro de f-strings;
+  - rechaza los nombres inválidos, las palabras reservadas, las funciones integradas y los nombres que ya están en uso.
 
 ## Estructura del proyecto
 
@@ -181,6 +217,8 @@ trazador/
   analizador.py       Construcción del árbol y errores de sintaxis en español
   analisis_estatico.py  Listener: subconjunto, métricas, recursión y advertencias
   interprete.py       Visitor: intérprete que ejecuta el programa
+  subconjunto.py      Funciones y métodos integrados que forman parte del subconjunto
+  transformaciones.py Corrección automática y renombrado de símbolos
   entorno.py          Marcos de la pila y funciones de usuario
   traza.py            Registro de pasos y serialización a JSON
   exportar_html.py    Visor autocontenido con la traza embebida
@@ -204,6 +242,7 @@ scripts/              Generación del parser y de los ejemplos
 | `GET /api/ejemplos` | Lista de ejemplos con categoría, título, descripción y código |
 | `POST /api/trazar` | Recibe `{"codigo", "nombre"}` y devuelve la traza completa |
 | `POST /api/analizar` | Recibe `{"codigo"}` y devuelve el error de sintaxis, los problemas y las advertencias, sin ejecutar |
+| `POST /api/transformar` | Recibe `{"codigo", "accion": "corregir"}` o `{"codigo", "accion": "renombrar", "nombre", "nuevo", "linea"}` y devuelve `{"codigo", "cambios"}` |
 
 ### Formato de la traza
 
@@ -226,15 +265,17 @@ Cada paso tiene estos campos:
 - `output`: la salida acumulada;
 - `detail`: una explicación en español del paso.
 
+Los valores se guardan con su tipo, por ejemplo `{"type": "int", "value": 3}`. Las listas y los diccionarios llevan además un `id`, que permite ver cuándo dos variables comparten el mismo objeto.
+
 ## Ejemplos
 
 | Categoría | Programas |
 |---|---|
 | Fundamentos | Máximo común divisor (Euclides), suma de una lista, ciclos con `range` |
-| Estructuras de datos | Pila (paréntesis balanceados), cola de turnos, matriz transpuesta, lista enlazada |
+| Estructuras de datos | Pila (paréntesis balanceados), cola de turnos, matriz transpuesta, lista enlazada, inventario con diccionarios |
 | Ordenamiento | Burbuja, selección, inserción, quicksort, merge sort |
 | Búsqueda y recursión | Factorial, Fibonacci, búsqueda binaria, torres de Hanoi |
-| Errores y análisis | Índice fuera de rango, advertencias del análisis estático |
+| Errores y análisis | Índice fuera de rango, advertencias del análisis estático, error de sintaxis (paréntesis sin cerrar), construcción no soportada (`import`) |
 
 Para regenerar las trazas y los visores autocontenidos de `ejemplos/salidas/`:
 
@@ -250,10 +291,16 @@ python -m unittest discover -s pruebas -t .
 
 Las pruebas cubren:
 
-- el intérprete;
+- el intérprete y el subconjunto ampliado, comparado con la salida real de CPython;
+- los mensajes de error de sintaxis y de ejecución;
 - el análisis estático;
+- la corrección y el renombrado de código;
 - los métodos de listas;
 - el detalle de la traza;
 - el servidor: rutas, API y protecciones de origen.
+
+## Créditos
+
+La gramática de `gramatica/` es la gramática Python3 del repositorio [grammars-v4](https://github.com/antlr/grammars-v4) de ANTLR.
 
 Además, cada programa de ejemplo se compara con la salida de CPython para comprobar que el intérprete produce el mismo resultado.
