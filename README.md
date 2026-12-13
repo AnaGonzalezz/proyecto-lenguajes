@@ -3,7 +3,8 @@
 Visualizador de ejecución paso a paso para un subconjunto de Python 3. Proyecto final de **Lenguajes de Programación**, Universidad Nacional de Colombia.
 
 Integrantes:
--David Santiago Velasquez Gomez <dvelasquezg@unal.edu.co>
+
+- David Santiago Velasquez Gomez <dvelasquezg@unal.edu.co>
 - Ana Maria Gonzalez Hernandez <anagonzalezhe@unal.edu.co>
 - Jose Arturo Herrera Rivera <joherrerar@unal.edu.co>
 
