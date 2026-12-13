@@ -1,0 +1,497 @@
+{
+ "source": "a = 48\nb = 18\nprint(\"Calculando el MCD de\", a, \"y\", b)\nwhile b != 0:\n    resto = a % b\n    a = b\n    b = resto\nprint(\"MCD =\", a)\nif a == 1:\n    print(\"Son primos relativos\")\nelif a % 2 == 0:\n    print(\"Comparten un divisor par\")\nelse:\n    print(\"Comparten un divisor impar\")\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null
+  },
+  {
+   "step": 2,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 48
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null
+  },
+  {
+   "step": 3,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 48
+    },
+    "b": {
+     "type": "int",
+     "value": 18
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null
+  },
+  {
+   "step": 4,
+   "line": 3,
+   "event": "print",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 48
+    },
+    "b": {
+     "type": "int",
+     "value": 18
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 5,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 48
+    },
+    "b": {
+     "type": "int",
+     "value": 18
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 6,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 48
+    },
+    "b": {
+     "type": "int",
+     "value": 18
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 7,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 48
+    },
+    "b": {
+     "type": "int",
+     "value": 18
+    },
+    "resto": {
+     "type": "int",
+     "value": 12
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 8,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 18
+    },
+    "b": {
+     "type": "int",
+     "value": 18
+    },
+    "resto": {
+     "type": "int",
+     "value": 12
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 9,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 18
+    },
+    "b": {
+     "type": "int",
+     "value": 12
+    },
+    "resto": {
+     "type": "int",
+     "value": 12
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 10,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 18
+    },
+    "b": {
+     "type": "int",
+     "value": 12
+    },
+    "resto": {
+     "type": "int",
+     "value": 12
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 11,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 18
+    },
+    "b": {
+     "type": "int",
+     "value": 12
+    },
+    "resto": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 12,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 12
+    },
+    "b": {
+     "type": "int",
+     "value": 12
+    },
+    "resto": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 13,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 12
+    },
+    "b": {
+     "type": "int",
+     "value": 6
+    },
+    "resto": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 14,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 12
+    },
+    "b": {
+     "type": "int",
+     "value": 6
+    },
+    "resto": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 15,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 12
+    },
+    "b": {
+     "type": "int",
+     "value": 6
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 16,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 6
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 17,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 18,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\n",
+   "error": null
+  },
+  {
+   "step": 19,
+   "line": 8,
+   "event": "print",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
+   "error": null
+  },
+  {
+   "step": 20,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
+   "error": null
+  },
+  {
+   "step": 21,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
+   "error": null
+  },
+  {
+   "step": 22,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
+   "error": null
+  },
+  {
+   "step": 23,
+   "line": 12,
+   "event": "print",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\nMCD = 6\nComparten un divisor par\n",
+   "error": null
+  },
+  {
+   "step": 24,
+   "line": 12,
+   "event": "return",
+   "globals": {
+    "a": {
+     "type": "int",
+     "value": 6
+    },
+    "b": {
+     "type": "int",
+     "value": 0
+    },
+    "resto": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Calculando el MCD de 48 y 18\nMCD = 6\nComparten un divisor par\n",
+   "error": null
+  }
+ ],
+ "file": "01_euclides.py"
+}

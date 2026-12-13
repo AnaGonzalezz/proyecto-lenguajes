@@ -1,0 +1,22 @@
+class TracerError(Exception):
+    kind = "Error"
+
+    def __init__(self, message, line):
+        super().__init__(message)
+        self.message = message
+        self.line = line
+
+    def describe(self):
+        return f"{self.kind} en la línea {self.line}: {self.message}"
+
+
+class PythonSyntaxError(TracerError):
+    kind = "Error de sintaxis"
+
+
+class UnsupportedError(TracerError):
+    kind = "Construcción no soportada"
+
+
+class ExecutionError(TracerError):
+    kind = "Error de ejecución"

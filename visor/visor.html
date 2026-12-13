@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisualizadorPython</title>
+<style>
+  :root {
+    --fondo: #f4f5f7;
+    --panel: #ffffff;
+    --borde: #d9dce1;
+    --texto: #1f2328;
+    --tenue: #6a737d;
+    --acento: #2f6feb;
+    --actual: #fff4c2;
+    --actual-borde: #e3b341;
+    --anterior: #eef3fb;
+    --error: #c62828;
+    --error-fondo: #fdecea;
+    --entero: #0b5cad;
+    --cadena: #a3410f;
+    --booleano: #6f42c1;
+    --mono: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    background: #24292f;
+    color: #fff;
+  }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+  header .archivo { color: #c9d1d9; font-family: var(--mono); font-size: 14px; }
+  header label {
+    margin-left: auto;
+    background: #3a4250;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  header input[type=file] { display: none; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(380px, 1.1fr) minmax(320px, 1fr);
+    gap: 16px;
+    padding: 16px 20px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .panel h2 {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tenue);
+    border-bottom: 1px solid var(--borde);
+    background: #fafbfc;
+  }
+  .columna { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  #codigo, .valor, #salida {
+    font-variant-ligatures: none;
+  }
+  #codigo {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.55;
+    max-height: 55vh;
+    overflow: auto;
+    padding: 6px 0;
+  }
+  .linea { display: flex; white-space: pre; border-left: 4px solid transparent; }
+  .linea .flecha { width: 22px; text-align: center; color: var(--actual-borde); flex: none; }
+  .linea .numero { width: 36px; text-align: right; padding-right: 12px; color: var(--tenue); flex: none; user-select: none; }
+  .linea.anterior { background: var(--anterior); }
+  .linea.anterior .flecha { color: #8fb0e6; }
+  .linea.actual { background: var(--actual); border-left-color: var(--actual-borde); }
+  .linea.con-error { background: var(--error-fondo); border-left-color: var(--error); }
+  .linea.con-error .flecha { color: var(--error); }
+  #controles { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .botones { display: flex; gap: 8px; align-items: center; }
+  .botones button {
+    font-size: 15px;
+    padding: 6px 14px;
+    border: 1px solid var(--borde);
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .botones button:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+  .botones button:disabled { opacity: 0.4; cursor: default; }
+  #contador { margin-left: auto; font-size: 14px; color: var(--tenue); }
+  #deslizador { width: 100%; accent-color: var(--acento); }
+  #descripcion {
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #f0f4ff;
+    border: 1px solid #d6e2ff;
+  }
+  #descripcion.error { background: var(--error-fondo); border-color: #f5c2c0; color: var(--error); font-weight: 600; }
+  .evento {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--acento);
+    color: #fff;
+    margin-right: 8px;
+  }
+  .contenido { padding: 10px 12px; }
+  .vacio { color: var(--tenue); font-style: italic; font-size: 14px; }
+  table.variables { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.variables td { padding: 4px 6px; border-bottom: 1px solid #eef0f2; vertical-align: middle; }
+  table.variables td.nombre { font-family: var(--mono); width: 1%; white-space: nowrap; padding-right: 14px; color: #24292f; }
+  .marco { border: 1px solid var(--borde); border-radius: 6px; margin-bottom: 10px; }
+  .marco:last-child { margin-bottom: 0; }
+  .marco .titulo {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    font-family: var(--mono);
+    font-size: 14px;
+    background: #f6f8fa;
+    border-bottom: 1px solid var(--borde);
+  }
+  .marco .titulo span { color: var(--tenue); font-size: 12px; font-family: inherit; }
+  .marco.activo { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento); }
+  .marco.activo .titulo { background: #e8f0fe; }
+  .marco .cuerpo { padding: 6px 8px; }
+  .retorno { font-size: 13px; padding: 6px 10px; border-top: 1px dashed var(--borde); background: #f3fbf4; }
+  .valor { font-family: var(--mono); font-size: 14px; }
+  .valor.int { color: var(--entero); }
+  .valor.str { color: var(--cadena); }
+  .valor.bool, .valor.none { color: var(--booleano); }
+  .valor.function { color: var(--tenue); }
+  .lista { display: inline-flex; border: 1px solid #b8c4d6; border-radius: 4px; background: #fbfcfe; vertical-align: middle; }
+  .lista .celda { display: flex; flex-direction: column; align-items: center; border-right: 1px solid #b8c4d6; min-width: 30px; }
+  .lista .celda:last-child { border-right: none; }
+  .lista .indice { font-size: 10px; color: var(--tenue); padding: 1px 4px 0; font-family: var(--mono); }
+  .lista .dato { padding: 2px 6px 3px; }
+  .lista-vacia { font-family: var(--mono); color: var(--tenue); }
+  #salida {
+    margin: 0;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 14px;
+    min-height: 60px;
+    max-height: 30vh;
+    overflow: auto;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    white-space: pre-wrap;
+  }
+  #bienvenida { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--tenue); }
+  .ayuda { font-size: 12px; color: var(--tenue); }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>VisualizadorPython</h1>
+  <span class="archivo" id="nombre-archivo"></span>
+  <label>Cargar traza JSON<input type="file" id="selector-archivo" accept=".json,application/json"></label>
+</header>
+<main id="principal">
+  <div id="bienvenida" class="panel">
+    <p>Carga un archivo de traza (.json) generado con <code>python -m trazador programa.py -o traza.json</code>.</p>
+  </div>
+</main>
+<template id="plantilla-visor">
+  <div class="columna">
+    <section class="panel">
+      <h2>Código</h2>
+      <div id="codigo"></div>
+    </section>
+    <section class="panel" id="controles">
+      <div id="descripcion"></div>
+      <input type="range" id="deslizador" min="0" value="0">
+      <div class="botones">
+        <button id="boton-inicio" title="Inicio (Inicio)">⏮ Inicio</button>
+        <button id="boton-atras" title="Atrás (←)">◀ Atrás</button>
+        <button id="boton-adelante" title="Adelante (→)">Adelante ▶</button>
+        <button id="boton-fin" title="Fin (Fin)">Fin ⏭</button>
+        <span id="contador"></span>
+      </div>
+      <div class="ayuda">Flecha amarilla: línea que se va a ejecutar. Flecha azul: línea ejecutada en el paso anterior. Use ← y → para moverse.</div>
+    </section>
+  </div>
+  <div class="columna">
+    <section class="panel">
+      <h2>Variables globales</h2>
+      <div class="contenido" id="globales"></div>
+    </section>
+    <section class="panel">
+      <h2>Pila de llamadas</h2>
+      <div class="contenido" id="pila"></div>
+    </section>
+    <section class="panel">
+      <h2>Salida</h2>
+      <pre id="salida"></pre>
+    </section>
+  </div>
+</template>
+<script id="traza-embebida" type="application/json">null</script>
+<script>
+"use strict";
+
+const estado = { traza: null, indice: 0 };
+
+function crearElemento(etiqueta, clase, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (clase) elemento.className = clase;
+  if (texto !== undefined) elemento.textContent = texto;
+  return elemento;
+}
+
+function textoDeValor(valor) {
+  switch (valor.type) {
+    case "bool": return valor.value ? "True" : "False";
+    case "none": return "None";
+    case "str": return "'" + valor.value + "'";
+    case "function": return "función " + valor.value;
+    case "list": return "[" + valor.value.map(textoDeValor).join(", ") + "]";
+    default: return String(valor.value);
+  }
+}
+
+function dibujarValor(valor) {
+  if (valor.type === "list") {
+    if (valor.value.length === 0) return crearElemento("span", "lista-vacia", "[ ]");
+    const lista = crearElemento("span", "lista");
+    valor.value.forEach((elemento, posicion) => {
+      const celda = crearElemento("span", "celda");
+      celda.appendChild(crearElemento("span", "indice", String(posicion)));
+      const dato = crearElemento("span", "dato");
+      dato.appendChild(dibujarValor(elemento));
+      celda.appendChild(dato);
+      lista.appendChild(celda);
+    });
+    return lista;
+  }
+  return crearElemento("span", "valor " + valor.type, textoDeValor(valor));
+}
+
+function dibujarVariables(variables) {
+  const nombres = Object.keys(variables);
+  if (nombres.length === 0) return crearElemento("div", "vacio", "(sin variables)");
+  const tabla = crearElemento("table", "variables");
+  nombres.forEach(nombre => {
+    const fila = crearElemento("tr");
+    fila.appendChild(crearElemento("td", "nombre", nombre));
+    const celda = crearElemento("td");
+    celda.appendChild(dibujarValor(variables[nombre]));
+    fila.appendChild(celda);
+    tabla.appendChild(fila);
+  });
+  return tabla;
+}
+
+function dibujarPila(pila) {
+  const contenedor = document.getElementById("pila");
+  contenedor.replaceChildren();
+  if (pila.length === 0) {
+    contenedor.appendChild(crearElemento("div", "vacio", "(solo el programa principal)"));
+    return;
+  }
+  pila.forEach((marco, posicion) => {
+    const caja = crearElemento("div", "marco" + (posicion === pila.length - 1 ? " activo" : ""));
+    const titulo = crearElemento("div", "titulo", marco.function);
+    titulo.appendChild(crearElemento("span", null, "línea " + marco.line));
+    caja.appendChild(titulo);
+    const cuerpo = crearElemento("div", "cuerpo");
+    cuerpo.appendChild(dibujarVariables(marco.locals));
+    caja.appendChild(cuerpo);
+    if (marco.returnValue) {
+      const retorno = crearElemento("div", "retorno", "valor de retorno: ");
+      retorno.appendChild(dibujarValor(marco.returnValue));
+      caja.appendChild(retorno);
+    }
+    contenedor.appendChild(caja);
+  });
+}
+
+function describirPaso(paso, esUltimo) {
+  const pila = paso.stack;
+  const marcoActual = pila.length > 0 ? pila[pila.length - 1] : null;
+  switch (paso.event) {
+    case "line": return "Se va a ejecutar la línea " + paso.line + ".";
+    case "print": return "La línea " + paso.line + " imprimió en la salida.";
+    case "call": return "Llamada a " + marcoActual.function + "(): se crea un nuevo marco en la pila.";
+    case "return":
+      if (marcoActual) return marcoActual.function + "() retorna " + textoDeValor(marcoActual.returnValue) + ".";
+      return esUltimo ? "Fin del programa." : "Retorno.";
+    case "error": return paso.error;
+    default: return "";
+  }
+}
+
+function dibujarCodigo() {
+  const codigo = document.getElementById("codigo");
+  codigo.replaceChildren();
+  estado.traza.source.replace(/\n$/, "").split("\n").forEach((texto, posicion) => {
+    const linea = crearElemento("div", "linea");
+    linea.dataset.numero = String(posicion + 1);
+    linea.appendChild(crearElemento("span", "flecha"));
+    linea.appendChild(crearElemento("span", "numero", String(posicion + 1)));
+    linea.appendChild(crearElemento("span", "texto", texto || " "));
+    codigo.appendChild(linea);
+  });
+}
+
+function marcarLineas(paso, pasoAnterior) {
+  document.querySelectorAll(".linea").forEach(linea => {
+    linea.classList.remove("actual", "anterior", "con-error");
+    linea.querySelector(".flecha").textContent = "";
+  });
+  if (pasoAnterior && pasoAnterior.line !== paso.line) {
+    const anterior = document.querySelector('.linea[data-numero="' + pasoAnterior.line + '"]');
+    if (anterior) {
+      anterior.classList.add("anterior");
+      anterior.querySelector(".flecha").textContent = "→";
+    }
+  }
+  const actual = document.querySelector('.linea[data-numero="' + paso.line + '"]');
+  if (actual) {
+    actual.classList.add(paso.event === "error" ? "con-error" : "actual");
+    actual.querySelector(".flecha").textContent = paso.event === "error" ? "✖" : "➜";
+    actual.scrollIntoView({ block: "nearest" });
+  }
+}
+
+function mostrarPaso(indice) {
+  const pasos = estado.traza.steps;
+  if (pasos.length === 0) return;
+  estado.indice = Math.max(0, Math.min(indice, pasos.length - 1));
+  const paso = pasos[estado.indice];
+  const pasoAnterior = estado.indice > 0 ? pasos[estado.indice - 1] : null;
+  const esUltimo = estado.indice === pasos.length - 1;
+
+  marcarLineas(paso, pasoAnterior);
+
+  const descripcion = document.getElementById("descripcion");
+  descripcion.replaceChildren(crearElemento("span", "evento", paso.event));
+  descripcion.appendChild(document.createTextNode(describirPaso(paso, esUltimo)));
+  descripcion.classList.toggle("error", paso.event === "error");
+
+  document.getElementById("globales").replaceChildren(dibujarVariables(paso.globals));
+  dibujarPila(paso.stack);
+  const salida = document.getElementById("salida");
+  salida.textContent = paso.output;
+  salida.scrollTop = salida.scrollHeight;
+
+  document.getElementById("deslizador").value = String(estado.indice);
+  document.getElementById("contador").textContent = "Paso " + paso.step + " de " + pasos.length;
+  document.getElementById("boton-inicio").disabled = estado.indice === 0;
+  document.getElementById("boton-atras").disabled = estado.indice === 0;
+  document.getElementById("boton-adelante").disabled = esUltimo;
+  document.getElementById("boton-fin").disabled = esUltimo;
+}
+
+function cargarTraza(traza) {
+  if (!traza || !Array.isArray(traza.steps) || typeof traza.source !== "string") {
+    alert("El archivo no es una traza válida de VisualizadorPython.");
+    return;
+  }
+  estado.traza = traza;
+  const principal = document.getElementById("principal");
+  principal.replaceChildren(document.getElementById("plantilla-visor").content.cloneNode(true));
+  document.getElementById("nombre-archivo").textContent = traza.file || "";
+  dibujarCodigo();
+
+  const deslizador = document.getElementById("deslizador");
+  deslizador.max = String(Math.max(0, traza.steps.length - 1));
+  deslizador.addEventListener("input", () => mostrarPaso(Number(deslizador.value)));
+  document.getElementById("boton-inicio").addEventListener("click", () => mostrarPaso(0));
+  document.getElementById("boton-atras").addEventListener("click", () => mostrarPaso(estado.indice - 1));
+  document.getElementById("boton-adelante").addEventListener("click", () => mostrarPaso(estado.indice + 1));
+  document.getElementById("boton-fin").addEventListener("click", () => mostrarPaso(traza.steps.length - 1));
+
+  if (traza.steps.length === 0) {
+    document.getElementById("descripcion").textContent = "El programa no tiene instrucciones.";
+    document.getElementById("globales").replaceChildren(dibujarVariables({}));
+    dibujarPila([]);
+    return;
+  }
+  mostrarPaso(0);
+}
+
+document.addEventListener("keydown", evento => {
+  if (!estado.traza || evento.target.tagName === "INPUT" && evento.target.type !== "range") return;
+  const acciones = {
+    ArrowRight: () => mostrarPaso(estado.indice + 1),
+    ArrowLeft: () => mostrarPaso(estado.indice - 1),
+    Home: () => mostrarPaso(0),
+    End: () => mostrarPaso(estado.traza.steps.length - 1),
+  };
+  if (acciones[evento.key]) {
+    evento.preventDefault();
+    acciones[evento.key]();
+  }
+});
+
+document.getElementById("selector-archivo").addEventListener("change", evento => {
+  const archivo = evento.target.files[0];
+  if (!archivo) return;
+  const lector = new FileReader();
+  lector.onload = () => {
+    try {
+      cargarTraza(JSON.parse(lector.result));
+    } catch (error) {
+      alert("No se pudo leer el JSON: " + error.message);
+    }
+  };
+  lector.readAsText(archivo, "utf-8");
+});
+
+const trazaEmbebida = JSON.parse(document.getElementById("traza-embebida").textContent);
+if (trazaEmbebida) cargarTraza(trazaEmbebida);
+</script>
+</body>
+</html>
