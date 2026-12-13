@@ -1,0 +1,1401 @@
+{
+ "source": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nresultado = factorial(4)\nprint(\"4! =\", resultado)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a factorial(4)"
+  },
+  {
+   "step": 4,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n <= 1» es falsa"
+  },
+  {
+   "step": 6,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a factorial(3)"
+  },
+  {
+   "step": 7,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 8,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n <= 1» es falsa"
+  },
+  {
+   "step": 9,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a factorial(2)"
+  },
+  {
+   "step": 10,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 11,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n <= 1» es falsa"
+  },
+  {
+   "step": 12,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a factorial(1)"
+  },
+  {
+   "step": 13,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 14,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n <= 1» es verdadera"
+  },
+  {
+   "step": 15,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "factorial(1) retorna 1"
+  },
+  {
+   "step": 16,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 2
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "factorial(2) retorna 2"
+  },
+  {
+   "step": 17,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 6
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "factorial(3) retorna 6"
+  },
+  {
+   "step": 18,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    }
+   },
+   "stack": [
+    {
+     "function": "factorial",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 24
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "factorial(4) retorna 24"
+  },
+  {
+   "step": 19,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    },
+    "resultado": {
+     "type": "int",
+     "value": 24
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 20,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    },
+    "resultado": {
+     "type": "int",
+     "value": 24
+    }
+   },
+   "stack": [],
+   "output": "4! = 24\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 21,
+   "line": 7,
+   "event": "return",
+   "globals": {
+    "factorial": {
+     "type": "function",
+     "value": "factorial(n)"
+    },
+    "resultado": {
+     "type": "int",
+     "value": 24
+    }
+   },
+   "stack": [],
+   "output": "4! = 24\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 21,
+  "lineCounts": {
+   "1": 1,
+   "2": 4,
+   "3": 1,
+   "4": 3,
+   "6": 1,
+   "7": 1
+  },
+  "callCounts": {
+   "factorial": 4
+  },
+  "maxStackDepth": 4
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 7,
+   "codeLines": 6,
+   "functions": 1,
+   "loops": 0,
+   "conditionals": 1,
+   "maxNesting": 2,
+   "moduleComplexity": 1
+  },
+  "functions": [
+   {
+    "name": "factorial",
+    "line": 1,
+    "endLine": 4,
+    "parameters": [
+     "n"
+    ],
+    "complexity": 2,
+    "recursion": "directa",
+    "calls": [
+     "factorial"
+    ]
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "factorial",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "n",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "if_stmt",
+        "line": 2,
+        "children": [
+         {
+          "token": "IF",
+          "text": "if",
+          "line": 2
+         },
+         {
+          "rule": "comparison",
+          "line": 2,
+          "children": [
+           {
+            "rule": "name",
+            "line": 2,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "n",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "comp_op",
+            "line": 2,
+            "children": [
+             {
+              "token": "LT_EQ",
+              "text": "<=",
+              "line": 2
+             }
+            ]
+           },
+           {
+            "rule": "atom",
+            "line": 2,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "1",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 2
+         },
+         {
+          "rule": "return_stmt",
+          "line": 3,
+          "children": [
+           {
+            "token": "RETURN",
+            "text": "return",
+            "line": 3
+           },
+           {
+            "rule": "atom",
+            "line": 3,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "1",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "testlist",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "block",
+           "stmt",
+           "simple_stmts",
+           "simple_stmt",
+           "flow_stmt",
+           "return_stmt"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "if_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 4,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 4
+         },
+         {
+          "rule": "expr",
+          "line": 4,
+          "children": [
+           {
+            "rule": "name",
+            "line": 4,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "n",
+              "line": 4
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "STAR",
+            "text": "*",
+            "line": 4
+           },
+           {
+            "rule": "atom_expr",
+            "line": 4,
+            "children": [
+             {
+              "rule": "name",
+              "line": 4,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "factorial",
+                "line": 4
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 4,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 4
+               },
+               {
+                "rule": "expr",
+                "line": 4,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 4,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "n",
+                    "line": 4
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "MINUS",
+                  "text": "-",
+                  "line": 4
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 4,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "1",
+                    "line": 4
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 4
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr"
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 6,
+    "children": [
+     {
+      "rule": "name",
+      "line": 6,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "resultado",
+        "line": 6
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 6
+     },
+     {
+      "rule": "atom_expr",
+      "line": 6,
+      "children": [
+       {
+        "rule": "name",
+        "line": 6,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "factorial",
+          "line": 6
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 6,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 6
+         },
+         {
+          "rule": "atom",
+          "line": 6,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "4",
+            "line": 6
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 7,
+    "children": [
+     {
+      "rule": "name",
+      "line": 7,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 7
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 7,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 7
+       },
+       {
+        "rule": "arglist",
+        "line": 7,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 7,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"4! =\"",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 7
+         },
+         {
+          "rule": "name",
+          "line": 7,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "resultado",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 7
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "02_factorial.py"
+}

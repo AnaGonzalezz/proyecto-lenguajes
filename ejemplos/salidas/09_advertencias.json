@@ -1,0 +1,10105 @@
+{
+ "source": "def es_par(n):\n    if n == 0:\n        return True\n    return es_impar(n - 1)\n\ndef es_impar(n):\n    if n == 0:\n        return False\n    return es_par(n - 1)\n\ndef sin_usar(x):\n    return x * 2\n    print(\"esto nunca se ejecuta\")\n\ntotal = 0\ncontador = 0\nfor i in range(1, 7):\n    if es_par(i):\n        total += i\n    elif i > 10:\n        print(totl)\nprint(\"Suma de los pares:\", total)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 15,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 16,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 7,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 6: i = 1"
+  },
+  {
+   "step": 8,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(1)"
+  },
+  {
+   "step": 9,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 10,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 11,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(0)"
+  },
+  {
+   "step": 12,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 13,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 8,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es verdadera"
+  },
+  {
+   "step": 14,
+   "line": 8,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 8,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(0) retorna False"
+  },
+  {
+   "step": 15,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(1) retorna False"
+  },
+  {
+   "step": 16,
+   "line": 20,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «es_par(i)» es falsa"
+  },
+  {
+   "step": 17,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «i > 10» es falsa"
+  },
+  {
+   "step": 18,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 6: i = 2"
+  },
+  {
+   "step": 19,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(2)"
+  },
+  {
+   "step": 20,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 21,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 22,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(1)"
+  },
+  {
+   "step": 23,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 24,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 25,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(0)"
+  },
+  {
+   "step": 26,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es verdadera"
+  },
+  {
+   "step": 28,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(0) retorna True"
+  },
+  {
+   "step": 29,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(1) retorna True"
+  },
+  {
+   "step": 30,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(2) retorna True"
+  },
+  {
+   "step": 31,
+   "line": 19,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 0
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «es_par(i)» es verdadera"
+  },
+  {
+   "step": 32,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 33,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 3 de 6: i = 3"
+  },
+  {
+   "step": 34,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(3)"
+  },
+  {
+   "step": 35,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 36,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 37,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(2)"
+  },
+  {
+   "step": 38,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 39,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 40,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(1)"
+  },
+  {
+   "step": 41,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 42,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 43,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(0)"
+  },
+  {
+   "step": 44,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 45,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 8,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es verdadera"
+  },
+  {
+   "step": 46,
+   "line": 8,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 8,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(0) retorna False"
+  },
+  {
+   "step": 47,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(1) retorna False"
+  },
+  {
+   "step": 48,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(2) retorna False"
+  },
+  {
+   "step": 49,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(3) retorna False"
+  },
+  {
+   "step": 50,
+   "line": 20,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «es_par(i)» es falsa"
+  },
+  {
+   "step": 51,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «i > 10» es falsa"
+  },
+  {
+   "step": 52,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 4 de 6: i = 4"
+  },
+  {
+   "step": 53,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(4)"
+  },
+  {
+   "step": 54,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 55,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 56,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(3)"
+  },
+  {
+   "step": 57,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 58,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 59,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(2)"
+  },
+  {
+   "step": 60,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 61,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 62,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(1)"
+  },
+  {
+   "step": 63,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 64,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 65,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(0)"
+  },
+  {
+   "step": 66,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 67,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es verdadera"
+  },
+  {
+   "step": 68,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(0) retorna True"
+  },
+  {
+   "step": 69,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(1) retorna True"
+  },
+  {
+   "step": 70,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(2) retorna True"
+  },
+  {
+   "step": 71,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(3) retorna True"
+  },
+  {
+   "step": 72,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(4) retorna True"
+  },
+  {
+   "step": 73,
+   "line": 19,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 2
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «es_par(i)» es verdadera"
+  },
+  {
+   "step": 74,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 75,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 5 de 6: i = 5"
+  },
+  {
+   "step": 76,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(5)"
+  },
+  {
+   "step": 77,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 78,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 79,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(4)"
+  },
+  {
+   "step": 80,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 81,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 82,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(3)"
+  },
+  {
+   "step": 83,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 84,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 85,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(2)"
+  },
+  {
+   "step": 86,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 87,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 88,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(1)"
+  },
+  {
+   "step": 89,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 90,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 91,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(0)"
+  },
+  {
+   "step": 92,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 93,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 8,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es verdadera"
+  },
+  {
+   "step": 94,
+   "line": 8,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 8,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(0) retorna False"
+  },
+  {
+   "step": 95,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(1) retorna False"
+  },
+  {
+   "step": 96,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(2) retorna False"
+  },
+  {
+   "step": 97,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(3) retorna False"
+  },
+  {
+   "step": 98,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(4) retorna False"
+  },
+  {
+   "step": 99,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": false
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(5) retorna False"
+  },
+  {
+   "step": 100,
+   "line": 20,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «es_par(i)» es falsa"
+  },
+  {
+   "step": 101,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «i > 10» es falsa"
+  },
+  {
+   "step": 102,
+   "line": 18,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 6 de 6: i = 6"
+  },
+  {
+   "step": 103,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(6)"
+  },
+  {
+   "step": 104,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 105,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 106,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(5)"
+  },
+  {
+   "step": 107,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 108,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 109,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(4)"
+  },
+  {
+   "step": 110,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 111,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 112,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(3)"
+  },
+  {
+   "step": 113,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 114,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 115,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(2)"
+  },
+  {
+   "step": 116,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 117,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 118,
+   "line": 6,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 6,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_impar(1)"
+  },
+  {
+   "step": 119,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 7,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 120,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es falsa"
+  },
+  {
+   "step": 121,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a es_par(0)"
+  },
+  {
+   "step": 122,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 123,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n == 0» es verdadera"
+  },
+  {
+   "step": 124,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(0) retorna True"
+  },
+  {
+   "step": 125,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(1) retorna True"
+  },
+  {
+   "step": 126,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(2) retorna True"
+  },
+  {
+   "step": 127,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(3) retorna True"
+  },
+  {
+   "step": 128,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(4) retorna True"
+  },
+  {
+   "step": 129,
+   "line": 9,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "es_impar",
+     "line": 9,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_impar(5) retorna True"
+  },
+  {
+   "step": 130,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [
+    {
+     "function": "es_par",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 6
+      }
+     },
+     "returnValue": {
+      "type": "bool",
+      "value": true
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "es_par(6) retorna True"
+  },
+  {
+   "step": 131,
+   "line": 19,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 6
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "La condición «es_par(i)» es verdadera"
+  },
+  {
+   "step": 132,
+   "line": 17,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 12
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 133,
+   "line": 22,
+   "event": "line",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 12
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 6 iteración(es)"
+  },
+  {
+   "step": 134,
+   "line": 22,
+   "event": "print",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 12
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "Suma de los pares: 12\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 135,
+   "line": 22,
+   "event": "return",
+   "globals": {
+    "es_par": {
+     "type": "function",
+     "value": "es_par(n)"
+    },
+    "es_impar": {
+     "type": "function",
+     "value": "es_impar(n)"
+    },
+    "sin_usar": {
+     "type": "function",
+     "value": "sin_usar(x)"
+    },
+    "total": {
+     "type": "int",
+     "value": 12
+    },
+    "contador": {
+     "type": "int",
+     "value": 0
+    },
+    "i": {
+     "type": "int",
+     "value": 6
+    }
+   },
+   "stack": [],
+   "output": "Suma de los pares: 12\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 135,
+  "lineCounts": {
+   "1": 1,
+   "2": 15,
+   "3": 3,
+   "4": 12,
+   "6": 1,
+   "7": 12,
+   "8": 3,
+   "9": 9,
+   "11": 1,
+   "15": 1,
+   "16": 1,
+   "17": 7,
+   "18": 6,
+   "19": 3,
+   "20": 3,
+   "22": 1
+  },
+  "callCounts": {
+   "es_par": 15,
+   "es_impar": 12
+  },
+  "maxStackDepth": 7
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [
+   {
+    "line": 11,
+    "kind": "funcion-sin-uso",
+    "message": "la función 'sin_usar' se define pero nunca se llama"
+   },
+   {
+    "line": 13,
+    "kind": "codigo-inalcanzable",
+    "message": "esta línea nunca se ejecuta porque está después de un 'return'"
+   },
+   {
+    "line": 16,
+    "kind": "variable-sin-uso",
+    "message": "la variable 'contador' se asigna pero nunca se usa"
+   },
+   {
+    "line": 21,
+    "kind": "nombre-sin-definir",
+    "message": "el nombre 'totl' se usa pero nunca se le asigna un valor; ¿quiso decir 'total'?"
+   }
+  ],
+  "metrics": {
+   "totalLines": 22,
+   "codeLines": 19,
+   "functions": 3,
+   "loops": 1,
+   "conditionals": 4,
+   "maxNesting": 2,
+   "moduleComplexity": 4
+  },
+  "functions": [
+   {
+    "name": "es_par",
+    "line": 1,
+    "endLine": 4,
+    "parameters": [
+     "n"
+    ],
+    "complexity": 2,
+    "recursion": "indirecta",
+    "calls": [
+     "es_impar"
+    ]
+   },
+   {
+    "name": "es_impar",
+    "line": 6,
+    "endLine": 9,
+    "parameters": [
+     "n"
+    ],
+    "complexity": 2,
+    "recursion": "indirecta",
+    "calls": [
+     "es_par"
+    ]
+   },
+   {
+    "name": "sin_usar",
+    "line": 11,
+    "endLine": 13,
+    "parameters": [
+     "x"
+    ],
+    "complexity": 1,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "es_par",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "n",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "if_stmt",
+        "line": 2,
+        "children": [
+         {
+          "token": "IF",
+          "text": "if",
+          "line": 2
+         },
+         {
+          "rule": "comparison",
+          "line": 2,
+          "children": [
+           {
+            "rule": "name",
+            "line": 2,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "n",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "comp_op",
+            "line": 2,
+            "children": [
+             {
+              "token": "EQUALS",
+              "text": "==",
+              "line": 2
+             }
+            ]
+           },
+           {
+            "rule": "atom",
+            "line": 2,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "0",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 2
+         },
+         {
+          "rule": "return_stmt",
+          "line": 3,
+          "children": [
+           {
+            "token": "RETURN",
+            "text": "return",
+            "line": 3
+           },
+           {
+            "rule": "atom",
+            "line": 3,
+            "children": [
+             {
+              "token": "TRUE",
+              "text": "True",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "testlist",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "block",
+           "stmt",
+           "simple_stmts",
+           "simple_stmt",
+           "flow_stmt",
+           "return_stmt"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "if_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 4,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 4
+         },
+         {
+          "rule": "atom_expr",
+          "line": 4,
+          "children": [
+           {
+            "rule": "name",
+            "line": 4,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "es_impar",
+              "line": 4
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 4,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 4
+             },
+             {
+              "rule": "expr",
+              "line": 4,
+              "children": [
+               {
+                "rule": "name",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "n",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "MINUS",
+                "text": "-",
+                "line": 4
+               },
+               {
+                "rule": "atom",
+                "line": 4,
+                "children": [
+                 {
+                  "token": "NUMBER",
+                  "text": "1",
+                  "line": 4
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 4
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "funcdef",
+    "line": 6,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 6
+     },
+     {
+      "rule": "name",
+      "line": 6,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "es_impar",
+        "line": 6
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 6,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 6
+       },
+       {
+        "rule": "name",
+        "line": 6,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "n",
+          "line": 6
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 6
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 6
+     },
+     {
+      "rule": "block",
+      "line": 6,
+      "children": [
+       {
+        "rule": "if_stmt",
+        "line": 7,
+        "children": [
+         {
+          "token": "IF",
+          "text": "if",
+          "line": 7
+         },
+         {
+          "rule": "comparison",
+          "line": 7,
+          "children": [
+           {
+            "rule": "name",
+            "line": 7,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "n",
+              "line": 7
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "comp_op",
+            "line": 7,
+            "children": [
+             {
+              "token": "EQUALS",
+              "text": "==",
+              "line": 7
+             }
+            ]
+           },
+           {
+            "rule": "atom",
+            "line": 7,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "0",
+              "line": 7
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 7
+         },
+         {
+          "rule": "return_stmt",
+          "line": 8,
+          "children": [
+           {
+            "token": "RETURN",
+            "text": "return",
+            "line": 8
+           },
+           {
+            "rule": "atom",
+            "line": 8,
+            "children": [
+             {
+              "token": "FALSE",
+              "text": "False",
+              "line": 8
+             }
+            ],
+            "chain": [
+             "testlist",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "block",
+           "stmt",
+           "simple_stmts",
+           "simple_stmt",
+           "flow_stmt",
+           "return_stmt"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "if_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 9,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 9
+         },
+         {
+          "rule": "atom_expr",
+          "line": 9,
+          "children": [
+           {
+            "rule": "name",
+            "line": 9,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "es_par",
+              "line": 9
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 9,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 9
+             },
+             {
+              "rule": "expr",
+              "line": 9,
+              "children": [
+               {
+                "rule": "name",
+                "line": 9,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "n",
+                  "line": 9
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "MINUS",
+                "text": "-",
+                "line": 9
+               },
+               {
+                "rule": "atom",
+                "line": 9,
+                "children": [
+                 {
+                  "token": "NUMBER",
+                  "text": "1",
+                  "line": 9
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 9
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "funcdef",
+    "line": 11,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 11
+     },
+     {
+      "rule": "name",
+      "line": 11,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "sin_usar",
+        "line": 11
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 11,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 11
+       },
+       {
+        "rule": "name",
+        "line": 11,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "x",
+          "line": 11
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 11
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 11
+     },
+     {
+      "rule": "block",
+      "line": 11,
+      "children": [
+       {
+        "rule": "return_stmt",
+        "line": 12,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 12
+         },
+         {
+          "rule": "expr",
+          "line": 12,
+          "children": [
+           {
+            "rule": "name",
+            "line": 12,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "x",
+              "line": 12
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "STAR",
+            "text": "*",
+            "line": 12
+           },
+           {
+            "rule": "atom",
+            "line": 12,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "2",
+              "line": 12
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       },
+       {
+        "rule": "atom_expr",
+        "line": 13,
+        "children": [
+         {
+          "rule": "name",
+          "line": 13,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "print",
+            "line": 13
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 13,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 13
+           },
+           {
+            "rule": "atom",
+            "line": 13,
+            "children": [
+             {
+              "token": "STRING",
+              "text": "\"esto nunca se ejecuta\"",
+              "line": 13
+             }
+            ],
+            "chain": [
+             "arglist",
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 13
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt",
+         "testlist_star_expr",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 15,
+    "children": [
+     {
+      "rule": "name",
+      "line": 15,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "total",
+        "line": 15
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 15
+     },
+     {
+      "rule": "atom",
+      "line": 15,
+      "children": [
+       {
+        "token": "NUMBER",
+        "text": "0",
+        "line": 15
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 16,
+    "children": [
+     {
+      "rule": "name",
+      "line": 16,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "contador",
+        "line": 16
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 16
+     },
+     {
+      "rule": "atom",
+      "line": 16,
+      "children": [
+       {
+        "token": "NUMBER",
+        "text": "0",
+        "line": 16
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 17,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 17
+     },
+     {
+      "rule": "name",
+      "line": 17,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "i",
+        "line": 17
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 17
+     },
+     {
+      "rule": "atom_expr",
+      "line": 17,
+      "children": [
+       {
+        "rule": "name",
+        "line": 17,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "range",
+          "line": 17
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 17,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 17
+         },
+         {
+          "rule": "arglist",
+          "line": 17,
+          "children": [
+           {
+            "rule": "atom",
+            "line": 17,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "1",
+              "line": 17
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 17
+           },
+           {
+            "rule": "atom",
+            "line": 17,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "7",
+              "line": 17
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 17
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 17
+     },
+     {
+      "rule": "if_stmt",
+      "line": 18,
+      "children": [
+       {
+        "token": "IF",
+        "text": "if",
+        "line": 18
+       },
+       {
+        "rule": "atom_expr",
+        "line": 18,
+        "children": [
+         {
+          "rule": "name",
+          "line": 18,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "es_par",
+            "line": 18
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 18,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 18
+           },
+           {
+            "rule": "name",
+            "line": 18,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "i",
+              "line": 18
+             }
+            ],
+            "chain": [
+             "arglist",
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 18
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       },
+       {
+        "token": "COLON",
+        "text": ":",
+        "line": 18
+       },
+       {
+        "rule": "expr_stmt",
+        "line": 19,
+        "children": [
+         {
+          "rule": "name",
+          "line": 19,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "total",
+            "line": 19
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "augassign",
+          "line": 19,
+          "children": [
+           {
+            "token": "ADD_ASSIGN",
+            "text": "+=",
+            "line": 19
+           }
+          ]
+         },
+         {
+          "rule": "name",
+          "line": 19,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "i",
+            "line": 19
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "block",
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "token": "ELIF",
+        "text": "elif",
+        "line": 20
+       },
+       {
+        "rule": "comparison",
+        "line": 20,
+        "children": [
+         {
+          "rule": "name",
+          "line": 20,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "i",
+            "line": 20
+           }
+          ],
+          "chain": [
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "comp_op",
+          "line": 20,
+          "children": [
+           {
+            "token": "GREATER_THAN",
+            "text": ">",
+            "line": 20
+           }
+          ]
+         },
+         {
+          "rule": "atom",
+          "line": 20,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "10",
+            "line": 20
+           }
+          ],
+          "chain": [
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ],
+        "chain": [
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison"
+        ]
+       },
+       {
+        "token": "COLON",
+        "text": ":",
+        "line": 20
+       },
+       {
+        "rule": "atom_expr",
+        "line": 21,
+        "children": [
+         {
+          "rule": "name",
+          "line": 21,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "print",
+            "line": 21
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 21,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 21
+           },
+           {
+            "rule": "name",
+            "line": 21,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "totl",
+              "line": 21
+             }
+            ],
+            "chain": [
+             "arglist",
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 21
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "block",
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt",
+         "testlist_star_expr",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "compound_stmt",
+       "if_stmt"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 22,
+    "children": [
+     {
+      "rule": "name",
+      "line": 22,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 22
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 22,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 22
+       },
+       {
+        "rule": "arglist",
+        "line": 22,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 22,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Suma de los pares:\"",
+            "line": 22
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 22
+         },
+         {
+          "rule": "name",
+          "line": 22,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "total",
+            "line": 22
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 22
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "09_advertencias.py"
+}

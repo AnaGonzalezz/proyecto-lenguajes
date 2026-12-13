@@ -8,7 +8,8 @@
    "globals": {},
    "stack": [],
    "output": "",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 2,
@@ -22,7 +23,8 @@
    },
    "stack": [],
    "output": "",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 3,
@@ -40,7 +42,8 @@
    },
    "stack": [],
    "output": "",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 4,
@@ -58,7 +61,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 5,
@@ -76,7 +80,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 6,
@@ -94,7 +99,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": "La condición «b != 0» es verdadera; se ejecuta el cuerpo del ciclo"
   },
   {
    "step": 7,
@@ -116,7 +122,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 8,
@@ -138,7 +145,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 9,
@@ -160,7 +168,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 10,
@@ -182,7 +191,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": "La condición «b != 0» es verdadera; se ejecuta el cuerpo del ciclo"
   },
   {
    "step": 11,
@@ -204,7 +214,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 12,
@@ -226,7 +237,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 13,
@@ -248,7 +260,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 14,
@@ -270,7 +283,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": "La condición «b != 0» es verdadera; se ejecuta el cuerpo del ciclo"
   },
   {
    "step": 15,
@@ -292,7 +306,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 16,
@@ -314,7 +329,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 17,
@@ -336,7 +352,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 18,
@@ -358,7 +375,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\n",
-   "error": null
+   "error": null,
+   "detail": "La condición «b != 0» es falsa; el ciclo while termina"
   },
   {
    "step": 19,
@@ -380,7 +398,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 20,
@@ -402,7 +421,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 21,
@@ -424,7 +444,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
-   "error": null
+   "error": null,
+   "detail": "La condición «a == 1» es falsa"
   },
   {
    "step": 22,
@@ -446,7 +467,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\nMCD = 6\n",
-   "error": null
+   "error": null,
+   "detail": "La condición «a % 2 == 0» es verdadera"
   },
   {
    "step": 23,
@@ -468,7 +490,8 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\nMCD = 6\nComparten un divisor par\n",
-   "error": null
+   "error": null,
+   "detail": null
   },
   {
    "step": 24,
@@ -490,8 +513,1151 @@
    },
    "stack": [],
    "output": "Calculando el MCD de 48 y 18\nMCD = 6\nComparten un divisor par\n",
-   "error": null
+   "error": null,
+   "detail": "Fin del programa"
   }
  ],
+ "profile": {
+  "totalSteps": 24,
+  "lineCounts": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 4,
+   "5": 3,
+   "6": 3,
+   "7": 3,
+   "8": 1,
+   "9": 1,
+   "11": 1,
+   "12": 1
+  },
+  "callCounts": {},
+  "maxStackDepth": 0
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 14,
+   "codeLines": 14,
+   "functions": 0,
+   "loops": 1,
+   "conditionals": 2,
+   "maxNesting": 1,
+   "moduleComplexity": 4
+  },
+  "functions": []
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "expr_stmt",
+    "line": 1,
+    "children": [
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "a",
+        "line": 1
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 1
+     },
+     {
+      "rule": "atom",
+      "line": 1,
+      "children": [
+       {
+        "token": "NUMBER",
+        "text": "48",
+        "line": 1
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 2,
+    "children": [
+     {
+      "rule": "name",
+      "line": 2,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "b",
+        "line": 2
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 2
+     },
+     {
+      "rule": "atom",
+      "line": 2,
+      "children": [
+       {
+        "token": "NUMBER",
+        "text": "18",
+        "line": 2
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 3,
+    "children": [
+     {
+      "rule": "name",
+      "line": 3,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 3
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 3,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 3
+       },
+       {
+        "rule": "arglist",
+        "line": 3,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 3,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Calculando el MCD de\"",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "a",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 3
+         },
+         {
+          "rule": "atom",
+          "line": 3,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"y\"",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "b",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 3
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "while_stmt",
+    "line": 4,
+    "children": [
+     {
+      "token": "WHILE",
+      "text": "while",
+      "line": 4
+     },
+     {
+      "rule": "comparison",
+      "line": 4,
+      "children": [
+       {
+        "rule": "name",
+        "line": 4,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "b",
+          "line": 4
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr",
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "comp_op",
+        "line": 4,
+        "children": [
+         {
+          "token": "NOT_EQ_2",
+          "text": "!=",
+          "line": 4
+         }
+        ]
+       },
+       {
+        "rule": "atom",
+        "line": 4,
+        "children": [
+         {
+          "token": "NUMBER",
+          "text": "0",
+          "line": 4
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr",
+         "atom"
+        ]
+       }
+      ],
+      "chain": [
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 4
+     },
+     {
+      "rule": "block",
+      "line": 4,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 5,
+        "children": [
+         {
+          "rule": "name",
+          "line": 5,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "resto",
+            "line": 5
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 5
+         },
+         {
+          "rule": "expr",
+          "line": 5,
+          "children": [
+           {
+            "rule": "name",
+            "line": 5,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "a",
+              "line": 5
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "MOD",
+            "text": "%",
+            "line": 5
+           },
+           {
+            "rule": "name",
+            "line": 5,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "b",
+              "line": 5
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "expr_stmt",
+        "line": 6,
+        "children": [
+         {
+          "rule": "name",
+          "line": 6,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "a",
+            "line": 6
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 6
+         },
+         {
+          "rule": "name",
+          "line": 6,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "b",
+            "line": 6
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "expr_stmt",
+        "line": 7,
+        "children": [
+         {
+          "rule": "name",
+          "line": 7,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "b",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 7
+         },
+         {
+          "rule": "name",
+          "line": 7,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "resto",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "while_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 8,
+    "children": [
+     {
+      "rule": "name",
+      "line": 8,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 8
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 8,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 8
+       },
+       {
+        "rule": "arglist",
+        "line": 8,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 8,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"MCD =\"",
+            "line": 8
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 8
+         },
+         {
+          "rule": "name",
+          "line": 8,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "a",
+            "line": 8
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 8
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "if_stmt",
+    "line": 9,
+    "children": [
+     {
+      "token": "IF",
+      "text": "if",
+      "line": 9
+     },
+     {
+      "rule": "comparison",
+      "line": 9,
+      "children": [
+       {
+        "rule": "name",
+        "line": 9,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "a",
+          "line": 9
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr",
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "comp_op",
+        "line": 9,
+        "children": [
+         {
+          "token": "EQUALS",
+          "text": "==",
+          "line": 9
+         }
+        ]
+       },
+       {
+        "rule": "atom",
+        "line": 9,
+        "children": [
+         {
+          "token": "NUMBER",
+          "text": "1",
+          "line": 9
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr",
+         "atom"
+        ]
+       }
+      ],
+      "chain": [
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 9
+     },
+     {
+      "rule": "atom_expr",
+      "line": 10,
+      "children": [
+       {
+        "rule": "name",
+        "line": 10,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "print",
+          "line": 10
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 10,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 10
+         },
+         {
+          "rule": "atom",
+          "line": 10,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Son primos relativos\"",
+            "line": 10
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 10
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "ELIF",
+      "text": "elif",
+      "line": 11
+     },
+     {
+      "rule": "comparison",
+      "line": 11,
+      "children": [
+       {
+        "rule": "expr",
+        "line": 11,
+        "children": [
+         {
+          "rule": "name",
+          "line": 11,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "a",
+            "line": 11
+           }
+          ],
+          "chain": [
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "MOD",
+          "text": "%",
+          "line": 11
+         },
+         {
+          "rule": "atom",
+          "line": 11,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "2",
+            "line": 11
+           }
+          ],
+          "chain": [
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "rule": "comp_op",
+        "line": 11,
+        "children": [
+         {
+          "token": "EQUALS",
+          "text": "==",
+          "line": 11
+         }
+        ]
+       },
+       {
+        "rule": "atom",
+        "line": 11,
+        "children": [
+         {
+          "token": "NUMBER",
+          "text": "0",
+          "line": 11
+         }
+        ],
+        "chain": [
+         "expr",
+         "atom_expr",
+         "atom"
+        ]
+       }
+      ],
+      "chain": [
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 11
+     },
+     {
+      "rule": "atom_expr",
+      "line": 12,
+      "children": [
+       {
+        "rule": "name",
+        "line": 12,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "print",
+          "line": 12
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 12,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 12
+         },
+         {
+          "rule": "atom",
+          "line": 12,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Comparten un divisor par\"",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 12
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "ELSE",
+      "text": "else",
+      "line": 13
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 13
+     },
+     {
+      "rule": "atom_expr",
+      "line": 14,
+      "children": [
+       {
+        "rule": "name",
+        "line": 14,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "print",
+          "line": 14
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 14,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 14
+         },
+         {
+          "rule": "atom",
+          "line": 14,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Comparten un divisor impar\"",
+            "line": 14
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 14
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "if_stmt"
+    ]
+   }
+  ]
+ },
  "file": "01_euclides.py"
 }

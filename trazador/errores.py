@@ -1,10 +1,11 @@
 class TracerError(Exception):
     kind = "Error"
 
-    def __init__(self, message, line):
+    def __init__(self, message, line, column=None):
         super().__init__(message)
         self.message = message
         self.line = line
+        self.column = column
 
     def describe(self):
         return f"{self.kind} en la línea {self.line}: {self.message}"

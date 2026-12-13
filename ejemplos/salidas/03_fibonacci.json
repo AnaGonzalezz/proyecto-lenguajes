@@ -1,0 +1,8193 @@
+{
+ "source": "def fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n\nfor i in range(6):\n    print(\"fib(\" + str(i) + \") =\", fibonacci(i))\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 6: i = 0"
+  },
+  {
+   "step": 4,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 5,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 7,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 8,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 9,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 10,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": "Iteración 2 de 6: i = 1"
+  },
+  {
+   "step": 11,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 12,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 13,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 14,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 15,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 16,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 17,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "Iteración 3 de 6: i = 2"
+  },
+  {
+   "step": 18,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 19,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 20,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 21,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 22,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 23,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 24,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 25,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 26,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 28,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 29,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 30,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 31,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 32,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "Iteración 4 de 6: i = 3"
+  },
+  {
+   "step": 33,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(3)"
+  },
+  {
+   "step": 34,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 35,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 36,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 37,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 38,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 39,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 40,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 41,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 42,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 43,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 44,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 45,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 46,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 47,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 48,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 49,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 50,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 51,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 52,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 2
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\n",
+   "error": null,
+   "detail": "fibonacci(3) retorna 2"
+  },
+  {
+   "step": 53,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 54,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 55,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Iteración 5 de 6: i = 4"
+  },
+  {
+   "step": 56,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(4)"
+  },
+  {
+   "step": 57,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 58,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 59,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(3)"
+  },
+  {
+   "step": 60,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 61,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 62,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 63,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 64,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 65,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 66,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 67,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 68,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 69,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 70,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 71,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 72,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 73,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 74,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 75,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 76,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 77,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 78,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 2
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(3) retorna 2"
+  },
+  {
+   "step": 79,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 80,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 81,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 82,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 83,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 84,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 85,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 86,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 87,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 88,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 89,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 90,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 91,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 3
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\n",
+   "error": null,
+   "detail": "fibonacci(4) retorna 3"
+  },
+  {
+   "step": 92,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 93,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 94,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Iteración 6 de 6: i = 5"
+  },
+  {
+   "step": 95,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(5)"
+  },
+  {
+   "step": 96,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 97,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 98,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(4)"
+  },
+  {
+   "step": 99,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 100,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 101,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(3)"
+  },
+  {
+   "step": 102,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 103,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 104,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 105,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 106,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 107,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 108,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 109,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 110,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 111,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 112,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 113,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 114,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 115,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 116,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 117,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 118,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 119,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 120,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 2
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(3) retorna 2"
+  },
+  {
+   "step": 121,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 122,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 123,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 124,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 125,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 126,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 127,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 128,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 129,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 130,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 131,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 132,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 133,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 3
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(4) retorna 3"
+  },
+  {
+   "step": 134,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(3)"
+  },
+  {
+   "step": 135,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 136,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 137,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(2)"
+  },
+  {
+   "step": 138,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 139,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es falsa"
+  },
+  {
+   "step": 140,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 141,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 142,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 143,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 144,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(0)"
+  },
+  {
+   "step": 145,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 146,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 147,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 0
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(0) retorna 0"
+  },
+  {
+   "step": 148,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(2) retorna 1"
+  },
+  {
+   "step": 149,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 1,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "Llamada a fibonacci(1)"
+  },
+  {
+   "step": 150,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 2,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 151,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "La condición «n < 2» es verdadera"
+  },
+  {
+   "step": 152,
+   "line": 3,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 3,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 1
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 1
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(1) retorna 1"
+  },
+  {
+   "step": 153,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    },
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 2
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(3) retorna 2"
+  },
+  {
+   "step": 154,
+   "line": 4,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [
+    {
+     "function": "fibonacci",
+     "line": 4,
+     "locals": {
+      "n": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 5
+     }
+    }
+   ],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\n",
+   "error": null,
+   "detail": "fibonacci(5) retorna 5"
+  },
+  {
+   "step": 155,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\nfib(5) = 5\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 156,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\nfib(5) = 5\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 157,
+   "line": 6,
+   "event": "return",
+   "globals": {
+    "fibonacci": {
+     "type": "function",
+     "value": "fibonacci(n)"
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "fib(0) = 0\nfib(1) = 1\nfib(2) = 1\nfib(3) = 2\nfib(4) = 3\nfib(5) = 5\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 6 iteración(es). Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 157,
+  "lineCounts": {
+   "1": 1,
+   "2": 34,
+   "3": 20,
+   "4": 14,
+   "6": 7,
+   "7": 6
+  },
+  "callCounts": {
+   "fibonacci": 34
+  },
+  "maxStackDepth": 5
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 7,
+   "codeLines": 6,
+   "functions": 1,
+   "loops": 1,
+   "conditionals": 1,
+   "maxNesting": 2,
+   "moduleComplexity": 2
+  },
+  "functions": [
+   {
+    "name": "fibonacci",
+    "line": 1,
+    "endLine": 4,
+    "parameters": [
+     "n"
+    ],
+    "complexity": 2,
+    "recursion": "directa",
+    "calls": [
+     "fibonacci"
+    ]
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "fibonacci",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "n",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "if_stmt",
+        "line": 2,
+        "children": [
+         {
+          "token": "IF",
+          "text": "if",
+          "line": 2
+         },
+         {
+          "rule": "comparison",
+          "line": 2,
+          "children": [
+           {
+            "rule": "name",
+            "line": 2,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "n",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "comp_op",
+            "line": 2,
+            "children": [
+             {
+              "token": "LESS_THAN",
+              "text": "<",
+              "line": 2
+             }
+            ]
+           },
+           {
+            "rule": "atom",
+            "line": 2,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "2",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 2
+         },
+         {
+          "rule": "return_stmt",
+          "line": 3,
+          "children": [
+           {
+            "token": "RETURN",
+            "text": "return",
+            "line": 3
+           },
+           {
+            "rule": "name",
+            "line": 3,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "n",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "testlist",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           }
+          ],
+          "chain": [
+           "block",
+           "stmt",
+           "simple_stmts",
+           "simple_stmt",
+           "flow_stmt",
+           "return_stmt"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "if_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 4,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 4
+         },
+         {
+          "rule": "expr",
+          "line": 4,
+          "children": [
+           {
+            "rule": "atom_expr",
+            "line": 4,
+            "children": [
+             {
+              "rule": "name",
+              "line": 4,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "fibonacci",
+                "line": 4
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 4,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 4
+               },
+               {
+                "rule": "expr",
+                "line": 4,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 4,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "n",
+                    "line": 4
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "MINUS",
+                  "text": "-",
+                  "line": 4
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 4,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "1",
+                    "line": 4
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 4
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr"
+            ]
+           },
+           {
+            "token": "ADD",
+            "text": "+",
+            "line": 4
+           },
+           {
+            "rule": "atom_expr",
+            "line": 4,
+            "children": [
+             {
+              "rule": "name",
+              "line": 4,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "fibonacci",
+                "line": 4
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 4,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 4
+               },
+               {
+                "rule": "expr",
+                "line": 4,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 4,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "n",
+                    "line": 4
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "MINUS",
+                  "text": "-",
+                  "line": 4
+                 },
+                 {
+                  "rule": "atom",
+                  "line": 4,
+                  "children": [
+                   {
+                    "token": "NUMBER",
+                    "text": "2",
+                    "line": 4
+                   }
+                  ],
+                  "chain": [
+                   "expr",
+                   "atom_expr",
+                   "atom"
+                  ]
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 4
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr"
+            ]
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 6,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 6
+     },
+     {
+      "rule": "name",
+      "line": 6,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "i",
+        "line": 6
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 6
+     },
+     {
+      "rule": "atom_expr",
+      "line": 6,
+      "children": [
+       {
+        "rule": "name",
+        "line": 6,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "range",
+          "line": 6
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 6,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 6
+         },
+         {
+          "rule": "atom",
+          "line": 6,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "6",
+            "line": 6
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 6
+     },
+     {
+      "rule": "atom_expr",
+      "line": 7,
+      "children": [
+       {
+        "rule": "name",
+        "line": 7,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "print",
+          "line": 7
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 7,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 7
+         },
+         {
+          "rule": "arglist",
+          "line": 7,
+          "children": [
+           {
+            "rule": "expr",
+            "line": 7,
+            "children": [
+             {
+              "rule": "expr",
+              "line": 7,
+              "children": [
+               {
+                "rule": "atom",
+                "line": 7,
+                "children": [
+                 {
+                  "token": "STRING",
+                  "text": "\"fib(\"",
+                  "line": 7
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr",
+                 "atom"
+                ]
+               },
+               {
+                "token": "ADD",
+                "text": "+",
+                "line": 7
+               },
+               {
+                "rule": "atom_expr",
+                "line": 7,
+                "children": [
+                 {
+                  "rule": "name",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "str",
+                    "line": 7
+                   }
+                  ],
+                  "chain": [
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "rule": "trailer",
+                  "line": 7,
+                  "children": [
+                   {
+                    "token": "OPEN_PAREN",
+                    "text": "(",
+                    "line": 7
+                   },
+                   {
+                    "rule": "name",
+                    "line": 7,
+                    "children": [
+                     {
+                      "token": "NAME",
+                      "text": "i",
+                      "line": 7
+                     }
+                    ],
+                    "chain": [
+                     "arglist",
+                     "argument",
+                     "test",
+                     "or_test",
+                     "and_test",
+                     "not_test",
+                     "comparison",
+                     "expr",
+                     "atom_expr",
+                     "atom",
+                     "name"
+                    ]
+                   },
+                   {
+                    "token": "CLOSE_PAREN",
+                    "text": ")",
+                    "line": 7
+                   }
+                  ]
+                 }
+                ],
+                "chain": [
+                 "expr",
+                 "atom_expr"
+                ]
+               }
+              ]
+             },
+             {
+              "token": "ADD",
+              "text": "+",
+              "line": 7
+             },
+             {
+              "rule": "atom",
+              "line": 7,
+              "children": [
+               {
+                "token": "STRING",
+                "text": "\") =\"",
+                "line": 7
+               }
+              ],
+              "chain": [
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 7
+           },
+           {
+            "rule": "atom_expr",
+            "line": 7,
+            "children": [
+             {
+              "rule": "name",
+              "line": 7,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "fibonacci",
+                "line": 7
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 7,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 7
+               },
+               {
+                "rule": "name",
+                "line": 7,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "i",
+                  "line": 7
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 7
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr"
+            ]
+           }
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 7
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   }
+  ]
+ },
+ "file": "03_fibonacci.py"
+}

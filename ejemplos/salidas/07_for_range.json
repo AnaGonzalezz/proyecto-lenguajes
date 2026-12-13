@@ -1,0 +1,2883 @@
+{
+ "source": "cuadrados = []\nfor i in range(1, 6):\n    cuadrados.append(i * i)\nprint(\"Cuadrados:\", cuadrados)\n\nfor i in range(len(cuadrados) - 1, -1, -2):\n    print(\"posición\", i, \"->\", cuadrados[i])\n\nfila = \"\"\nfor _ in range(3):\n    fila = fila + \"*\"\n    print(fila)\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 1 de 5: i = 1"
+  },
+  {
+   "step": 4,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 2 de 5: i = 2"
+  },
+  {
+   "step": 6,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 7,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 3 de 5: i = 3"
+  },
+  {
+   "step": 8,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 3
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 9,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 4 de 5: i = 4"
+  },
+  {
+   "step": 10,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 11,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "Iteración 5 de 5: i = 5"
+  },
+  {
+   "step": 12,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 13,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": "El ciclo for terminó después de 5 iteración(es)"
+  },
+  {
+   "step": 14,
+   "line": 4,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 15,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 5
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 16,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\n",
+   "error": null,
+   "detail": "Iteración 1 de 3: i = 4"
+  },
+  {
+   "step": 17,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 18,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 4
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 19,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\n",
+   "error": null,
+   "detail": "Iteración 2 de 3: i = 2"
+  },
+  {
+   "step": 20,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 21,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 22,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\n",
+   "error": null,
+   "detail": "Iteración 3 de 3: i = 0"
+  },
+  {
+   "step": 23,
+   "line": 7,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 24,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 25,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 3 iteración(es)"
+  },
+  {
+   "step": 26,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": ""
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": ""
+    },
+    "_": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n",
+   "error": null,
+   "detail": "Iteración 1 de 3: _ = 0"
+  },
+  {
+   "step": 28,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "*"
+    },
+    "_": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 29,
+   "line": 12,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "*"
+    },
+    "_": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 30,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "*"
+    },
+    "_": {
+     "type": "int",
+     "value": 0
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 31,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "*"
+    },
+    "_": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n",
+   "error": null,
+   "detail": "Iteración 2 de 3: _ = 1"
+  },
+  {
+   "step": 32,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "**"
+    },
+    "_": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 33,
+   "line": 12,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "**"
+    },
+    "_": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 34,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "**"
+    },
+    "_": {
+     "type": "int",
+     "value": 1
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 35,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "**"
+    },
+    "_": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n",
+   "error": null,
+   "detail": "Iteración 3 de 3: _ = 2"
+  },
+  {
+   "step": 36,
+   "line": 12,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "***"
+    },
+    "_": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 37,
+   "line": 12,
+   "event": "print",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "***"
+    },
+    "_": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n***\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 38,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "***"
+    },
+    "_": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n***\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 39,
+   "line": 10,
+   "event": "return",
+   "globals": {
+    "cuadrados": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 1
+      },
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 9
+      },
+      {
+       "type": "int",
+       "value": 16
+      },
+      {
+       "type": "int",
+       "value": 25
+      }
+     ],
+     "id": 1
+    },
+    "i": {
+     "type": "int",
+     "value": 0
+    },
+    "fila": {
+     "type": "str",
+     "value": "***"
+    },
+    "_": {
+     "type": "int",
+     "value": 2
+    }
+   },
+   "stack": [],
+   "output": "Cuadrados: [1, 4, 9, 16, 25]\nposición 4 -> 25\nposición 2 -> 9\nposición 0 -> 1\n*\n**\n***\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 3 iteración(es). Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 39,
+  "lineCounts": {
+   "1": 1,
+   "2": 6,
+   "3": 5,
+   "4": 1,
+   "6": 4,
+   "7": 3,
+   "9": 1,
+   "10": 4,
+   "11": 3,
+   "12": 3
+  },
+  "callCounts": {},
+  "maxStackDepth": 0
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 12,
+   "codeLines": 10,
+   "functions": 0,
+   "loops": 3,
+   "conditionals": 0,
+   "maxNesting": 1,
+   "moduleComplexity": 4
+  },
+  "functions": []
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "expr_stmt",
+    "line": 1,
+    "children": [
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "cuadrados",
+        "line": 1
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 1
+     },
+     {
+      "rule": "atom",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 1
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 1
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 2,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 2
+     },
+     {
+      "rule": "name",
+      "line": 2,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "i",
+        "line": 2
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 2
+     },
+     {
+      "rule": "atom_expr",
+      "line": 2,
+      "children": [
+       {
+        "rule": "name",
+        "line": 2,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "range",
+          "line": 2
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 2,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 2
+         },
+         {
+          "rule": "arglist",
+          "line": 2,
+          "children": [
+           {
+            "rule": "atom",
+            "line": 2,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "1",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 2
+           },
+           {
+            "rule": "atom",
+            "line": 2,
+            "children": [
+             {
+              "token": "NUMBER",
+              "text": "6",
+              "line": 2
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 2
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 2
+     },
+     {
+      "rule": "atom_expr",
+      "line": 3,
+      "children": [
+       {
+        "rule": "name",
+        "line": 3,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "cuadrados",
+          "line": 3
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 3,
+        "children": [
+         {
+          "token": "DOT",
+          "text": ".",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "append",
+            "line": 3
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 3,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 3
+         },
+         {
+          "rule": "expr",
+          "line": 3,
+          "children": [
+           {
+            "rule": "name",
+            "line": 3,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "i",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "STAR",
+            "text": "*",
+            "line": 3
+           },
+           {
+            "rule": "name",
+            "line": 3,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "i",
+              "line": 3
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 3
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 4,
+    "children": [
+     {
+      "rule": "name",
+      "line": 4,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 4
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 4,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 4
+       },
+       {
+        "rule": "arglist",
+        "line": 4,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 4,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Cuadrados:\"",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 4
+         },
+         {
+          "rule": "name",
+          "line": 4,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "cuadrados",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 4
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 6,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 6
+     },
+     {
+      "rule": "name",
+      "line": 6,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "i",
+        "line": 6
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 6
+     },
+     {
+      "rule": "atom_expr",
+      "line": 6,
+      "children": [
+       {
+        "rule": "name",
+        "line": 6,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "range",
+          "line": 6
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 6,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 6
+         },
+         {
+          "rule": "arglist",
+          "line": 6,
+          "children": [
+           {
+            "rule": "expr",
+            "line": 6,
+            "children": [
+             {
+              "rule": "atom_expr",
+              "line": 6,
+              "children": [
+               {
+                "rule": "name",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "len",
+                  "line": 6
+                 }
+                ],
+                "chain": [
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "rule": "trailer",
+                "line": 6,
+                "children": [
+                 {
+                  "token": "OPEN_PAREN",
+                  "text": "(",
+                  "line": 6
+                 },
+                 {
+                  "rule": "name",
+                  "line": 6,
+                  "children": [
+                   {
+                    "token": "NAME",
+                    "text": "cuadrados",
+                    "line": 6
+                   }
+                  ],
+                  "chain": [
+                   "arglist",
+                   "argument",
+                   "test",
+                   "or_test",
+                   "and_test",
+                   "not_test",
+                   "comparison",
+                   "expr",
+                   "atom_expr",
+                   "atom",
+                   "name"
+                  ]
+                 },
+                 {
+                  "token": "CLOSE_PAREN",
+                  "text": ")",
+                  "line": 6
+                 }
+                ]
+               }
+              ],
+              "chain": [
+               "expr",
+               "atom_expr"
+              ]
+             },
+             {
+              "token": "MINUS",
+              "text": "-",
+              "line": 6
+             },
+             {
+              "rule": "atom",
+              "line": 6,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "1",
+                "line": 6
+               }
+              ],
+              "chain": [
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 6
+           },
+           {
+            "rule": "expr",
+            "line": 6,
+            "children": [
+             {
+              "token": "MINUS",
+              "text": "-",
+              "line": 6
+             },
+             {
+              "rule": "atom",
+              "line": 6,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "1",
+                "line": 6
+               }
+              ],
+              "chain": [
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 6
+           },
+           {
+            "rule": "expr",
+            "line": 6,
+            "children": [
+             {
+              "token": "MINUS",
+              "text": "-",
+              "line": 6
+             },
+             {
+              "rule": "atom",
+              "line": 6,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "2",
+                "line": 6
+               }
+              ],
+              "chain": [
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr"
+            ]
+           }
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 6
+     },
+     {
+      "rule": "atom_expr",
+      "line": 7,
+      "children": [
+       {
+        "rule": "name",
+        "line": 7,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "print",
+          "line": 7
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 7,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 7
+         },
+         {
+          "rule": "arglist",
+          "line": 7,
+          "children": [
+           {
+            "rule": "atom",
+            "line": 7,
+            "children": [
+             {
+              "token": "STRING",
+              "text": "\"posición\"",
+              "line": 7
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 7
+           },
+           {
+            "rule": "name",
+            "line": 7,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "i",
+              "line": 7
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 7
+           },
+           {
+            "rule": "atom",
+            "line": 7,
+            "children": [
+             {
+              "token": "STRING",
+              "text": "\"->\"",
+              "line": 7
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           },
+           {
+            "token": "COMMA",
+            "text": ",",
+            "line": 7
+           },
+           {
+            "rule": "atom_expr",
+            "line": 7,
+            "children": [
+             {
+              "rule": "name",
+              "line": 7,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "cuadrados",
+                "line": 7
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 7,
+              "children": [
+               {
+                "token": "OPEN_BRACK",
+                "text": "[",
+                "line": 7
+               },
+               {
+                "rule": "name",
+                "line": 7,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "i",
+                  "line": 7
+                 }
+                ],
+                "chain": [
+                 "subscriptlist",
+                 "subscript_",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_BRACK",
+                "text": "]",
+                "line": 7
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr"
+            ]
+           }
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 7
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "expr_stmt",
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 9,
+    "children": [
+     {
+      "rule": "name",
+      "line": 9,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "fila",
+        "line": 9
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 9
+     },
+     {
+      "rule": "atom",
+      "line": 9,
+      "children": [
+       {
+        "token": "STRING",
+        "text": "\"\"",
+        "line": 9
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "for_stmt",
+    "line": 10,
+    "children": [
+     {
+      "token": "FOR",
+      "text": "for",
+      "line": 10
+     },
+     {
+      "rule": "name",
+      "line": 10,
+      "children": [
+       {
+        "token": "UNDERSCORE",
+        "text": "_",
+        "line": 10
+       }
+      ],
+      "chain": [
+       "exprlist",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "IN",
+      "text": "in",
+      "line": 10
+     },
+     {
+      "rule": "atom_expr",
+      "line": 10,
+      "children": [
+       {
+        "rule": "name",
+        "line": 10,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "range",
+          "line": 10
+         }
+        ],
+        "chain": [
+         "atom",
+         "name"
+        ]
+       },
+       {
+        "rule": "trailer",
+        "line": 10,
+        "children": [
+         {
+          "token": "OPEN_PAREN",
+          "text": "(",
+          "line": 10
+         },
+         {
+          "rule": "atom",
+          "line": 10,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "3",
+            "line": 10
+           }
+          ],
+          "chain": [
+           "arglist",
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "CLOSE_PAREN",
+          "text": ")",
+          "line": 10
+         }
+        ]
+       }
+      ],
+      "chain": [
+       "testlist",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr"
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 10
+     },
+     {
+      "rule": "block",
+      "line": 10,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 11,
+        "children": [
+         {
+          "rule": "name",
+          "line": 11,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "fila",
+            "line": 11
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 11
+         },
+         {
+          "rule": "expr",
+          "line": 11,
+          "children": [
+           {
+            "rule": "name",
+            "line": 11,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "fila",
+              "line": 11
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "ADD",
+            "text": "+",
+            "line": 11
+           },
+           {
+            "rule": "atom",
+            "line": 11,
+            "children": [
+             {
+              "token": "STRING",
+              "text": "\"*\"",
+              "line": 11
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr",
+             "atom"
+            ]
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "atom_expr",
+        "line": 12,
+        "children": [
+         {
+          "rule": "name",
+          "line": 12,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "print",
+            "line": 12
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 12,
+          "children": [
+           {
+            "token": "OPEN_PAREN",
+            "text": "(",
+            "line": 12
+           },
+           {
+            "rule": "name",
+            "line": 12,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "fila",
+              "line": 12
+             }
+            ],
+            "chain": [
+             "arglist",
+             "argument",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "token": "CLOSE_PAREN",
+            "text": ")",
+            "line": 12
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt",
+         "testlist_star_expr",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "for_stmt"
+    ]
+   }
+  ]
+ },
+ "file": "07_for_range.py"
+}

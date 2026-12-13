@@ -1,0 +1,3441 @@
+{
+ "source": "def sumar(lista):\n    total = 0\n    for valor in lista:\n        total += valor\n    return total\n\nnotas = [4, 3, 5]\nnotas.append(2)\nprint(\"Notas:\", notas, \"- cantidad:\", len(notas))\nprint(\"Suma:\", sumar(notas))\nprint(\"Promedio entero:\", sumar(notas) // len(notas))\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 7,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 8,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 9,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 9,
+   "event": "print",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 10,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 7,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 1,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "Llamada a sumar([4, 3, 5, 2])"
+  },
+  {
+   "step": 8,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 9,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 10,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 0
+      },
+      "valor": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "Iteración 1 de 4: valor = 4"
+  },
+  {
+   "step": 11,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 4
+      },
+      "valor": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 12,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 4
+      },
+      "valor": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "Iteración 2 de 4: valor = 3"
+  },
+  {
+   "step": 13,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 7
+      },
+      "valor": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 14,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 7
+      },
+      "valor": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "Iteración 3 de 4: valor = 5"
+  },
+  {
+   "step": 15,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 12
+      },
+      "valor": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 16,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 12
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "Iteración 4 de 4: valor = 2"
+  },
+  {
+   "step": 17,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 14
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 18,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 14
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 4 iteración(es)"
+  },
+  {
+   "step": 19,
+   "line": 5,
+   "event": "return",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 14
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 14
+     }
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\n",
+   "error": null,
+   "detail": "sumar([4, 3, 5, 2]) retorna 14"
+  },
+  {
+   "step": 20,
+   "line": 10,
+   "event": "print",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 21,
+   "line": 11,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 22,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 1,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "Llamada a sumar([4, 3, 5, 2])"
+  },
+  {
+   "step": 23,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 24,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 0
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 25,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 0
+      },
+      "valor": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "Iteración 1 de 4: valor = 4"
+  },
+  {
+   "step": 26,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 4
+      },
+      "valor": {
+       "type": "int",
+       "value": 4
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 27,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 4
+      },
+      "valor": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "Iteración 2 de 4: valor = 3"
+  },
+  {
+   "step": 28,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 7
+      },
+      "valor": {
+       "type": "int",
+       "value": 3
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 29,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 7
+      },
+      "valor": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "Iteración 3 de 4: valor = 5"
+  },
+  {
+   "step": 30,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 12
+      },
+      "valor": {
+       "type": "int",
+       "value": 5
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 31,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 4,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 12
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "Iteración 4 de 4: valor = 2"
+  },
+  {
+   "step": 32,
+   "line": 3,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 3,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 14
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 33,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 14
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "El ciclo for terminó después de 4 iteración(es)"
+  },
+  {
+   "step": 34,
+   "line": 5,
+   "event": "return",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "sumar",
+     "line": 5,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 4
+        },
+        {
+         "type": "int",
+         "value": 3
+        },
+        {
+         "type": "int",
+         "value": 5
+        },
+        {
+         "type": "int",
+         "value": 2
+        }
+       ],
+       "id": 1
+      },
+      "total": {
+       "type": "int",
+       "value": 14
+      },
+      "valor": {
+       "type": "int",
+       "value": 2
+      }
+     },
+     "returnValue": {
+      "type": "int",
+      "value": 14
+     }
+    }
+   ],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\n",
+   "error": null,
+   "detail": "sumar([4, 3, 5, 2]) retorna 14"
+  },
+  {
+   "step": 35,
+   "line": 11,
+   "event": "print",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\nPromedio entero: 3\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 36,
+   "line": 11,
+   "event": "return",
+   "globals": {
+    "sumar": {
+     "type": "function",
+     "value": "sumar(lista)"
+    },
+    "notas": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 4
+      },
+      {
+       "type": "int",
+       "value": 3
+      },
+      {
+       "type": "int",
+       "value": 5
+      },
+      {
+       "type": "int",
+       "value": 2
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Notas: [4, 3, 5, 2] - cantidad: 4\nSuma: 14\nPromedio entero: 3\n",
+   "error": null,
+   "detail": "Fin del programa"
+  }
+ ],
+ "profile": {
+  "totalSteps": 36,
+  "lineCounts": {
+   "1": 1,
+   "2": 2,
+   "3": 10,
+   "4": 8,
+   "5": 2,
+   "7": 1,
+   "8": 1,
+   "9": 1,
+   "10": 1,
+   "11": 1
+  },
+  "callCounts": {
+   "sumar": 2
+  },
+  "maxStackDepth": 1
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 11,
+   "codeLines": 10,
+   "functions": 1,
+   "loops": 1,
+   "conditionals": 0,
+   "maxNesting": 2,
+   "moduleComplexity": 1
+  },
+  "functions": [
+   {
+    "name": "sumar",
+    "line": 1,
+    "endLine": 5,
+    "parameters": [
+     "lista"
+    ],
+    "complexity": 2,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "sumar",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "lista",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "block",
+      "line": 1,
+      "children": [
+       {
+        "rule": "expr_stmt",
+        "line": 2,
+        "children": [
+         {
+          "rule": "name",
+          "line": 2,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "total",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "ASSIGN",
+          "text": "=",
+          "line": 2
+         },
+         {
+          "rule": "atom",
+          "line": 2,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "0",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "testlist_star_expr",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "expr_stmt"
+        ]
+       },
+       {
+        "rule": "for_stmt",
+        "line": 3,
+        "children": [
+         {
+          "token": "FOR",
+          "text": "for",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "valor",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "exprlist",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "IN",
+          "text": "in",
+          "line": 3
+         },
+         {
+          "rule": "name",
+          "line": 3,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "lista",
+            "line": 3
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "COLON",
+          "text": ":",
+          "line": 3
+         },
+         {
+          "rule": "expr_stmt",
+          "line": 4,
+          "children": [
+           {
+            "rule": "name",
+            "line": 4,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "total",
+              "line": 4
+             }
+            ],
+            "chain": [
+             "testlist_star_expr",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "augassign",
+            "line": 4,
+            "children": [
+             {
+              "token": "ADD_ASSIGN",
+              "text": "+=",
+              "line": 4
+             }
+            ]
+           },
+           {
+            "rule": "name",
+            "line": 4,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "valor",
+              "line": 4
+             }
+            ],
+            "chain": [
+             "testlist",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr",
+             "atom",
+             "name"
+            ]
+           }
+          ],
+          "chain": [
+           "block",
+           "stmt",
+           "simple_stmts",
+           "simple_stmt",
+           "expr_stmt"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "compound_stmt",
+         "for_stmt"
+        ]
+       },
+       {
+        "rule": "return_stmt",
+        "line": 5,
+        "children": [
+         {
+          "token": "RETURN",
+          "text": "return",
+          "line": 5
+         },
+         {
+          "rule": "name",
+          "line": 5,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "total",
+            "line": 5
+           }
+          ],
+          "chain": [
+           "testlist",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         }
+        ],
+        "chain": [
+         "stmt",
+         "simple_stmts",
+         "simple_stmt",
+         "flow_stmt",
+         "return_stmt"
+        ]
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 7,
+    "children": [
+     {
+      "rule": "name",
+      "line": 7,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "notas",
+        "line": 7
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 7
+     },
+     {
+      "rule": "atom",
+      "line": 7,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 7
+       },
+       {
+        "rule": "testlist_comp",
+        "line": 7,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 7,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "4",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 7
+         },
+         {
+          "rule": "atom",
+          "line": 7,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "3",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 7
+         },
+         {
+          "rule": "atom",
+          "line": 7,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "5",
+            "line": 7
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 7
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 8,
+    "children": [
+     {
+      "rule": "name",
+      "line": 8,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "notas",
+        "line": 8
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 8,
+      "children": [
+       {
+        "token": "DOT",
+        "text": ".",
+        "line": 8
+       },
+       {
+        "rule": "name",
+        "line": 8,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "append",
+          "line": 8
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 8,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 8
+       },
+       {
+        "rule": "atom",
+        "line": 8,
+        "children": [
+         {
+          "token": "NUMBER",
+          "text": "2",
+          "line": 8
+         }
+        ],
+        "chain": [
+         "arglist",
+         "argument",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr",
+         "atom"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 8
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 9,
+    "children": [
+     {
+      "rule": "name",
+      "line": 9,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 9
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 9,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 9
+       },
+       {
+        "rule": "arglist",
+        "line": 9,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 9,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Notas:\"",
+            "line": 9
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 9
+         },
+         {
+          "rule": "name",
+          "line": 9,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "notas",
+            "line": 9
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 9
+         },
+         {
+          "rule": "atom",
+          "line": 9,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"- cantidad:\"",
+            "line": 9
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 9
+         },
+         {
+          "rule": "atom_expr",
+          "line": 9,
+          "children": [
+           {
+            "rule": "name",
+            "line": 9,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "len",
+              "line": 9
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 9,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 9
+             },
+             {
+              "rule": "name",
+              "line": 9,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "notas",
+                "line": 9
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 9
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 9
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 10,
+    "children": [
+     {
+      "rule": "name",
+      "line": 10,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 10
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 10,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 10
+       },
+       {
+        "rule": "arglist",
+        "line": 10,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 10,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Suma:\"",
+            "line": 10
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 10
+         },
+         {
+          "rule": "atom_expr",
+          "line": 10,
+          "children": [
+           {
+            "rule": "name",
+            "line": 10,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "sumar",
+              "line": 10
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 10,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 10
+             },
+             {
+              "rule": "name",
+              "line": 10,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "notas",
+                "line": 10
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 10
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 10
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 11,
+    "children": [
+     {
+      "rule": "name",
+      "line": 11,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 11
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 11,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 11
+       },
+       {
+        "rule": "arglist",
+        "line": 11,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 11,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Promedio entero:\"",
+            "line": 11
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 11
+         },
+         {
+          "rule": "expr",
+          "line": 11,
+          "children": [
+           {
+            "rule": "atom_expr",
+            "line": 11,
+            "children": [
+             {
+              "rule": "name",
+              "line": 11,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "sumar",
+                "line": 11
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 11,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 11
+               },
+               {
+                "rule": "name",
+                "line": 11,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "notas",
+                  "line": 11
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 11
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr"
+            ]
+           },
+           {
+            "token": "IDIV",
+            "text": "//",
+            "line": 11
+           },
+           {
+            "rule": "atom_expr",
+            "line": 11,
+            "children": [
+             {
+              "rule": "name",
+              "line": 11,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "len",
+                "line": 11
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 11,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 11
+               },
+               {
+                "rule": "name",
+                "line": 11,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "notas",
+                  "line": 11
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 11
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "expr",
+             "atom_expr"
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 11
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "06_suma_lista.py"
+}

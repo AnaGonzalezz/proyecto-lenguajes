@@ -1,18 +1,21 @@
 import ast
+import difflib
 import operator
 import sys
 import threading
 
 from antlr4.tree.Tree import TerminalNode
 
+from .analisis_estatico import analyze_program, build_parse_tree
 from .analizador import parse_program
-from .entorno import BreakSignal, ContinueSignal, Environment, ReturnSignal, UserFunction
+from .entorno import BreakSignal, ContinueSignal, Environment, Frame, ReturnSignal, UserFunction
 from .errores import ExecutionError, TracerError, UnsupportedError
 from .generado.Python3Parser import Python3Parser
 from .generado.Python3ParserVisitor import Python3ParserVisitor
-from .traza import Tracer
+from .traza import Tracer, describe_value
 
 MAX_EXPONENT = 10000
+MAX_CALL_DEPTH = 200
 INTERPRETER_STACK_BYTES = 128 * 1024 * 1024
 INTERPRETER_RECURSION_LIMIT = 200000
 
@@ -33,6 +36,24 @@ BINARY_OPERATIONS = {
     "//": operator.floordiv,
     "%": operator.mod,
     "**": operator.pow,
+}
+
+AUGMENTED_OPERATIONS = {
+    "+=": ("+", operator.iadd),
+    "-=": ("-", operator.sub),
+    "*=": ("*", operator.imul),
+    "//=": ("//", operator.floordiv),
+    "%=": ("%", operator.mod),
+    "**=": ("**", operator.pow),
+    "/=": ("/", None),
+}
+
+INDEXABLE_TYPES = (list, str, range)
+
+CONTAINER_DESCRIPTIONS = {
+    list: "la lista",
+    str: "el str",
+    range: "el range",
 }
 
 COMPARISONS = {
@@ -67,13 +88,36 @@ class Interpreter(Python3ParserVisitor):
         self.environment = Environment()
         self.builtins = {
             "print": self.builtin_print,
+            "len": self.builtin_len,
+            "range": self.builtin_range,
+            "str": self.builtin_str,
+            "int": self.builtin_int,
         }
 
     def unsupported(self, ctx, feature):
-        raise UnsupportedError(f"{feature} no forma parte del subconjunto de Python soportado", ctx.start.line)
+        raise UnsupportedError(
+            f"{feature} no forma parte del subconjunto de Python soportado", ctx.start.line, ctx.start.column + 1
+        )
 
     def fail(self, ctx, message):
-        raise ExecutionError(message, ctx.start.line)
+        raise ExecutionError(message, ctx.start.line, ctx.start.column + 1)
+
+    def source_text(self, ctx):
+        return self.tracer.source[ctx.start.start:ctx.stop.stop + 1]
+
+    def explain_condition(self, condition, value):
+        verdict = "verdadera" if value else "falsa"
+        text = f"La condición «{self.source_text(condition)}» es {verdict}"
+        if not isinstance(value, bool):
+            text += f" (su valor es {describe_value(value)})"
+        return text
+
+    def suggest_name(self, name):
+        candidates = set(self.environment.current_frame().variables)
+        candidates.update(self.environment.global_frame.variables)
+        candidates.update(self.builtins)
+        matches = difflib.get_close_matches(name, sorted(candidates), n=1, cutoff=0.6)
+        return f". ¿Quiso decir '{matches[0]}'?" if matches else ""
 
     def record_line(self, line):
         self.tracer.record("line", line, self.environment)
@@ -86,7 +130,9 @@ class Interpreter(Python3ParserVisitor):
         except ContinueSignal as signal:
             raise ExecutionError("'continue' solo puede usarse dentro de un ciclo", signal.line)
         if self.tracer.steps:
-            self.tracer.record("return", self.environment.global_frame.line, self.environment)
+            self.tracer.record(
+                "return", self.environment.global_frame.line, self.environment, detail="Fin del programa"
+            )
 
     def visitChildren(self, node):
         self.unsupported(node, "Esta construcción")
@@ -140,10 +186,67 @@ class Interpreter(Python3ParserVisitor):
         self.unsupported(ctx, "La sentencia 'yield'")
 
     def visitReturn_stmt(self, ctx):
-        self.unsupported(ctx, "La sentencia 'return'")
+        if not self.environment.call_stack:
+            self.fail(ctx, "'return' solo puede usarse dentro de una función")
+        value = self.evaluate_expression_list(ctx.testlist()) if ctx.testlist() is not None else None
+        raise ReturnSignal(value, ctx.start.line)
 
     def visitFuncdef(self, ctx):
-        self.unsupported(ctx, "La definición de funciones")
+        self.record_line(ctx.start.line)
+        if self.environment.call_stack:
+            self.unsupported(ctx, "Las funciones definidas dentro de otras funciones")
+        if ctx.test() is not None:
+            self.unsupported(ctx, "Las anotaciones de tipo")
+        name = ctx.name().getText()
+        parameters = self.parse_parameters(ctx.parameters())
+        self.environment.assign(name, UserFunction(name, parameters, ctx.block(), ctx.start.line))
+
+    def parse_parameters(self, ctx):
+        arguments = ctx.typedargslist()
+        if arguments is None:
+            return []
+        names = []
+        for child in arguments.getChildren():
+            if is_token(child, ","):
+                continue
+            if is_token(child) or not isinstance(child, Python3Parser.TfpdefContext):
+                self.unsupported(arguments, "Los parámetros con valores por defecto, '*' o '**'")
+            if child.test() is not None:
+                self.unsupported(child, "Las anotaciones de tipo")
+            name = child.name().getText()
+            if name in names:
+                self.fail(child, f"el parámetro '{name}' está repetido")
+            names.append(name)
+        return names
+
+    def call_user_function(self, ctx, function, arguments):
+        if len(arguments) != len(function.parameters):
+            self.fail(
+                ctx,
+                f"{function.name}() espera {len(function.parameters)} argumento(s) pero recibió {len(arguments)}",
+            )
+        if len(self.environment.call_stack) >= MAX_CALL_DEPTH:
+            self.fail(ctx, f"recursión demasiado profunda: se superaron {MAX_CALL_DEPTH} llamadas anidadas")
+        frame = Frame(function.name, dict(zip(function.parameters, arguments)), function.line)
+        call_text = f"{function.name}({', '.join(describe_value(argument) for argument in arguments)})"
+        self.environment.call_stack.append(frame)
+        self.tracer.record("call", function.line, self.environment, detail=f"Llamada a {call_text}")
+        try:
+            self.execute_block(function.body)
+            value = None
+        except ReturnSignal as signal:
+            value = signal.value
+        except BreakSignal as signal:
+            raise ExecutionError("'break' solo puede usarse dentro de un ciclo", signal.line)
+        except ContinueSignal as signal:
+            raise ExecutionError("'continue' solo puede usarse dentro de un ciclo", signal.line)
+        frame.return_value = value
+        frame.has_returned = True
+        self.tracer.record(
+            "return", frame.line, self.environment, detail=f"{call_text} retorna {describe_value(value)}"
+        )
+        self.environment.call_stack.pop()
+        return value
 
     def visitTry_stmt(self, ctx):
         self.unsupported(ctx, "Las excepciones ('try')")
@@ -175,10 +278,15 @@ class Interpreter(Python3ParserVisitor):
         blocks = ctx.block()
         for index, condition in enumerate(conditions):
             self.record_line(condition.start.line)
-            if self.visit(condition):
+            value = self.visit(condition)
+            explanation = self.explain_condition(condition, value)
+            if value:
+                self.tracer.explain_next_step(explanation)
                 self.execute_block(blocks[index])
                 return
+            self.tracer.explain_next_step(explanation)
         if len(blocks) > len(conditions):
+            self.tracer.explain_next_step(self.tracer.pending_detail + "; se ejecuta el bloque else")
             self.execute_block(blocks[-1])
 
     def visitWhile_stmt(self, ctx):
@@ -188,8 +296,12 @@ class Interpreter(Python3ParserVisitor):
         body = ctx.block(0)
         while True:
             self.record_line(ctx.start.line)
-            if not self.visit(condition):
+            value = self.visit(condition)
+            explanation = self.explain_condition(condition, value)
+            if not value:
+                self.tracer.explain_next_step(explanation + "; el ciclo while termina")
                 break
+            self.tracer.explain_next_step(explanation + "; se ejecuta el cuerpo del ciclo")
             try:
                 self.execute_block(body)
             except BreakSignal:
@@ -197,38 +309,122 @@ class Interpreter(Python3ParserVisitor):
             except ContinueSignal:
                 continue
 
+    def visitFor_stmt(self, ctx):
+        if len(ctx.block()) > 1:
+            self.unsupported(ctx, "El 'else' de un ciclo")
+        line = ctx.start.line
+        body = ctx.block(0)
+        self.record_line(line)
+        iterable = self.evaluate_expression_list(ctx.testlist())
+        if not isinstance(iterable, INDEXABLE_TYPES):
+            self.fail(ctx.testlist(), f"no se puede recorrer con 'for' un valor de tipo {type_name(iterable)}")
+        target_text = self.source_text(ctx.exprlist())
+        total = len(iterable)
+        iterations = 0
+        for element in iterable:
+            if iterations:
+                self.record_line(line)
+            iterations += 1
+            self.assign_target(ctx.exprlist(), element)
+            self.tracer.explain_next_step(
+                f"Iteración {iterations} de {total}: {target_text} = {describe_value(element)}"
+            )
+            try:
+                self.execute_block(body)
+            except BreakSignal:
+                return
+            except ContinueSignal:
+                continue
+        if iterations:
+            self.record_line(line)
+        self.tracer.explain_next_step(f"El ciclo for terminó después de {iterations} iteración(es)")
+
     def visitExpr_stmt(self, ctx):
         if ctx.annassign() is not None:
             self.unsupported(ctx, "Las anotaciones de tipo")
         if ctx.yield_expr():
             self.unsupported(ctx, "La expresión 'yield'")
         if ctx.augassign() is not None:
-            self.unsupported(ctx, "La asignación aumentada")
+            self.execute_augmented_assignment(ctx)
+            return
         sides = ctx.testlist_star_expr()
         if len(sides) == 1:
             self.evaluate_expression_list(sides[0])
             return
-        value = self.evaluate_expression_list(sides[-1])
+        value = self.evaluate_assigned_value(sides[-1])
         for target in sides[:-1]:
             self.assign_target(target, value)
 
-    def evaluate_expression_list(self, ctx):
-        items = expression_items(ctx)
+    def execute_augmented_assignment(self, ctx):
+        symbol = ctx.augassign().getText()
+        if symbol not in AUGMENTED_OPERATIONS:
+            self.unsupported(ctx.augassign(), f"El operador '{symbol}'")
+        target = ctx.testlist_star_expr(0)
+        if has_comma(target):
+            self.fail(target, "la asignación aumentada solo admite un destino")
+        read_value, write_value = self.resolve_target(expression_items(target)[0])
+        current = read_value()
+        right = self.evaluate_expression_list(ctx.testlist())
+        binary_symbol, operation = AUGMENTED_OPERATIONS[symbol]
+        write_value(self.apply_binary(ctx, binary_symbol, current, right, operation))
+
+    def check_no_star(self, items):
         for item in items:
             if isinstance(item, Python3Parser.Star_exprContext):
                 self.unsupported(item, "El operador de desempaquetado '*'")
+
+    def evaluate_expression_list(self, ctx):
+        items = expression_items(ctx)
+        self.check_no_star(items)
         if has_comma(ctx):
             self.unsupported(ctx, "Las tuplas")
         return self.visit(items[0])
 
+    def evaluate_assigned_value(self, ctx):
+        if not has_comma(ctx):
+            return self.evaluate_expression_list(ctx)
+        items = expression_items(ctx)
+        self.check_no_star(items)
+        return tuple(self.visit(item) for item in items)
+
     def assign_target(self, target_ctx, value):
         items = expression_items(target_ctx)
-        if has_comma(target_ctx) or len(items) != 1:
-            self.unsupported(target_ctx, "La asignación múltiple")
-        atom_expr = self.single_atom_expr(items[0])
-        if atom_expr is None or atom_expr.trailer() or atom_expr.atom().name() is None:
+        self.check_no_star(items)
+        if not has_comma(target_ctx):
+            if isinstance(value, tuple):
+                self.unsupported(target_ctx, "Las tuplas (asigne cada valor a una variable distinta)")
+            self.resolve_target(items[0])[1](value)
+            return
+        if not isinstance(value, (tuple, list, str)):
+            self.fail(target_ctx, f"no se puede desempaquetar un valor de tipo {type_name(value)}")
+        if len(value) != len(items):
+            self.fail(target_ctx, f"se esperaban {len(items)} valores para desempaquetar pero hay {len(value)}")
+        for item, element in zip(items, value):
+            self.resolve_target(item)[1](element)
+
+    def resolve_target(self, target_ctx):
+        atom_expr = self.single_atom_expr(target_ctx)
+        if atom_expr is None or atom_expr.AWAIT() is not None:
             self.fail(target_ctx, f"no se puede asignar un valor a '{target_ctx.getText()}'")
-        self.environment.assign(atom_expr.atom().name().getText(), value)
+        atom = atom_expr.atom()
+        trailers = atom_expr.trailer()
+        if not trailers:
+            if atom.name() is None:
+                self.fail(target_ctx, f"no se puede asignar un valor a '{target_ctx.getText()}'")
+            name_ctx = atom.name()
+            return (
+                lambda: self.lookup_variable(name_ctx),
+                lambda value: self.environment.assign(name_ctx.getText(), value),
+            )
+        last = trailers[-1]
+        if not is_token(last.getChild(0), "["):
+            self.fail(target_ctx, f"no se puede asignar un valor a '{target_ctx.getText()}'")
+        container = self.evaluate_trailers(atom, trailers[:-1])
+        index = self.visit(self.single_index(last))
+        return (
+            lambda: self.read_item(last, container, index),
+            lambda value: self.write_item(last, container, index, value),
+        )
 
     def single_atom_expr(self, ctx):
         node = ctx
@@ -323,7 +519,7 @@ class Interpreter(Python3ParserVisitor):
             self.fail(ctx, f"el operador unario '{symbol}' no se puede aplicar a un valor de tipo {type_name(value)}")
         return -value if symbol == "-" else +value
 
-    def apply_binary(self, ctx, symbol, left, right):
+    def apply_binary(self, ctx, symbol, left, right, operation=None):
         if symbol == "/":
             self.unsupported(ctx, "El operador '/' (produce números decimales; use '//' para la división entera)")
         if symbol not in BINARY_OPERATIONS:
@@ -333,7 +529,7 @@ class Interpreter(Python3ParserVisitor):
         if symbol == "**" and isinstance(right, int) and right > MAX_EXPONENT:
             self.fail(ctx, f"el exponente {right} es demasiado grande (máximo {MAX_EXPONENT})")
         try:
-            result = BINARY_OPERATIONS[symbol](left, right)
+            result = (operation or BINARY_OPERATIONS[symbol])(left, right)
         except ZeroDivisionError:
             self.fail(ctx, "división por cero")
         except TypeError:
@@ -345,22 +541,80 @@ class Interpreter(Python3ParserVisitor):
     def visitAtom_expr(self, ctx):
         if ctx.AWAIT() is not None:
             self.unsupported(ctx, "La palabra 'await'")
-        atom = ctx.atom()
-        trailers = ctx.trailer()
+        return self.evaluate_trailers(ctx.atom(), ctx.trailer())
+
+    def evaluate_trailers(self, atom, trailers):
         if trailers and atom.name() is not None and self.is_call(trailers[0]):
             value = self.call_by_name(atom.name().getText(), trailers[0])
-            trailers = trailers[1:]
+            position = 1
         else:
             value = self.visit(atom)
-        for trailer in trailers:
-            value = self.apply_trailer(value, trailer)
+            position = 0
+        while position < len(trailers):
+            trailer = trailers[position]
+            opening = trailer.getChild(0).getText()
+            if opening == "[":
+                value = self.read_item(trailer, value, self.visit(self.single_index(trailer)))
+                position += 1
+            elif opening == ".":
+                method_name = trailer.name().getText()
+                if position + 1 >= len(trailers) or not self.is_call(trailers[position + 1]):
+                    self.unsupported(trailer, f"El acceso al atributo '.{method_name}'")
+                value = self.call_method(trailer, value, method_name, trailers[position + 1])
+                position += 2
+            else:
+                self.unsupported(trailer, "Llamar al resultado de una expresión")
         return value
 
     def is_call(self, trailer):
         return is_token(trailer.getChild(0), "(")
 
-    def apply_trailer(self, value, trailer):
-        self.unsupported(trailer, "Los índices, atributos y llamadas sobre expresiones")
+    def single_index(self, trailer):
+        subscripts = trailer.subscriptlist().subscript_()
+        if len(subscripts) != 1 or has_comma(trailer.subscriptlist()):
+            self.unsupported(trailer, "Los índices múltiples")
+        subscript = subscripts[0]
+        if subscript.getChildCount() != 1:
+            self.unsupported(trailer, "Las rebanadas (slices) como a[1:3]")
+        return subscript.test(0)
+
+    def check_index(self, ctx, container, index):
+        if not isinstance(container, INDEXABLE_TYPES):
+            self.fail(ctx, f"no se pueden usar índices sobre un valor de tipo {type_name(container)}")
+        if not isinstance(index, int):
+            self.fail(ctx, f"los índices deben ser enteros, no {type_name(index)}")
+        size = len(container)
+        if not -size <= index < size:
+            description = CONTAINER_DESCRIPTIONS[type(container)]
+            if size == 0:
+                self.fail(ctx, f"el índice {index} está fuera de rango: {description} no tiene elementos")
+            self.fail(
+                ctx,
+                f"el índice {index} está fuera de rango: {description} tiene {size} elemento(s), "
+                f"índices válidos de 0 a {size - 1}",
+            )
+
+    def read_item(self, ctx, container, index):
+        self.check_index(ctx, container, index)
+        return container[index]
+
+    def write_item(self, ctx, container, index, value):
+        if isinstance(container, str):
+            self.fail(ctx, "los str no se pueden modificar por índice")
+        if not isinstance(container, list):
+            self.fail(ctx, f"no se puede asignar por índice en un valor de tipo {type_name(container)}")
+        self.check_index(ctx, container, index)
+        container[index] = value
+
+    def call_method(self, ctx, receiver, method_name, call_trailer):
+        positional, keywords = self.evaluate_arguments(call_trailer)
+        if method_name != "append":
+            self.unsupported(ctx, f"El método '.{method_name}()'")
+        if not isinstance(receiver, list):
+            self.fail(ctx, f"append() solo se puede usar con listas, no con {type_name(receiver)}")
+        self.expect_arguments(ctx, "append", positional, keywords, 1, 1)
+        receiver.append(positional[0])
+        return None
 
     def evaluate_arguments(self, trailer):
         positional = []
@@ -382,11 +636,55 @@ class Interpreter(Python3ParserVisitor):
 
     def call_by_name(self, name, trailer):
         positional, keywords = self.evaluate_arguments(trailer)
-        if name in self.builtins and not self.environment.is_defined(name):
+        if self.environment.is_defined(name):
+            function = self.environment.lookup(name)
+            if not isinstance(function, UserFunction):
+                self.fail(trailer, f"'{name}' es de tipo {type_name(function)} y no se puede llamar")
+            if keywords:
+                self.unsupported(trailer, "Los argumentos por nombre en funciones definidas por el usuario")
+            return self.call_user_function(trailer, function, positional)
+        if name in self.builtins:
             return self.builtins[name](trailer, positional, keywords)
-        if not self.environment.is_defined(name):
-            self.fail(trailer, f"la función '{name}' no está definida")
-        self.fail(trailer, f"'{name}' no es una función")
+        self.fail(trailer, f"la función '{name}' no está definida{self.suggest_name(name)}")
+
+    def expect_arguments(self, ctx, function_name, positional, keywords, minimum, maximum):
+        if keywords:
+            self.unsupported(ctx, f"Los argumentos por nombre en {function_name}()")
+        if not minimum <= len(positional) <= maximum:
+            expected = str(minimum) if minimum == maximum else f"entre {minimum} y {maximum}"
+            self.fail(ctx, f"{function_name}() espera {expected} argumento(s) pero recibió {len(positional)}")
+
+    def builtin_len(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "len", positional, keywords, 1, 1)
+        value = positional[0]
+        if not isinstance(value, INDEXABLE_TYPES):
+            self.fail(ctx, f"len() no se puede aplicar a un valor de tipo {type_name(value)}")
+        return len(value)
+
+    def builtin_range(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "range", positional, keywords, 1, 3)
+        for value in positional:
+            if not isinstance(value, int):
+                self.fail(ctx, f"range() solo acepta enteros, no {type_name(value)}")
+        if len(positional) == 3 and positional[2] == 0:
+            self.fail(ctx, "el paso de range() no puede ser 0")
+        return range(*positional)
+
+    def builtin_str(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "str", positional, keywords, 1, 1)
+        return str(positional[0])
+
+    def builtin_int(self, ctx, positional, keywords):
+        self.expect_arguments(ctx, "int", positional, keywords, 1, 1)
+        value = positional[0]
+        if isinstance(value, int):
+            return int(value)
+        if isinstance(value, str):
+            try:
+                return int(value)
+            except ValueError:
+                self.fail(ctx, f"no se puede convertir '{value}' a int")
+        self.fail(ctx, f"int() no se puede aplicar a un valor de tipo {type_name(value)}")
 
     def builtin_print(self, ctx, positional, keywords):
         separator = " "
@@ -425,7 +723,14 @@ class Interpreter(Python3ParserVisitor):
                 self.unsupported(ctx, "Las tuplas")
             return self.evaluate_parenthesized(ctx.testlist_comp())
         if first == "[":
-            self.unsupported(ctx, "Las listas")
+            content = ctx.testlist_comp()
+            if content is None:
+                return []
+            if content.comp_for() is not None:
+                self.unsupported(content, "Las comprensiones de listas")
+            items = expression_items(content)
+            self.check_no_star(items)
+            return [self.visit(item) for item in items]
         if first == "{":
             self.unsupported(ctx, "Los diccionarios y conjuntos")
         self.unsupported(ctx, f"La expresión '{ctx.getText()}'")
@@ -440,7 +745,7 @@ class Interpreter(Python3ParserVisitor):
         if not self.environment.is_defined(name):
             if name in self.builtins:
                 self.fail(name_ctx, f"'{name}' es una función y solo puede usarse llamándola con paréntesis")
-            self.fail(name_ctx, f"la variable '{name}' no está definida")
+            self.fail(name_ctx, f"la variable '{name}' no está definida{self.suggest_name(name)}")
         return self.environment.lookup(name)
 
     def parse_number(self, ctx):
@@ -463,15 +768,33 @@ class Interpreter(Python3ParserVisitor):
         return "".join(pieces)
 
 
+def describe_problems(problems):
+    first = problems[0]["message"]
+    if len(problems) == 1:
+        return first
+    other_lines = ", ".join(str(problem["line"]) for problem in problems[1:])
+    return f"{first} (hay {len(problems) - 1} construcción(es) no soportada(s) más en la(s) línea(s) {other_lines})"
+
+
 def build_trace(source):
     tracer = Tracer(source)
     interpreter = Interpreter(tracer)
+    analysis = None
+    parse_tree = None
     try:
         tree = parse_program(source)
+        analysis = analyze_program(tree, source)
+        parse_tree = build_parse_tree(tree)
+        problems = analysis["problems"]
+        if problems:
+            raise UnsupportedError(describe_problems(problems), problems[0]["line"], problems[0]["column"])
         interpreter.run(tree)
     except TracerError as error:
-        tracer.record("error", error.line, interpreter.environment, error.describe())
-    return tracer.to_dict()
+        tracer.record("error", error.line, interpreter.environment, error.describe(), column=error.column)
+    trace = tracer.to_dict()
+    trace["analysis"] = analysis
+    trace["parseTree"] = parse_tree
+    return trace
 
 
 def generate_trace(source):

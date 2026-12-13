@@ -5,6 +5,12 @@ from pathlib import Path
 
 from .exportar_html import export_html
 from .interprete import generate_trace
+from .servidor import serve
+
+
+class SpanishHelpFormatter(argparse.HelpFormatter):
+    def add_usage(self, usage, actions, groups, prefix=None):
+        return super().add_usage(usage, actions, groups, prefix="uso: ")
 
 
 class SpanishArgumentParser(argparse.ArgumentParser):
@@ -18,10 +24,16 @@ def build_argument_parser():
         prog="python -m trazador",
         description="Ejecuta un programa escrito en un subconjunto de Python y genera su traza paso a paso.",
         add_help=False,
+        formatter_class=SpanishHelpFormatter,
     )
-    parser.add_argument("programa", help="archivo .py que se va a ejecutar")
+    parser._positionals.title = "argumentos"
+    parser._optionals.title = "opciones"
+    parser.add_argument("programa", nargs="?", help="archivo .py que se va a ejecutar")
     parser.add_argument("-o", "--json", metavar="TRAZA.json", help="archivo donde se guarda la traza en JSON")
     parser.add_argument("--html", metavar="VISOR.html", help="archivo HTML del visor con la traza embebida")
+    parser.add_argument("--servir", action="store_true", help="abre el visor con editor en un servidor local")
+    parser.add_argument("--puerto", type=int, default=8000, help="puerto del servidor local (por defecto 8000)")
+    parser.add_argument("--sin-navegador", action="store_true", help="no abre el navegador al iniciar el servidor")
     parser.add_argument("-h", "--help", action="help", help="muestra esta ayuda y termina")
     return parser
 
@@ -29,7 +41,12 @@ def build_argument_parser():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
-    arguments = build_argument_parser().parse_args()
+    argument_parser = build_argument_parser()
+    arguments = argument_parser.parse_args()
+    if arguments.servir:
+        return serve(arguments.puerto, not arguments.sin_navegador)
+    if arguments.programa is None:
+        argument_parser.error("indique el archivo .py a ejecutar o use --servir")
     program_path = Path(arguments.programa)
     try:
         source = program_path.read_text(encoding="utf-8")
@@ -48,6 +65,11 @@ def main():
 
     steps = trace["steps"]
     print(f"Traza generada para '{program_path.name}': {len(steps)} pasos.", file=sys.stderr)
+    analysis = trace.get("analysis")
+    if analysis and analysis["warnings"]:
+        print("Advertencias del análisis estático:", file=sys.stderr)
+        for warning in analysis["warnings"]:
+            print(f"  línea {warning['line']}: {warning['message']}", file=sys.stderr)
     if steps and steps[-1]["event"] == "error":
         print(steps[-1]["error"], file=sys.stderr)
         return 1

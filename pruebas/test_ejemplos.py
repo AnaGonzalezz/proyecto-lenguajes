@@ -10,12 +10,10 @@ EXAMPLES_DIRECTORY = Path(__file__).resolve().parent.parent / "ejemplos"
 
 def real_python_output(program_path):
     completed = subprocess.run(
-        [sys.executable, "-I", str(program_path)],
+        [sys.executable, "-I", "-X", "utf8", str(program_path)],
         capture_output=True,
-        text=True,
         encoding="utf-8",
         timeout=30,
-        env={"PYTHONIOENCODING": "utf-8", "SYSTEMROOT": __import__("os").environ.get("SYSTEMROOT", "")},
     )
     return completed.stdout
 

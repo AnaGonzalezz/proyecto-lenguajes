@@ -1,0 +1,102 @@
+import json
+import threading
+import unittest
+import urllib.error
+import urllib.request
+
+from trazador.interprete import generate_trace
+from trazador.servidor import create_server
+
+
+class ServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = create_server(0)
+        cls.base_url = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def request(self, path, payload=None, headers=None):
+        data = None if payload is None else (payload if isinstance(payload, bytes) else json.dumps(payload).encode("utf-8"))
+        request = urllib.request.Request(self.base_url + path, data=data, headers=headers or {})
+        if data is not None:
+            request.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.status, response.read()
+        except urllib.error.HTTPError as error:
+            return error.code, error.read()
+
+    def test_root_serves_the_landing(self):
+        status, body = self.request("/")
+        self.assertEqual(status, 200)
+        self.assertIn("Cómo funciona", body.decode("utf-8"))
+
+    def test_app_serves_the_viewer(self):
+        status, body = self.request("/app")
+        self.assertEqual(status, 200)
+        self.assertIn('id="area-editor"', body.decode("utf-8"))
+
+    def test_examples_are_listed_with_descriptions(self):
+        status, body = self.request("/api/ejemplos")
+        examples = {example["nombre"]: example for example in json.loads(body)}
+        self.assertEqual(status, 200)
+        self.assertEqual(examples["02_factorial.py"]["titulo"], "Factorial recursivo")
+        self.assertTrue(all(example["descripcion"] for example in examples.values()))
+
+    def analyze(self, code):
+        status, body = self.request("/api/analizar", {"codigo": code})
+        self.assertEqual(status, 200)
+        return json.loads(body)
+
+    def test_analysis_reports_syntax_errors(self):
+        result = self.analyze("x = 1\nif x = 2:\n    print(x)\n")
+        self.assertEqual(result["syntaxError"]["line"], 2)
+        self.assertIn("'=='", result["syntaxError"]["message"])
+
+    def test_analysis_reports_unsupported_constructions(self):
+        result = self.analyze("x = 1.5\nprint(x)\n")
+        self.assertIsNone(result["syntaxError"])
+        self.assertEqual([problem["line"] for problem in result["problems"]], [1])
+
+    def test_analysis_reports_warnings_without_running(self):
+        result = self.analyze("while True:\n    print(totl)\n")
+        kinds = {warning["kind"] for warning in result["warnings"]}
+        self.assertIn("nombre-sin-definir", kinds)
+        self.assertIn("ciclo-infinito", kinds)
+
+    def test_trace_matches_the_interpreter(self):
+        code = "def doble(x):\n    return x * 2\nprint(doble(4))\n"
+        status, body = self.request("/api/trazar", {"codigo": code, "nombre": "doble.py"})
+        trace = json.loads(body)
+        self.assertEqual(status, 200)
+        self.assertEqual(trace["file"], "doble.py")
+        expected = generate_trace(code)
+        self.assertEqual(trace["steps"], expected["steps"])
+        self.assertEqual(trace["steps"][-1]["output"], "8\n")
+
+    def test_invalid_request_is_rejected(self):
+        status, body = self.request("/api/trazar", b"no es json")
+        self.assertEqual(status, 400)
+        self.assertIn("codigo", json.loads(body)["error"])
+
+    def test_foreign_origin_is_rejected(self):
+        status, _ = self.request("/api/trazar", {"codigo": "x = 1\n"}, {"Origin": "http://sitio-malicioso.example"})
+        self.assertEqual(status, 403)
+
+    def test_foreign_host_is_rejected(self):
+        status, _ = self.request("/", headers={"Host": "sitio-malicioso.example"})
+        self.assertEqual(status, 403)
+
+    def test_unknown_path(self):
+        status, _ = self.request("/no-existe")
+        self.assertEqual(status, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

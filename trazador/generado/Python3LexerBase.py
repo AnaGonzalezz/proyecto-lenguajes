@@ -7,6 +7,8 @@ from antlr4.Token import CommonToken
 
 from .Python3Parser import Python3Parser
 
+INCONSISTENT_DEDENT_MESSAGE = "inconsistent dedent"
+
 
 class Python3LexerBase(Lexer):
     NEW_LINE_PATTERN = re.compile('[^\r\n\f]+')
@@ -75,7 +77,10 @@ class Python3LexerBase(Lexer):
         if self.opened > 0 or (next_next_char != -1 and next_char in (10, 13, 35)):
             self.skip()
         else:
-            self.emitToken(self.commonToken(Python3Parser.NEWLINE, new_line))
+            newline_token = self.commonToken(Python3Parser.NEWLINE, new_line)
+            newline_token.line = self._tokenStartLine
+            newline_token.column = self._tokenStartColumn
+            self.emitToken(newline_token)
             indent = self.getIndentationCount(spaces)
             previous = 0 if len(self.indents) == 0 else self.indents[-1]
 
@@ -88,3 +93,8 @@ class Python3LexerBase(Lexer):
                 while len(self.indents) > 0 and self.indents[-1] > indent:
                     self.emitToken(self.createDedent())
                     self.indents.pop()
+                current = self.indents[-1] if self.indents else 0
+                if current != indent:
+                    self.getErrorListenerDispatch().syntaxError(
+                        self, None, self.line, indent, INCONSISTENT_DEDENT_MESSAGE, None
+                    )

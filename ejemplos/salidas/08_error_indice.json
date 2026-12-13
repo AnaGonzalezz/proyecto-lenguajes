@@ -1,0 +1,1011 @@
+{
+ "source": "def ultimo(lista):\n    return lista[len(lista)]\n\nvalores = [10, 20, 30]\nprint(\"Primero:\", valores[0])\nprint(\"Último:\", ultimo(valores))\n",
+ "steps": [
+  {
+   "step": 1,
+   "line": 1,
+   "event": "line",
+   "globals": {},
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 2,
+   "line": 4,
+   "event": "line",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 3,
+   "line": 5,
+   "event": "line",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    },
+    "valores": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 20
+      },
+      {
+       "type": "int",
+       "value": 30
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 4,
+   "line": 5,
+   "event": "print",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    },
+    "valores": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 20
+      },
+      {
+       "type": "int",
+       "value": 30
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Primero: 10\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 5,
+   "line": 6,
+   "event": "line",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    },
+    "valores": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 20
+      },
+      {
+       "type": "int",
+       "value": 30
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [],
+   "output": "Primero: 10\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 6,
+   "line": 1,
+   "event": "call",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    },
+    "valores": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 20
+      },
+      {
+       "type": "int",
+       "value": 30
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "ultimo",
+     "line": 1,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 20
+        },
+        {
+         "type": "int",
+         "value": 30
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Primero: 10\n",
+   "error": null,
+   "detail": "Llamada a ultimo([10, 20, 30])"
+  },
+  {
+   "step": 7,
+   "line": 2,
+   "event": "line",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    },
+    "valores": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 20
+      },
+      {
+       "type": "int",
+       "value": 30
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "ultimo",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 20
+        },
+        {
+         "type": "int",
+         "value": 30
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Primero: 10\n",
+   "error": null,
+   "detail": null
+  },
+  {
+   "step": 8,
+   "line": 2,
+   "event": "error",
+   "globals": {
+    "ultimo": {
+     "type": "function",
+     "value": "ultimo(lista)"
+    },
+    "valores": {
+     "type": "list",
+     "value": [
+      {
+       "type": "int",
+       "value": 10
+      },
+      {
+       "type": "int",
+       "value": 20
+      },
+      {
+       "type": "int",
+       "value": 30
+      }
+     ],
+     "id": 1
+    }
+   },
+   "stack": [
+    {
+     "function": "ultimo",
+     "line": 2,
+     "locals": {
+      "lista": {
+       "type": "list",
+       "value": [
+        {
+         "type": "int",
+         "value": 10
+        },
+        {
+         "type": "int",
+         "value": 20
+        },
+        {
+         "type": "int",
+         "value": 30
+        }
+       ],
+       "id": 1
+      }
+     },
+     "returnValue": null
+    }
+   ],
+   "output": "Primero: 10\n",
+   "error": "Error de ejecución en la línea 2: el índice 3 está fuera de rango: la lista tiene 3 elemento(s), índices válidos de 0 a 2",
+   "detail": null,
+   "column": 17
+  }
+ ],
+ "profile": {
+  "totalSteps": 8,
+  "lineCounts": {
+   "1": 1,
+   "2": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "callCounts": {
+   "ultimo": 1
+  },
+  "maxStackDepth": 1
+ },
+ "analysis": {
+  "problems": [],
+  "warnings": [],
+  "metrics": {
+   "totalLines": 6,
+   "codeLines": 5,
+   "functions": 1,
+   "loops": 0,
+   "conditionals": 0,
+   "maxNesting": 1,
+   "moduleComplexity": 1
+  },
+  "functions": [
+   {
+    "name": "ultimo",
+    "line": 1,
+    "endLine": 2,
+    "parameters": [
+     "lista"
+    ],
+    "complexity": 1,
+    "recursion": null,
+    "calls": []
+   }
+  ]
+ },
+ "parseTree": {
+  "rule": "file_input",
+  "line": 1,
+  "children": [
+   {
+    "rule": "funcdef",
+    "line": 1,
+    "children": [
+     {
+      "token": "DEF",
+      "text": "def",
+      "line": 1
+     },
+     {
+      "rule": "name",
+      "line": 1,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "ultimo",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "rule": "parameters",
+      "line": 1,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 1
+       },
+       {
+        "rule": "name",
+        "line": 1,
+        "children": [
+         {
+          "token": "NAME",
+          "text": "lista",
+          "line": 1
+         }
+        ],
+        "chain": [
+         "typedargslist",
+         "tfpdef",
+         "name"
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 1
+       }
+      ]
+     },
+     {
+      "token": "COLON",
+      "text": ":",
+      "line": 1
+     },
+     {
+      "rule": "return_stmt",
+      "line": 2,
+      "children": [
+       {
+        "token": "RETURN",
+        "text": "return",
+        "line": 2
+       },
+       {
+        "rule": "atom_expr",
+        "line": 2,
+        "children": [
+         {
+          "rule": "name",
+          "line": 2,
+          "children": [
+           {
+            "token": "NAME",
+            "text": "lista",
+            "line": 2
+           }
+          ],
+          "chain": [
+           "atom",
+           "name"
+          ]
+         },
+         {
+          "rule": "trailer",
+          "line": 2,
+          "children": [
+           {
+            "token": "OPEN_BRACK",
+            "text": "[",
+            "line": 2
+           },
+           {
+            "rule": "atom_expr",
+            "line": 2,
+            "children": [
+             {
+              "rule": "name",
+              "line": 2,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "len",
+                "line": 2
+               }
+              ],
+              "chain": [
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "rule": "trailer",
+              "line": 2,
+              "children": [
+               {
+                "token": "OPEN_PAREN",
+                "text": "(",
+                "line": 2
+               },
+               {
+                "rule": "name",
+                "line": 2,
+                "children": [
+                 {
+                  "token": "NAME",
+                  "text": "lista",
+                  "line": 2
+                 }
+                ],
+                "chain": [
+                 "arglist",
+                 "argument",
+                 "test",
+                 "or_test",
+                 "and_test",
+                 "not_test",
+                 "comparison",
+                 "expr",
+                 "atom_expr",
+                 "atom",
+                 "name"
+                ]
+               },
+               {
+                "token": "CLOSE_PAREN",
+                "text": ")",
+                "line": 2
+               }
+              ]
+             }
+            ],
+            "chain": [
+             "subscriptlist",
+             "subscript_",
+             "test",
+             "or_test",
+             "and_test",
+             "not_test",
+             "comparison",
+             "expr",
+             "atom_expr"
+            ]
+           },
+           {
+            "token": "CLOSE_BRACK",
+            "text": "]",
+            "line": 2
+           }
+          ]
+         }
+        ],
+        "chain": [
+         "testlist",
+         "test",
+         "or_test",
+         "and_test",
+         "not_test",
+         "comparison",
+         "expr",
+         "atom_expr"
+        ]
+       }
+      ],
+      "chain": [
+       "block",
+       "stmt",
+       "simple_stmts",
+       "simple_stmt",
+       "flow_stmt",
+       "return_stmt"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "compound_stmt",
+     "funcdef"
+    ]
+   },
+   {
+    "rule": "expr_stmt",
+    "line": 4,
+    "children": [
+     {
+      "rule": "name",
+      "line": 4,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "valores",
+        "line": 4
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "token": "ASSIGN",
+      "text": "=",
+      "line": 4
+     },
+     {
+      "rule": "atom",
+      "line": 4,
+      "children": [
+       {
+        "token": "OPEN_BRACK",
+        "text": "[",
+        "line": 4
+       },
+       {
+        "rule": "testlist_comp",
+        "line": 4,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 4,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "10",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 4
+         },
+         {
+          "rule": "atom",
+          "line": 4,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "20",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 4
+         },
+         {
+          "rule": "atom",
+          "line": 4,
+          "children": [
+           {
+            "token": "NUMBER",
+            "text": "30",
+            "line": 4
+           }
+          ],
+          "chain": [
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_BRACK",
+        "text": "]",
+        "line": 4
+       }
+      ],
+      "chain": [
+       "testlist_star_expr",
+       "test",
+       "or_test",
+       "and_test",
+       "not_test",
+       "comparison",
+       "expr",
+       "atom_expr",
+       "atom"
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 5,
+    "children": [
+     {
+      "rule": "name",
+      "line": 5,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 5
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 5,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 5
+       },
+       {
+        "rule": "arglist",
+        "line": 5,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 5,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Primero:\"",
+            "line": 5
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 5
+         },
+         {
+          "rule": "atom_expr",
+          "line": 5,
+          "children": [
+           {
+            "rule": "name",
+            "line": 5,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "valores",
+              "line": 5
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 5,
+            "children": [
+             {
+              "token": "OPEN_BRACK",
+              "text": "[",
+              "line": 5
+             },
+             {
+              "rule": "atom",
+              "line": 5,
+              "children": [
+               {
+                "token": "NUMBER",
+                "text": "0",
+                "line": 5
+               }
+              ],
+              "chain": [
+               "subscriptlist",
+               "subscript_",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom"
+              ]
+             },
+             {
+              "token": "CLOSE_BRACK",
+              "text": "]",
+              "line": 5
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 5
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   },
+   {
+    "rule": "atom_expr",
+    "line": 6,
+    "children": [
+     {
+      "rule": "name",
+      "line": 6,
+      "children": [
+       {
+        "token": "NAME",
+        "text": "print",
+        "line": 6
+       }
+      ],
+      "chain": [
+       "atom",
+       "name"
+      ]
+     },
+     {
+      "rule": "trailer",
+      "line": 6,
+      "children": [
+       {
+        "token": "OPEN_PAREN",
+        "text": "(",
+        "line": 6
+       },
+       {
+        "rule": "arglist",
+        "line": 6,
+        "children": [
+         {
+          "rule": "atom",
+          "line": 6,
+          "children": [
+           {
+            "token": "STRING",
+            "text": "\"Último:\"",
+            "line": 6
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr",
+           "atom"
+          ]
+         },
+         {
+          "token": "COMMA",
+          "text": ",",
+          "line": 6
+         },
+         {
+          "rule": "atom_expr",
+          "line": 6,
+          "children": [
+           {
+            "rule": "name",
+            "line": 6,
+            "children": [
+             {
+              "token": "NAME",
+              "text": "ultimo",
+              "line": 6
+             }
+            ],
+            "chain": [
+             "atom",
+             "name"
+            ]
+           },
+           {
+            "rule": "trailer",
+            "line": 6,
+            "children": [
+             {
+              "token": "OPEN_PAREN",
+              "text": "(",
+              "line": 6
+             },
+             {
+              "rule": "name",
+              "line": 6,
+              "children": [
+               {
+                "token": "NAME",
+                "text": "valores",
+                "line": 6
+               }
+              ],
+              "chain": [
+               "arglist",
+               "argument",
+               "test",
+               "or_test",
+               "and_test",
+               "not_test",
+               "comparison",
+               "expr",
+               "atom_expr",
+               "atom",
+               "name"
+              ]
+             },
+             {
+              "token": "CLOSE_PAREN",
+              "text": ")",
+              "line": 6
+             }
+            ]
+           }
+          ],
+          "chain": [
+           "argument",
+           "test",
+           "or_test",
+           "and_test",
+           "not_test",
+           "comparison",
+           "expr",
+           "atom_expr"
+          ]
+         }
+        ]
+       },
+       {
+        "token": "CLOSE_PAREN",
+        "text": ")",
+        "line": 6
+       }
+      ]
+     }
+    ],
+    "chain": [
+     "stmt",
+     "simple_stmts",
+     "simple_stmt",
+     "expr_stmt",
+     "testlist_star_expr",
+     "test",
+     "or_test",
+     "and_test",
+     "not_test",
+     "comparison",
+     "expr",
+     "atom_expr"
+    ]
+   }
+  ]
+ },
+ "file": "08_error_indice.py"
+}

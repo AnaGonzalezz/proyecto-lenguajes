@@ -51,7 +51,7 @@ class ControlFlowTests(unittest.TestCase):
         trace = trace_of("x = 1\nprint(x)\n")
         for number, step in enumerate(trace["steps"], start=1):
             self.assertEqual(step["step"], number)
-            self.assertEqual(set(step), {"step", "line", "event", "globals", "stack", "output", "error"})
+            self.assertEqual(set(step), {"step", "line", "event", "globals", "stack", "output", "error", "detail"})
         self.assertEqual([step["event"] for step in trace["steps"]], ["line", "line", "print", "return"])
         self.assertEqual(trace["steps"][-1]["globals"], {"x": {"type": "int", "value": 1}})
 
