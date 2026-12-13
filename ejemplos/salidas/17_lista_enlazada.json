@@ -8940,8 +8940,8 @@
     "line": 1,
     "endLine": 6,
     "parameters": [
-     "nodos",
-     "cabeza"
+     "cabeza",
+     "nodos"
     ],
     "complexity": 2,
     "recursion": null,

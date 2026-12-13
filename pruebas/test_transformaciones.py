@@ -78,6 +78,11 @@ class RenameTests(unittest.TestCase):
         self.assertIn("for x in valores:", code)
         self.assertIn("sumar(datos), sep", code)
 
+    def test_undefined_name_can_take_an_existing_name(self):
+        result = rename_symbol(PROGRAM, "totl", "total", 16)
+        self.assertIn("print(total, sumar(datos))", result["codigo"])
+        self.assertIn("nunca se definía", result["cambios"][0]["descripcion"])
+
     def test_invalid_renames_are_explained(self):
         cases = {
             ("total", "datos", None): "ya se usa",

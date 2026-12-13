@@ -12795,8 +12795,8 @@
     "line": 4,
     "endLine": 9,
     "parameters": [
-     "producto",
-     "cantidad"
+     "cantidad",
+     "producto"
     ],
     "complexity": 2,
     "recursion": null,

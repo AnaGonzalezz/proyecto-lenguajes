@@ -8193,10 +8193,10 @@
     "line": 1,
     "endLine": 7,
     "parameters": [
-     "destino",
-     "n",
      "origen",
-     "auxiliar"
+     "auxiliar",
+     "n",
+     "destino"
     ],
     "complexity": 2,
     "recursion": "directa",

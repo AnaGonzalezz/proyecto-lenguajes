@@ -27663,8 +27663,8 @@
     "endLine": 9,
     "parameters": [
      "fin",
-     "inicio",
-     "lista"
+     "lista",
+     "inicio"
     ],
     "complexity": 3,
     "recursion": null,
@@ -27676,8 +27676,8 @@
     "endLine": 16,
     "parameters": [
      "fin",
-     "inicio",
-     "lista"
+     "lista",
+     "inicio"
     ],
     "complexity": 2,
     "recursion": "directa",

@@ -2680,6 +2680,9 @@ async function pedirTransformacion(cuerpo) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(cuerpo),
   });
+  if (respuesta.status === 404) {
+    throw new Error("El servidor que está corriendo es de una versión anterior y no conoce esta función. Deténgalo con Ctrl+C y vuelva a iniciarlo con python -m trazador --servir.");
+  }
   const resultado = await respuesta.json();
   if (!respuesta.ok) {
     const mensaje = resultado.error || "no se pudo transformar el código";

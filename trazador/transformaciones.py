@@ -206,17 +206,18 @@ def rename_symbol(source, old_name, new_name, line=None):
     selected = select_occurrences(analyzer, occurrences, old_name, target_scope)
     if not selected:
         raise TransformationError(f"no se encontró el nombre '{old_name}' en el programa")
-    check_collision(analyzer, occurrences, selected, new_name)
+    undefined = target_scope is None and old_name not in analyzer.module.stores
+    if not undefined:
+        check_collision(analyzer, occurrences, selected, new_name)
     code = apply_edits(source, [(occurrence.start, occurrence.stop, new_name) for occurrence in selected])
     ensure_valid(code)
-    where = f"dentro de {target_scope.name}()" if target_scope is not None else "en el programa"
-    return {
-        "codigo": code,
-        "cambios": [{
-            "linea": selected[0].line,
-            "descripcion": f"'{old_name}' se renombró a '{new_name}' {where}: {len(selected)} uso(s) en {describe_lines([o.line for o in selected])}",
-        }],
-    }
+    lines = describe_lines([occurrence.line for occurrence in selected])
+    if undefined:
+        description = f"'{old_name}' nunca se definía; se cambió por '{new_name}' en {lines}"
+    else:
+        where = f"dentro de {target_scope.name}()" if target_scope is not None else "en el programa"
+        description = f"'{old_name}' se renombró a '{new_name}' {where}: {len(selected)} uso(s) en {lines}"
+    return {"codigo": code, "cambios": [{"linea": selected[0].line, "descripcion": description}]}
 
 
 def line_starts(source):
