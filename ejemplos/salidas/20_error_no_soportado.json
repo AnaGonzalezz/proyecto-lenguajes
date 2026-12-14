@@ -54,8 +54,8 @@
     "line": 3,
     "endLine": 4,
     "parameters": [
-     "a",
-     "b"
+     "b",
+     "a"
     ],
     "complexity": 1,
     "recursion": null,

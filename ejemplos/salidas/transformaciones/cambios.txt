@@ -1,0 +1,35 @@
+Ejemplos de manipulación automática de código fuente
+====================================================
+
+1. Corrección automática
+   Entrada:  ejemplos/09_advertencias.py
+   Comando:  python -m trazador ejemplos/09_advertencias.py --corregir
+   Salida:   ejemplos/salidas/transformaciones/09_advertencias_corregido.py
+   Cambios:
+     - línea 13: se eliminó el código inalcanzable de la línea 13, que estaba después de 'return'
+     - línea 21: 'totl' se cambió por 'total' en la línea 21
+
+2. Renombrar una variable local (solo cambia dentro de ordenar)
+   Entrada:  ejemplos/13_merge_sort.py
+   Comando:  python -m trazador ejemplos/13_merge_sort.py --renombrar izquierda mitad_izquierda --linea 25
+   Salida:   ejemplos/salidas/transformaciones/13_merge_sort_renombrado.py
+   Cambios:
+     - línea 25: 'izquierda' se renombró a 'mitad_izquierda' dentro de ordenar(): 3 uso(s) en las líneas 25, 29 y 32
+
+3. Renombrar una variable global
+   Entrada:  ejemplos/21_inventario.py
+   Comando:  python -m trazador ejemplos/21_inventario.py --renombrar total total_vendido
+   Salida:   ejemplos/salidas/transformaciones/21_inventario_renombrado.py
+   Cambios:
+     - línea 12: 'total' se renombró a 'total_vendido' en el programa: 3 uso(s) en las líneas 12, 17 y 24
+
+4. Renombrado rechazado: el nombre nuevo ya existe
+   Entrada:  ejemplos/21_inventario.py
+   Comando:  python -m trazador ejemplos/21_inventario.py --renombrar total precios
+   Resultado: rechazado, el nombre 'precios' ya se usa en la línea 2; elija otro
+
+5. Corrección rechazada: el programa tiene un error de sintaxis
+   Entrada:  ejemplos/19_error_sintaxis.py
+   Comando:  python -m trazador ejemplos/19_error_sintaxis.py --corregir
+   Resultado: rechazado, no se puede transformar un programa con errores: Error de sintaxis en la línea 8: este '(' no se cerró con ')'
+

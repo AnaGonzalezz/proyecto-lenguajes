@@ -61730,8 +61730,8 @@
     "line": 1,
     "endLine": 18,
     "parameters": [
-     "izquierda",
-     "derecha"
+     "derecha",
+     "izquierda"
     ],
     "complexity": 6,
     "recursion": null,

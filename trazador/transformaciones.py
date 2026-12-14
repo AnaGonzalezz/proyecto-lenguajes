@@ -1,5 +1,6 @@
 import keyword
 import re
+from pathlib import Path
 
 from .analisis_estatico import last_visible_line, run_analyzer
 from .analizador import parse_program
@@ -26,6 +27,10 @@ class NameOccurrence:
         self.stop = stop
         self.line = line
         self.is_definition = is_definition
+
+
+def line_ending(path):
+    return "\r\n" if b"\r\n" in Path(path).read_bytes() else "\n"
 
 
 def parse_and_analyze(source):

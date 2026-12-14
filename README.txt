@@ -219,7 +219,19 @@ El script ejecuta ANTLR 4.13.2 con -Dlanguage=Python3 -visitor -listener.
     20     ENTRADA INVÁLIDA: construcción no soportada (import).
     21     Diccionarios, tuplas, decimales y f-strings: inventario.
 
-  Para regenerar ejemplos/salidas/:
+  Ejemplos de manipulación (entrada y salida) en
+  ejemplos/salidas/transformaciones/:
+    09_advertencias_corregido.py   Corregir: nombre mal escrito y código
+                                   inalcanzable
+    13_merge_sort_renombrado.py    Renombrar la variable local 'izquierda'
+                                   de ordenar(); el parámetro del mismo
+                                   nombre en mezclar() no cambia
+    21_inventario_renombrado.py    Renombrar la variable global 'total'
+    cambios.txt                    Comando usado y cambios de cada caso,
+                                   más dos casos rechazados (nombre ya en
+                                   uso y programa con error de sintaxis)
+
+  Para regenerar ejemplos/salidas/ (trazas, visores y transformaciones):
     python scripts\generar_ejemplos.py
 
 
@@ -228,7 +240,7 @@ El script ejecuta ANTLR 4.13.2 con -Dlanguage=Python3 -visitor -listener.
 
     python -m unittest discover -s pruebas -t .
 
-  106 pruebas. Cubren:
+  108 pruebas. Cubren:
     - el intérprete y el análisis estático;
     - los mensajes de error;
     - la corrección y el renombrado;

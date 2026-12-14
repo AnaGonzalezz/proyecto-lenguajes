@@ -1,8 +1,19 @@
+import importlib.util
 import textwrap
 import unittest
+from pathlib import Path
 
 from pruebas.utilidades import final_output, trace_of
 from trazador.transformaciones import TransformationError, correct_source, rename_symbol
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_example_generator():
+    specification = importlib.util.spec_from_file_location("generar_ejemplos", PROJECT_ROOT / "scripts" / "generar_ejemplos.py")
+    module = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(module)
+    return module
 
 PROGRAM = textwrap.dedent("""\
     total = 0
@@ -98,6 +109,27 @@ class RenameTests(unittest.TestCase):
                 with self.assertRaises(TransformationError) as context:
                     rename_symbol(PROGRAM, old, new, line)
                 self.assertIn(expected, context.exception.message)
+
+
+class StoredTransformationExampleTests(unittest.TestCase):
+    def test_stored_outputs_are_up_to_date_and_run(self):
+        generator = load_example_generator()
+        for transformation in generator.TRANSFORMATIONS:
+            with self.subTest(entrada=transformation["entrada"], salida=transformation["salida"]):
+                source = (generator.EXAMPLES_DIRECTORY / transformation["entrada"]).read_text(encoding="utf-8")
+                if transformation["salida"] is None:
+                    with self.assertRaises(TransformationError):
+                        generator.apply_transformation(source, transformation["accion"])
+                    continue
+                stored = (generator.TRANSFORMATIONS_DIRECTORY / transformation["salida"]).read_text(encoding="utf-8")
+                result = generator.apply_transformation(source, transformation["accion"])
+                self.assertEqual(result["codigo"], stored)
+                self.assertIsNone(final_error_of(stored))
+
+
+def final_error_of(source):
+    last_step = trace_of(source)["steps"][-1]
+    return last_step["error"] if last_step["event"] == "error" else None
 
 
 if __name__ == "__main__":

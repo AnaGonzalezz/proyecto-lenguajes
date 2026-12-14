@@ -27662,9 +27662,9 @@
     "line": 1,
     "endLine": 9,
     "parameters": [
-     "fin",
+     "inicio",
      "lista",
-     "inicio"
+     "fin"
     ],
     "complexity": 3,
     "recursion": null,
@@ -27675,9 +27675,9 @@
     "line": 12,
     "endLine": 16,
     "parameters": [
-     "fin",
+     "inicio",
      "lista",
-     "inicio"
+     "fin"
     ],
     "complexity": 2,
     "recursion": "directa",

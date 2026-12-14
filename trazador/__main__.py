@@ -6,7 +6,7 @@ from pathlib import Path
 from .exportar_html import export_html
 from .interprete import generate_trace
 from .servidor import serve
-from .transformaciones import TransformationError, correct_source, rename_symbol
+from .transformaciones import TransformationError, correct_source, line_ending, rename_symbol
 
 
 class SpanishHelpFormatter(argparse.HelpFormatter):
@@ -43,7 +43,7 @@ def build_argument_parser():
     return parser
 
 
-def transform(arguments, source):
+def transform(arguments, source, newline):
     if arguments.corregir and arguments.renombrar:
         print("Use --corregir o --renombrar, no ambas a la vez.", file=sys.stderr)
         return 2
@@ -56,7 +56,7 @@ def transform(arguments, source):
         print(f"No se pudo transformar el programa: {error.message}", file=sys.stderr)
         return 1
     if arguments.salida_codigo:
-        Path(arguments.salida_codigo).write_text(result["codigo"], encoding="utf-8")
+        Path(arguments.salida_codigo).write_text(result["codigo"], encoding="utf-8", newline=newline)
     else:
         sys.stdout.write(result["codigo"])
     if not result["cambios"]:
@@ -83,7 +83,7 @@ def main():
         return 2
 
     if arguments.corregir or arguments.renombrar:
-        return transform(arguments, source)
+        return transform(arguments, source, line_ending(program_path))
     if arguments.linea is not None or arguments.salida_codigo:
         argument_parser.error("--linea y --salida-codigo solo se usan con --corregir o --renombrar")
 

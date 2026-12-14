@@ -277,7 +277,16 @@ Los valores se guardan con su tipo, por ejemplo `{"type": "int", "value": 3}`. L
 | Búsqueda y recursión | Factorial, Fibonacci, búsqueda binaria, torres de Hanoi |
 | Errores y análisis | Índice fuera de rango, advertencias del análisis estático, error de sintaxis (paréntesis sin cerrar), construcción no soportada (`import`) |
 
-Para regenerar las trazas y los visores autocontenidos de `ejemplos/salidas/`:
+Los ejemplos de manipulación están en `ejemplos/salidas/transformaciones/`. Cada archivo es la salida de aplicar una transformación a un ejemplo:
+
+| Archivo de salida | Transformación |
+|---|---|
+| `09_advertencias_corregido.py` | *Corregir*: cambia `totl` por `total` y elimina el código inalcanzable |
+| `13_merge_sort_renombrado.py` | *Renombrar* la variable local `izquierda` de `ordenar()`; el parámetro con el mismo nombre en `mezclar()` no cambia |
+| `21_inventario_renombrado.py` | *Renombrar* la variable global `total` |
+| `cambios.txt` | Comando y cambios de cada caso, más dos casos rechazados |
+
+Para regenerar las trazas, los visores autocontenidos y las transformaciones de `ejemplos/salidas/`:
 
 ```powershell
 python scripts\generar_ejemplos.py
